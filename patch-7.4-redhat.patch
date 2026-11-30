@@ -202,7 +202,7 @@ index 000000000000..85771d74c34f
 +
 +endmenu
 diff --git a/Makefile b/Makefile
-index 9d5bfe5e0b43..0370f2821c24 100644
+index 3bd24ea8ff89..6fa4a1ba7570 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -359,6 +359,17 @@ ifneq ($(filter install,$(MAKECMDGOALS)),)
@@ -1108,7 +1108,7 @@ index 8efbcf699e4f..96d5a1ca981d 100644
  obj-$(CONFIG_EFI_RCI2_TABLE)		+= rci2-table.o
  obj-$(CONFIG_EFI_EMBEDDED_FIRMWARE)	+= embedded-firmware.o
 diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
-index 9bc22de0d67e..69b3bebcd503 100644
+index 355d4cb0404e..382268815dbb 100644
 --- a/drivers/firmware/efi/efi.c
 +++ b/drivers/firmware/efi/efi.c
 @@ -33,6 +33,7 @@
@@ -1119,7 +1119,7 @@ index 9bc22de0d67e..69b3bebcd503 100644
  
  #include <asm/early_ioremap.h>
  
-@@ -1046,40 +1047,101 @@ int efi_mem_type(unsigned long phys_addr)
+@@ -1042,40 +1043,101 @@ int efi_mem_type(unsigned long phys_addr)
  	return md.type;
  }
  
@@ -1794,7 +1794,7 @@ index b7c97f1c47c9..0a484f45b24a 100644
   * Miscellaneous stuff.
   */
 diff --git a/include/linux/efi.h b/include/linux/efi.h
-index cc1df1577d5f..d1128f538e01 100644
+index 1bdb4639acef..8c945df3e5d2 100644
 --- a/include/linux/efi.h
 +++ b/include/linux/efi.h
 @@ -45,6 +45,8 @@ struct screen_info;
@@ -1961,10 +1961,10 @@ index 17e61b61c45f..0aec9148a1bd 100644
  
  struct taint_flag {
 diff --git a/include/linux/pci.h b/include/linux/pci.h
-index aa3765a20a96..4f5ad2fb7c32 100644
+index 4c1b1e557a60..75c08e39c8f3 100644
 --- a/include/linux/pci.h
 +++ b/include/linux/pci.h
-@@ -1727,6 +1727,7 @@ int pci_add_dynid(struct pci_driver *drv,
+@@ -1729,6 +1729,7 @@ int pci_add_dynid(struct pci_driver *drv,
  		  unsigned long driver_data);
  const struct pci_device_id *pci_match_id(const struct pci_device_id *ids,
  					 struct pci_dev *dev);
@@ -1972,7 +1972,7 @@ index aa3765a20a96..4f5ad2fb7c32 100644
  int pci_scan_bridge(struct pci_bus *bus, struct pci_dev *dev, int max,
  		    int pass);
  
-@@ -2923,6 +2924,10 @@ static inline bool pci_is_thunderbolt_attached(struct pci_dev *pdev)
+@@ -2925,6 +2926,10 @@ static inline bool pci_is_thunderbolt_attached(struct pci_dev *pdev)
  	return false;
  }
  
@@ -2674,10 +2674,10 @@ index 40831fab5470..5f1e561d57ae 100644
 +
  #endif /* ! __LINUX_SECURITY_H */
 diff --git a/init/main.c b/init/main.c
-index 7b0c8c34e6a9..1934f7ce76b7 100644
+index f14780345051..9dcfacad651e 100644
 --- a/init/main.c
 +++ b/init/main.c
-@@ -1308,8 +1308,10 @@ static bool __init_or_module initcall_blacklisted(initcall_t fn)
+@@ -1321,8 +1321,10 @@ static bool __init_or_module initcall_blacklisted(initcall_t fn)
  	char fn_name[KSYM_SYMBOL_LEN];
  	unsigned long addr;
  
@@ -2688,7 +2688,7 @@ index 7b0c8c34e6a9..1934f7ce76b7 100644
  
  	addr = (unsigned long) dereference_function_descriptor(fn);
  	sprint_symbol_no_offset(fn_name, addr);
-@@ -1320,6 +1322,9 @@ static bool __init_or_module initcall_blacklisted(initcall_t fn)
+@@ -1333,6 +1335,9 @@ static bool __init_or_module initcall_blacklisted(initcall_t fn)
  	 */
  	strreplace(fn_name, ' ', '\0');
  
@@ -2712,10 +2712,10 @@ index 4ff92e24680c..cdafe39a38f0 100644
  obj-$(CONFIG_VHOST_TASK) += vhost_task.o
  
 diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 0bfd23a41401..ca8c8a050dc7 100644
+index 6742f5be8658..7302258292f2 100644
 --- a/kernel/bpf/core.c
 +++ b/kernel/bpf/core.c
-@@ -552,7 +552,12 @@ void bpf_prog_kallsyms_del_all(struct bpf_prog *fp)
+@@ -555,7 +555,12 @@ void bpf_prog_kallsyms_del_all(struct bpf_prog *fp)
  /* All BPF JIT sysctl knobs here. */
  int bpf_jit_enable   __read_mostly = IS_BUILTIN(CONFIG_BPF_JIT_DEFAULT_ON);
  int bpf_jit_kallsyms __read_mostly = IS_BUILTIN(CONFIG_BPF_JIT_DEFAULT_ON);
@@ -2729,7 +2729,7 @@ index 0bfd23a41401..ca8c8a050dc7 100644
  long bpf_jit_limit_max __read_mostly;
  
 diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 60c4d84b9aba..03eea6e74086 100644
+index 91d078bb13d2..285d33d917e0 100644
 --- a/kernel/bpf/syscall.c
 +++ b/kernel/bpf/syscall.c
 @@ -28,6 +28,7 @@
@@ -2764,7 +2764,7 @@ index 60c4d84b9aba..03eea6e74086 100644
  int sysctl_unprivileged_bpf_disabled __read_mostly =
  	IS_BUILTIN(CONFIG_BPF_UNPRIV_DEFAULT_OFF) ? 2 : 0;
  
-@@ -6800,6 +6818,11 @@ static int bpf_unpriv_handler(const struct ctl_table *table, int write,
+@@ -6828,6 +6846,11 @@ static int bpf_unpriv_handler(const struct ctl_table *table, int write,
  	if (write && !ret) {
  		if (locked_state && unpriv_enable != 1)
  			return -EPERM;
