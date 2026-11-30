@@ -169,18 +169,18 @@ Summary: The Linux kernel
 #  unreleased kernel development snapshot.
 %global released_kernel 1
 # define buildid .local
-%define specrpmversion 7.3.6
-%define specversion 7.3.6
+%define specrpmversion 7.3.7
+%define specversion 7.3.7
 %define patchversion 7.3
 %define pkgrelease 100
 %define kversion 7
-%define tarfile_release 7.3.6
+%define tarfile_release 7.3.7
 # This is needed to do merge window version magic
 %define patchlevel 3
 # This allows pkg_release to have configurable %%{?dist} tag
 %define specrelease 100%{?buildid}%{?dist}
 # This defines the kabi tarball version
-%define kabiversion 7.3.6
+%define kabiversion 7.3.7
 
 # If this variable is set to 1, a bpf selftests build failure will cause a
 # fatal kernel package build error
@@ -4827,8 +4827,12 @@ fi\
 #
 #
 %changelog
-* Mon Nov 23 2026 Augusto Caringi <acaringi@redhat.com> [7.3.6-100]
+* Mon Nov 30 2026 Augusto Caringi <acaringi@redhat.com> [7.3.7-100]
 - Default af_alg_restrict to unrestricted for F44 and older (Justin M. Forbes)
+
+* Mon Nov 30 2026 Augusto Caringi <acaringi@redhat.com> [7.3.7-0]
+- redhat/configs: Enable CONFIG_ARM64_ERRATUM_2738461 (Augusto Caringi)
+- Linux v7.3.7
 
 * Mon Nov 23 2026 Augusto Caringi <acaringi@redhat.com> [7.3.6-0]
 - btrfs: fix the fsverity callback where unexpected range is verified (Qu Wenruo)
