@@ -1,6 +1,25 @@
-* Wed Dec 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.693c2e04e3f1.42]
+* Thu Dec 03 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.d06ce6f1eb5e.43]
 - Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
 - sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+Resolves: 
+
+* Thu Dec 03 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.d06ce6f1eb5e.42]
+- redhat/configs: riscv: enable 64 MiB default CMA area (Iker Pedrosa)
+- redhat/Makefile: remove an empty line from the dist-fedora-release rule (Jan Stancek)
+- redhat/Makefile: drop the quotes from DIST_PUSH and RH_DIST_GIT_TEST (Jan Stancek)
+- redhat/Makefile: add the release files with one git command (Jan Stancek)
+- redhat/Makefile: do not update the release on a dry run (Jan Stancek)
+- redhat/Makefile: print the DISTLOCALVERSION message in one place (Jan Stancek)
+- redhat/Makefile: use RELEASE_LOCALVERSION for the release commit (Jan Stancek)
+- redhat/configs: Remove CONFIG_CRYPTO_SHA256_S390 & CONFIG_CRYPTO_SHA256_RISCV64 (Eric Chanudet)
+- redhat/configs: Remove CONFIG_CRYPTO_SHA256_ARM (Eric Chanudet)
+- redhat: Remove comments leaked into variant -core packages (Charles Haithcock)
+- redhat: Making scriplets POSIX compliant (Charles Haithcock)
+- redhat: A series of spec hygiene changes (Charles Haithcock)
+- redhat: Spelling/grammar revisions and description updates (Charles Haithcock)
+- redhat/configs: Disable Ssqosid support on RISC-V (Charles Mirabile)
+- redhat/configs: Merge shared RISC-V config into common (Charles Mirabile)
+- Linux v7.4.0-0.rc5.d06ce6f1eb5e
 Resolves: 
 
 * Wed Dec 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.693c2e04e3f1.41]
