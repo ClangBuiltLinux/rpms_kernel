@@ -1,5 +1,8 @@
-https://gitlab.com/cki-project/kernel-ark/-/commit/26cbeae6a2715503fe335cade10e4b646de2fed4
- 26cbeae6a2715503fe335cade10e4b646de2fed4 Default af_alg_restrict to unrestricted for F44 and older
+https://gitlab.com/cki-project/kernel-ark/-/commit/a424c3c069e8c5327feabd49a0f519c089a1cd79
+ a424c3c069e8c5327feabd49a0f519c089a1cd79 Default af_alg_restrict to unrestricted for F44 and older
+
+https://gitlab.com/cki-project/kernel-ark/-/commit/50a1d3b6874ec2efcc8e0d8b4f1d848223e9910b
+ 50a1d3b6874ec2efcc8e0d8b4f1d848223e9910b media: ivsc: csi: Add sensor node in bound callback
 
 https://gitlab.com/cki-project/kernel-ark/-/commit/1cc5f432911469b9c3a748d0a5a42154f3479074
  1cc5f432911469b9c3a748d0a5a42154f3479074 btrfs: fix the fsverity callback where unexpected range is verified
