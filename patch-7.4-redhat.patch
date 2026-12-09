@@ -79,7 +79,7 @@
  78 files changed, 2692 insertions(+), 115 deletions(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 62868c7461439..54c6c2ceb903c 100644
+index 62868c746143..54c6c2ceb903 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
 @@ -6699,6 +6699,20 @@ Kernel parameters
@@ -121,7 +121,7 @@ index 62868c7461439..54c6c2ceb903c 100644
  			useful for debugging certain unwinder error
 diff --git a/Documentation/admin-guide/rh-waived-items.rst b/Documentation/admin-guide/rh-waived-items.rst
 new file mode 100644
-index 0000000000000..7471c891419c2
+index 000000000000..7471c891419c
 --- /dev/null
 +++ b/Documentation/admin-guide/rh-waived-items.rst
 @@ -0,0 +1,29 @@
@@ -155,7 +155,7 @@ index 0000000000000..7471c891419c2
 +============================
 +
 diff --git a/Kconfig b/Kconfig
-index 307e581144de3..11e93e479ce4f 100644
+index 307e581144de..11e93e479ce4 100644
 --- a/Kconfig
 +++ b/Kconfig
 @@ -32,3 +32,5 @@ source "lib/Kconfig.debug"
@@ -166,7 +166,7 @@ index 307e581144de3..11e93e479ce4f 100644
 +source "Kconfig.redhat"
 diff --git a/Kconfig.redhat b/Kconfig.redhat
 new file mode 100644
-index 0000000000000..85771d74c34f9
+index 000000000000..85771d74c34f
 --- /dev/null
 +++ b/Kconfig.redhat
 @@ -0,0 +1,31 @@
@@ -202,7 +202,7 @@ index 0000000000000..85771d74c34f9
 +
 +endmenu
 diff --git a/Makefile b/Makefile
-index f60562fdd64b3..0be1e09e08652 100644
+index f60562fdd64b..0be1e09e0865 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -359,6 +359,17 @@ ifneq ($(filter install,$(MAKECMDGOALS)),)
@@ -272,7 +272,7 @@ index f60562fdd64b3..0be1e09e08652 100644
  	@:
  
 diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
-index 0cc289a7184ab..bc8f17748d25a 100644
+index 0cc289a7184a..bc8f17748d25 100644
 --- a/arch/arm/Kconfig
 +++ b/arch/arm/Kconfig
 @@ -1225,9 +1225,9 @@ config HIGHMEM
@@ -288,7 +288,7 @@ index 0cc289a7184ab..bc8f17748d25a 100644
  	  The VM uses one page of physical memory for each page table.
  	  For systems with a lot of processes, this can use a lot of
 diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 9b08b2457a555..2752a3be1272e 100644
+index 9b08b2457a55..2752a3be1272 100644
 --- a/arch/arm64/Kconfig
 +++ b/arch/arm64/Kconfig
 @@ -1646,7 +1646,7 @@ endchoice
@@ -301,7 +301,7 @@ index 9b08b2457a555..2752a3be1272e 100644
  	  For systems with 52-bit userspace VAs enabled, the kernel will attempt
  	  to maintain compatibility with older software by providing 48-bit VAs
 diff --git a/arch/arm64/kernel/setup.c b/arch/arm64/kernel/setup.c
-index a707deba6ae70..05518c0e02ca5 100644
+index a707deba6ae7..05518c0e02ca 100644
 --- a/arch/arm64/kernel/setup.c
 +++ b/arch/arm64/kernel/setup.c
 @@ -33,6 +33,8 @@
@@ -353,7 +353,7 @@ index a707deba6ae70..05518c0e02ca5 100644
  
  	arm64_memblock_init();
 diff --git a/arch/s390/include/asm/ipl.h b/arch/s390/include/asm/ipl.h
-index b0d00032479d6..afb9544fb0074 100644
+index b0d00032479d..afb9544fb007 100644
 --- a/arch/s390/include/asm/ipl.h
 +++ b/arch/s390/include/asm/ipl.h
 @@ -139,6 +139,7 @@ int ipl_report_add_component(struct ipl_report *report, struct kexec_buf *kbuf,
@@ -365,7 +365,7 @@ index b0d00032479d6..afb9544fb0074 100644
  /*
   * DIAG 308 support
 diff --git a/arch/s390/kernel/ipl.c b/arch/s390/kernel/ipl.c
-index c441b1357492f..98219f12350f9 100644
+index c441b1357492..98219f12350f 100644
 --- a/arch/s390/kernel/ipl.c
 +++ b/arch/s390/kernel/ipl.c
 @@ -2551,3 +2551,8 @@ int ipl_report_free(struct ipl_report *report)
@@ -378,7 +378,7 @@ index c441b1357492f..98219f12350f9 100644
 +	return !!ipl_secure_flag;
 +}
 diff --git a/arch/s390/kernel/setup.c b/arch/s390/kernel/setup.c
-index b60284328fe3d..e4d37b08ca295 100644
+index b60284328fe3..e4d37b08ca29 100644
 --- a/arch/s390/kernel/setup.c
 +++ b/arch/s390/kernel/setup.c
 @@ -47,6 +47,7 @@
@@ -400,7 +400,7 @@ index b60284328fe3d..e4d37b08ca295 100644
  	/* boot_command_line has been already set up in early.c */
  	*cmdline_p = boot_command_line;
 diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index 7e4eb704fe704..06f6d5e10509a 100644
+index 7e4eb704fe70..06f6d5e10509 100644
 --- a/arch/x86/kernel/cpu/common.c
 +++ b/arch/x86/kernel/cpu/common.c
 @@ -1832,6 +1832,7 @@ static void __init early_identify_cpu(struct cpuinfo_x86 *c)
@@ -412,7 +412,7 @@ index 7e4eb704fe704..06f6d5e10509a 100644
  		get_cpu_address_sizes(c);
  		cpu_parse_early_param();
 diff --git a/arch/x86/kernel/setup.c b/arch/x86/kernel/setup.c
-index 19fc8e1714e64..625aa463005a3 100644
+index 19fc8e1714e6..625aa463005a 100644
 --- a/arch/x86/kernel/setup.c
 +++ b/arch/x86/kernel/setup.c
 @@ -23,6 +23,7 @@
@@ -559,7 +559,7 @@ index 19fc8e1714e64..625aa463005a3 100644
  }
  
 diff --git a/crypto/akcipher.c b/crypto/akcipher.c
-index 630bb19738beb..8da7eedce31e4 100644
+index 630bb19738be..8da7eedce31e 100644
 --- a/crypto/akcipher.c
 +++ b/crypto/akcipher.c
 @@ -138,8 +138,7 @@ int crypto_register_akcipher(struct akcipher_alg *alg)
@@ -573,7 +573,7 @@ index 630bb19738beb..8da7eedce31e4 100644
  		alg->set_priv_key = akcipher_default_set_key;
  
 diff --git a/crypto/dh.c b/crypto/dh.c
-index 7ad4768716c89..01ccc24db074a 100644
+index 7ad4768716c8..01ccc24db074 100644
 --- a/crypto/dh.c
 +++ b/crypto/dh.c
 @@ -227,10 +227,35 @@ static int dh_compute_value(struct kpp_request *req)
@@ -613,7 +613,7 @@ index 7ad4768716c89..01ccc24db074a 100644
  	}
  
 diff --git a/crypto/seqiv.c b/crypto/seqiv.c
-index 678bb4145d783..fcc059e7d3db5 100644
+index 678bb4145d78..fcc059e7d3db 100644
 --- a/crypto/seqiv.c
 +++ b/crypto/seqiv.c
 @@ -123,6 +123,19 @@ static int seqiv_aead_decrypt(struct aead_request *req)
@@ -646,7 +646,7 @@ index 678bb4145d783..fcc059e7d3db5 100644
  
  	inst->alg.base.cra_ctxsize = sizeof(struct aead_geniv_ctx);
 diff --git a/crypto/sig.c b/crypto/sig.c
-index 7d2048da5c3af..6b4e2163fcc5b 100644
+index 7d2048da5c3a..6b4e2163fcc5 100644
 --- a/crypto/sig.c
 +++ b/crypto/sig.c
 @@ -112,8 +112,7 @@ static int sig_prepare_alg(struct sig_alg *alg)
@@ -660,7 +660,7 @@ index 7d2048da5c3af..6b4e2163fcc5b 100644
  		alg->verify = sig_default_verify;
  	if (!alg->set_priv_key)
 diff --git a/crypto/testmgr.c b/crypto/testmgr.c
-index 9419d61d06027..1c2e3469be5f0 100644
+index 9419d61d0602..1c2e3469be5f 100644
 --- a/crypto/testmgr.c
 +++ b/crypto/testmgr.c
 @@ -3831,7 +3831,7 @@ static int test_akcipher_one(struct crypto_akcipher *tfm,
@@ -697,7 +697,7 @@ index 9419d61d06027..1c2e3469be5f0 100644
  			.kpp = __VECS(ecdh_p384_tv_template)
  		}
 diff --git a/drivers/acpi/apei/hest.c b/drivers/acpi/apei/hest.c
-index 20d757687e3d9..90a13f20f052b 100644
+index 20d757687e3d..90a13f20f052 100644
 --- a/drivers/acpi/apei/hest.c
 +++ b/drivers/acpi/apei/hest.c
 @@ -142,6 +142,14 @@ static int apei_hest_parse(apei_hest_func_t func, void *data)
@@ -716,7 +716,7 @@ index 20d757687e3d9..90a13f20f052b 100644
  	for (i = 0; i < hest_tab->error_source_count; i++) {
  		len = hest_esrc_len(hest_hdr);
 diff --git a/drivers/acpi/irq.c b/drivers/acpi/irq.c
-index a670722ddd5a0..748d1250a8526 100644
+index a670722ddd5a..748d1250a852 100644
 --- a/drivers/acpi/irq.c
 +++ b/drivers/acpi/irq.c
 @@ -144,6 +144,7 @@ struct acpi_irq_parse_one_ctx {
@@ -759,7 +759,7 @@ index a670722ddd5a0..748d1250a8526 100644
  	return ctx.rc;
  }
 diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
-index 9218264f8da1b..c5bed6bdb5ded 100644
+index 9218264f8da1..c5bed6bdb5de 100644
 --- a/drivers/acpi/scan.c
 +++ b/drivers/acpi/scan.c
 @@ -1867,6 +1867,15 @@ static bool acpi_device_enumeration_by_parent(struct acpi_device *device)
@@ -779,7 +779,7 @@ index 9218264f8da1b..c5bed6bdb5ded 100644
  	acpi_dev_get_resources(device, &resource_list,
  			       acpi_check_serial_bus_slave,
 diff --git a/drivers/ata/libahci.c b/drivers/ata/libahci.c
-index 5ce34683d4683..0939783713605 100644
+index 5ce34683d468..093978371360 100644
 --- a/drivers/ata/libahci.c
 +++ b/drivers/ata/libahci.c
 @@ -728,6 +728,24 @@ int ahci_stop_engine(struct ata_port *ap)
@@ -808,7 +808,7 @@ index 5ce34683d4683..0939783713605 100644
  	tmp = ata_wait_register(ap, port_mmio + PORT_CMD,
  				PORT_CMD_LIST_ON, PORT_CMD_LIST_ON, 1, 500);
 diff --git a/drivers/char/ipmi/ipmi_dmi.c b/drivers/char/ipmi/ipmi_dmi.c
-index 505e32911c34c..26f7ee0ccf406 100644
+index 505e32911c34..26f7ee0ccf40 100644
 --- a/drivers/char/ipmi/ipmi_dmi.c
 +++ b/drivers/char/ipmi/ipmi_dmi.c
 @@ -215,6 +215,21 @@ static int __init scan_for_dmi_ipmi(void)
@@ -834,7 +834,7 @@ index 505e32911c34c..26f7ee0ccf406 100644
  		dmi_decode_ipmi((const struct dmi_header *) dev->device_data);
  
 diff --git a/drivers/char/ipmi/ipmi_msghandler.c b/drivers/char/ipmi/ipmi_msghandler.c
-index 152dd6b5bb276..e1ceb726eb511 100644
+index 152dd6b5bb27..e1ceb726eb51 100644
 --- a/drivers/char/ipmi/ipmi_msghandler.c
 +++ b/drivers/char/ipmi/ipmi_msghandler.c
 @@ -34,6 +34,7 @@
@@ -869,7 +869,7 @@ index 152dd6b5bb276..e1ceb726eb511 100644
  	rv = ipmi_register_driver();
  	mutex_unlock(&ipmi_interfaces_mutex);
 diff --git a/drivers/char/random.c b/drivers/char/random.c
-index b4da1fb976c11..863a8c1dda106 100644
+index b4da1fb976c1..863a8c1dda10 100644
 --- a/drivers/char/random.c
 +++ b/drivers/char/random.c
 @@ -51,9 +51,11 @@
@@ -1096,7 +1096,7 @@ index b4da1fb976c11..863a8c1dda106 100644
  /********************************************************************
   *
 diff --git a/drivers/firmware/efi/Makefile b/drivers/firmware/efi/Makefile
-index 8efbcf699e4ff..96d5a1ca981df 100644
+index 8efbcf699e4f..96d5a1ca981d 100644
 --- a/drivers/firmware/efi/Makefile
 +++ b/drivers/firmware/efi/Makefile
 @@ -25,6 +25,7 @@ subdir-$(CONFIG_EFI_STUB)		+= libstub
@@ -1108,7 +1108,7 @@ index 8efbcf699e4ff..96d5a1ca981df 100644
  obj-$(CONFIG_EFI_RCI2_TABLE)		+= rci2-table.o
  obj-$(CONFIG_EFI_EMBEDDED_FIRMWARE)	+= embedded-firmware.o
 diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
-index 355d4cb0404e6..382268815dbb4 100644
+index 355d4cb0404e..382268815dbb 100644
 --- a/drivers/firmware/efi/efi.c
 +++ b/drivers/firmware/efi/efi.c
 @@ -33,6 +33,7 @@
@@ -1253,7 +1253,7 @@ index 355d4cb0404e6..382268815dbb4 100644
  EXPORT_SYMBOL_GPL(efi_status_to_err);
  
 diff --git a/drivers/firmware/efi/libstub/fdt.c b/drivers/firmware/efi/libstub/fdt.c
-index f01450b499754..db12fcc9580db 100644
+index f01450b49975..db12fcc9580d 100644
 --- a/drivers/firmware/efi/libstub/fdt.c
 +++ b/drivers/firmware/efi/libstub/fdt.c
 @@ -132,6 +132,11 @@ static efi_status_t update_fdt(void *orig_fdt, unsigned long orig_fdt_size,
@@ -1269,7 +1269,7 @@ index f01450b499754..db12fcc9580db 100644
  	fdt_pack(fdt);
  
 diff --git a/drivers/firmware/efi/libstub/secureboot.c b/drivers/firmware/efi/libstub/secureboot.c
-index 516f4f0069bd2..380354755108b 100644
+index 516f4f0069bd..380354755108 100644
 --- a/drivers/firmware/efi/libstub/secureboot.c
 +++ b/drivers/firmware/efi/libstub/secureboot.c
 @@ -29,10 +29,13 @@ enum efi_secureboot_mode efi_get_secureboot(void)
@@ -1306,7 +1306,7 @@ index 516f4f0069bd2..380354755108b 100644
  }
 diff --git a/drivers/firmware/efi/secureboot.c b/drivers/firmware/efi/secureboot.c
 new file mode 100644
-index 0000000000000..de0a3714a5d44
+index 000000000000..de0a3714a5d4
 --- /dev/null
 +++ b/drivers/firmware/efi/secureboot.c
 @@ -0,0 +1,38 @@
@@ -1349,7 +1349,7 @@ index 0000000000000..de0a3714a5d44
 +	}
 +}
 diff --git a/drivers/gpu/drm/drm_pagemap.c b/drivers/gpu/drm/drm_pagemap.c
-index bbef0c225b7e2..cebbade265e4e 100644
+index bbef0c225b7e..cebbade265e4 100644
 --- a/drivers/gpu/drm/drm_pagemap.c
 +++ b/drivers/gpu/drm/drm_pagemap.c
 @@ -12,6 +12,12 @@
@@ -1389,7 +1389,7 @@ index bbef0c225b7e2..cebbade265e4e 100644
  
  			for (j = 1; j < NR_PAGES(order) && i + j < npages; j++)
 diff --git a/drivers/hwtracing/coresight/coresight-etm4x-core.c b/drivers/hwtracing/coresight/coresight-etm4x-core.c
-index 726b0ec9cc2df..f23a6031b2caf 100644
+index 726b0ec9cc2d..f23a6031b2ca 100644
 --- a/drivers/hwtracing/coresight/coresight-etm4x-core.c
 +++ b/drivers/hwtracing/coresight/coresight-etm4x-core.c
 @@ -12,6 +12,7 @@
@@ -1440,7 +1440,7 @@ index 726b0ec9cc2df..f23a6031b2caf 100644
  	platform_driver_unregister(&etm4_platform_driver);
  	etm4_pm_clear();
 diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index b486b8bbd1fcd..79faf9296c556 100644
+index b486b8bbd1fc..79faf9296c55 100644
 --- a/drivers/iommu/iommu.c
 +++ b/drivers/iommu/iommu.c
 @@ -8,6 +8,7 @@
@@ -1480,7 +1480,7 @@ index b486b8bbd1fcd..79faf9296c556 100644
   * iommu_setup_default_domain - Set the default_domain for the group
   * @group: Group to change
 diff --git a/drivers/message/fusion/mptsas.c b/drivers/message/fusion/mptsas.c
-index c362f09a8c555..bcda62d89ecdb 100644
+index c362f09a8c55..bcda62d89ecd 100644
 --- a/drivers/message/fusion/mptsas.c
 +++ b/drivers/message/fusion/mptsas.c
 @@ -5377,6 +5377,10 @@ static void mptsas_remove(struct pci_dev *pdev)
@@ -1503,7 +1503,7 @@ index c362f09a8c555..bcda62d89ecdb 100644
  };
  MODULE_DEVICE_TABLE(pci, mptsas_pci_table);
 diff --git a/drivers/message/fusion/mptspi.c b/drivers/message/fusion/mptspi.c
-index 56892b1f3de2e..b0e55913bb2e9 100644
+index 56892b1f3de2..b0e55913bb2e 100644
 --- a/drivers/message/fusion/mptspi.c
 +++ b/drivers/message/fusion/mptspi.c
 @@ -1240,12 +1240,17 @@ static struct spi_function_template mptspi_transport_functions = {
@@ -1525,7 +1525,7 @@ index 56892b1f3de2e..b0e55913bb2e9 100644
  };
  MODULE_DEVICE_TABLE(pci, mptspi_pci_table);
 diff --git a/drivers/net/wireguard/main.c b/drivers/net/wireguard/main.c
-index a00671b58701f..eeef2766b8b3d 100644
+index a00671b58701..eeef2766b8b3 100644
 --- a/drivers/net/wireguard/main.c
 +++ b/drivers/net/wireguard/main.c
 @@ -12,6 +12,7 @@
@@ -1549,7 +1549,7 @@ index a00671b58701f..eeef2766b8b3d 100644
  	if (ret < 0)
  		goto err_allowedips;
 diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
-index 7efe808cdf0cc..1762720294720 100644
+index 7efe808cdf0c..176272029472 100644
 --- a/drivers/pci/pci-driver.c
 +++ b/drivers/pci/pci-driver.c
 @@ -19,6 +19,7 @@
@@ -1577,7 +1577,7 @@ index 7efe808cdf0cc..1762720294720 100644
  		return rc;
  	if (rc < 0) {
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 4a02fc80755da..3b9cf2fb0ce08 100644
+index 4a02fc80755d..3b9cf2fb0ce0 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
 @@ -4652,6 +4652,30 @@ static void quirk_aspeed_pci_bridge_no_alias(struct pci_dev *pdev)
@@ -1612,7 +1612,7 @@ index 4a02fc80755da..3b9cf2fb0ce08 100644
   * Intersil/Techwell TW686[4589]-based video capture cards have an empty (zero)
   * class code.  Fix it.
 diff --git a/drivers/scsi/hpsa.c b/drivers/scsi/hpsa.c
-index 14e9ba6931692..5c673c2b82320 100644
+index 14e9ba693169..5c673c2b8232 100644
 --- a/drivers/scsi/hpsa.c
 +++ b/drivers/scsi/hpsa.c
 @@ -82,7 +82,9 @@ MODULE_DESCRIPTION("Driver for HP Smart Array Controller version " \
@@ -1639,7 +1639,7 @@ index 14e9ba6931692..5c673c2b82320 100644
  };
  
 diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
-index 3c412c7fb6fe7..b7a0378027634 100644
+index 3c412c7fb6fe..b7a037802763 100644
 --- a/drivers/scsi/qla2xxx/qla_os.c
 +++ b/drivers/scsi/qla2xxx/qla_os.c
 @@ -8319,6 +8319,7 @@ static const struct pci_error_handlers qla2xxx_err_handler = {
@@ -1670,7 +1670,7 @@ index 3c412c7fb6fe7..b7a0378027634 100644
  	{ PCI_DEVICE(PCI_VENDOR_ID_QLOGIC, PCI_DEVICE_ID_QLOGIC_ISP2271) },
  	{ PCI_DEVICE(PCI_VENDOR_ID_QLOGIC, PCI_DEVICE_ID_QLOGIC_ISP2261) },
 diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index dc45df819c426..a7094f942a22c 100644
+index dc45df819c42..a7094f942a22 100644
 --- a/drivers/scsi/sd.c
 +++ b/drivers/scsi/sd.c
 @@ -145,6 +145,13 @@ static void sd_large_pool_destroy(void)
@@ -1700,7 +1700,7 @@ index dc45df819c426..a7094f942a22c 100644
  	if (err)
  		goto err_out_driver;
 diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 199d3f535a891..de41496a6abfe 100644
+index 199d3f535a89..de41496a6abf 100644
 --- a/drivers/usb/core/hub.c
 +++ b/drivers/usb/core/hub.c
 @@ -5912,6 +5912,13 @@ static void hub_event(struct work_struct *work)
@@ -1718,7 +1718,7 @@ index 199d3f535a891..de41496a6abfe 100644
  	 * disconnected while waiting for the lock to succeed. */
  	usb_lock_device(hdev);
 diff --git a/fs/afs/main.c b/fs/afs/main.c
-index 7a883c59976ff..907ec60e500a1 100644
+index 7a883c59976f..907ec60e500a 100644
 --- a/fs/afs/main.c
 +++ b/fs/afs/main.c
 @@ -194,6 +194,9 @@ static int __init afs_init(void)
@@ -1732,10 +1732,10 @@ index 7a883c59976ff..907ec60e500a1 100644
  
  error_proc:
 diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index e92a7fa90ae34..062f68f5b4e3c 100644
+index e550d00bce0b..a6aceeb6743f 100644
 --- a/fs/erofs/super.c
 +++ b/fs/erofs/super.c
-@@ -675,6 +675,9 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
+@@ -681,6 +681,9 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
  {
  	struct inode *inode;
  	struct erofs_sb_info *sbi = EROFS_SB(sb);
@@ -1745,7 +1745,7 @@ index e92a7fa90ae34..062f68f5b4e3c 100644
  	int err;
  
  	sb->s_magic = EROFS_SUPER_MAGIC;
-@@ -825,6 +828,12 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
+@@ -828,6 +831,12 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
  
  	sbi->dir_ra_bytes = EROFS_DIR_RA_BYTES;
  	erofs_info(sb, "mounted with root inode @ nid %llu.", sbi->root_nid);
@@ -1759,7 +1759,7 @@ index e92a7fa90ae34..062f68f5b4e3c 100644
  }
  
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 880f664d6c04b..ba70c690cd8a6 100644
+index 880f664d6c04..ba70c690cd8a 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
 @@ -5854,6 +5854,17 @@ static int __ext4_fill_super(struct fs_context *fc, struct super_block *sb)
@@ -1781,7 +1781,7 @@ index 880f664d6c04b..ba70c690cd8a6 100644
  	err = ext4_register_sysfs(sb);
  	if (err)
 diff --git a/include/linux/crypto.h b/include/linux/crypto.h
-index b7c97f1c47c92..0a484f45b24a9 100644
+index b7c97f1c47c9..0a484f45b24a 100644
 --- a/include/linux/crypto.h
 +++ b/include/linux/crypto.h
 @@ -152,6 +152,8 @@
@@ -1794,7 +1794,7 @@ index b7c97f1c47c92..0a484f45b24a9 100644
   * Miscellaneous stuff.
   */
 diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 1bdb4639acef2..8c945df3e5d20 100644
+index 1bdb4639acef..8c945df3e5d2 100644
 --- a/include/linux/efi.h
 +++ b/include/linux/efi.h
 @@ -45,6 +45,8 @@ struct screen_info;
@@ -1862,7 +1862,7 @@ index 1bdb4639acef2..8c945df3e5d20 100644
  enum efi_secureboot_mode efi_get_secureboot_mode(efi_get_variable_t *get_var)
  {
 diff --git a/include/linux/kernel.h b/include/linux/kernel.h
-index 4b11d1dc0a674..9d2591e493167 100644
+index 4b11d1dc0a67..9d2591e49316 100644
 --- a/include/linux/kernel.h
 +++ b/include/linux/kernel.h
 @@ -174,4 +174,32 @@ extern enum system_states system_state;
@@ -1899,7 +1899,7 @@ index 4b11d1dc0a674..9d2591e493167 100644
 +
  #endif
 diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 87d9d06710cb2..a0dca6e06628b 100644
+index 87d9d06710cb..a0dca6e06628 100644
 --- a/include/linux/lsm_hook_defs.h
 +++ b/include/linux/lsm_hook_defs.h
 @@ -460,6 +460,7 @@ LSM_HOOK(int, 0, bpf_token_capable, const struct bpf_token *token, int cap)
@@ -1911,7 +1911,7 @@ index 87d9d06710cb2..a0dca6e06628b 100644
  LSM_HOOK(int, 0, perf_event_open, int type)
  LSM_HOOK(int, 0, perf_event_alloc, struct perf_event *event)
 diff --git a/include/linux/module.h b/include/linux/module.h
-index 76f4f35964773..ea17e84823f8b 100644
+index 76f4f3596477..ea17e84823f8 100644
 --- a/include/linux/module.h
 +++ b/include/linux/module.h
 @@ -413,6 +413,7 @@ struct module {
@@ -1934,7 +1934,7 @@ index 76f4f35964773..ea17e84823f8b 100644
  DEFINE_FREE(module_put, struct module *, if (_T) module_put(_T))
  
 diff --git a/include/linux/panic.h b/include/linux/panic.h
-index 17e61b61c45f8..0aec9148a1bdc 100644
+index 17e61b61c45f..0aec9148a1bd 100644
 --- a/include/linux/panic.h
 +++ b/include/linux/panic.h
 @@ -89,7 +89,21 @@ static inline void set_arch_panic_timeout(int timeout, int arch_default_timeout)
@@ -1961,7 +1961,7 @@ index 17e61b61c45f8..0aec9148a1bdc 100644
  
  struct taint_flag {
 diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 4c1b1e557a607..75c08e39c8f3a 100644
+index 4c1b1e557a60..75c08e39c8f3 100644
 --- a/include/linux/pci.h
 +++ b/include/linux/pci.h
 @@ -1729,6 +1729,7 @@ int pci_add_dynid(struct pci_driver *drv,
@@ -1984,7 +1984,7 @@ index 4c1b1e557a607..75c08e39c8f3a 100644
  void pci_uevent_ers(struct pci_dev *pdev, enum  pci_ers_result err_type);
  #endif
 diff --git a/include/linux/random.h b/include/linux/random.h
-index 8a8064dc3970b..3238fab8f7498 100644
+index 8a8064dc3970..3238fab8f749 100644
 --- a/include/linux/random.h
 +++ b/include/linux/random.h
 @@ -9,6 +9,13 @@
@@ -2013,7 +2013,7 @@ index 8a8064dc3970b..3238fab8f7498 100644
  #endif
 diff --git a/include/linux/rh_flags.h b/include/linux/rh_flags.h
 new file mode 100644
-index 0000000000000..4bb0f5585df0b
+index 000000000000..4bb0f5585df0
 --- /dev/null
 +++ b/include/linux/rh_flags.h
 @@ -0,0 +1,34 @@
@@ -2053,7 +2053,7 @@ index 0000000000000..4bb0f5585df0b
 +#endif
 diff --git a/include/linux/rh_kabi.h b/include/linux/rh_kabi.h
 new file mode 100644
-index 0000000000000..5139cb2cabdc0
+index 000000000000..5139cb2cabdc
 --- /dev/null
 +++ b/include/linux/rh_kabi.h
 @@ -0,0 +1,541 @@
@@ -2600,7 +2600,7 @@ index 0000000000000..5139cb2cabdc0
 +#endif /* _LINUX_RH_KABI_H */
 diff --git a/include/linux/rh_waived.h b/include/linux/rh_waived.h
 new file mode 100644
-index 0000000000000..d62a9e896b5ee
+index 000000000000..d62a9e896b5e
 --- /dev/null
 +++ b/include/linux/rh_waived.h
 @@ -0,0 +1,19 @@
@@ -2624,7 +2624,7 @@ index 0000000000000..d62a9e896b5ee
 +
 +#endif /* _RH_WAIVED_H */
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index adde12445b41d..0558c7266daa1 100644
+index adde12445b41..0558c7266daa 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -868,9 +868,15 @@ struct task_struct {
@@ -2656,7 +2656,7 @@ index adde12445b41d..0558c7266daa1 100644
  	 * Pointers to the (original) parent process, youngest child, younger sibling,
  	 * older sibling, respectively.  (p->father can be replaced with
 diff --git a/include/linux/security.h b/include/linux/security.h
-index 40831fab54709..5f1e561d57ae9 100644
+index 40831fab5470..5f1e561d57ae 100644
 --- a/include/linux/security.h
 +++ b/include/linux/security.h
 @@ -2469,4 +2469,13 @@ static inline void security_initramfs_populated(void)
@@ -2674,7 +2674,7 @@ index 40831fab54709..5f1e561d57ae9 100644
 +
  #endif /* ! __LINUX_SECURITY_H */
 diff --git a/init/main.c b/init/main.c
-index f147803450513..9dcfacad651e2 100644
+index f14780345051..9dcfacad651e 100644
 --- a/init/main.c
 +++ b/init/main.c
 @@ -1321,8 +1321,10 @@ static bool __init_or_module initcall_blacklisted(initcall_t fn)
@@ -2699,7 +2699,7 @@ index f147803450513..9dcfacad651e2 100644
  		if (!strcmp(fn_name, entry->buf)) {
  			pr_debug("initcall %s blacklisted\n", fn_name);
 diff --git a/kernel/Makefile b/kernel/Makefile
-index 4ff92e24680c5..cdafe39a38f0e 100644
+index 4ff92e24680c..cdafe39a38f0 100644
 --- a/kernel/Makefile
 +++ b/kernel/Makefile
 @@ -12,6 +12,8 @@ obj-y     = fork.o exec_domain.o exec_state.o panic.o \
@@ -2712,7 +2712,7 @@ index 4ff92e24680c5..cdafe39a38f0e 100644
  obj-$(CONFIG_VHOST_TASK) += vhost_task.o
  
 diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 6742f5be86586..7302258292f27 100644
+index 6742f5be8658..7302258292f2 100644
 --- a/kernel/bpf/core.c
 +++ b/kernel/bpf/core.c
 @@ -555,7 +555,12 @@ void bpf_prog_kallsyms_del_all(struct bpf_prog *fp)
@@ -2729,7 +2729,7 @@ index 6742f5be86586..7302258292f27 100644
  long bpf_jit_limit_max __read_mostly;
  
 diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 91d078bb13d2d..285d33d917e08 100644
+index 91d078bb13d2..285d33d917e0 100644
 --- a/kernel/bpf/syscall.c
 +++ b/kernel/bpf/syscall.c
 @@ -28,6 +28,7 @@
@@ -2777,7 +2777,7 @@ index 91d078bb13d2d..285d33d917e08 100644
  	}
  
 diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 34e0204ea37c1..fa46faf7a97e3 100644
+index 34e0204ea37c..fa46faf7a97e 100644
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
 @@ -67,6 +67,8 @@
@@ -2829,7 +2829,7 @@ index 34e0204ea37c1..fa46faf7a97e3 100644
  
  #ifdef CONFIG_MODULE_DEBUGFS
 diff --git a/kernel/module/signing.c b/kernel/module/signing.c
-index 590ba29c85aba..02153d857531d 100644
+index 590ba29c85ab..02153d857531 100644
 --- a/kernel/module/signing.c
 +++ b/kernel/module/signing.c
 @@ -61,10 +61,17 @@ int mod_verify_sig(const void *mod, struct load_info *info)
@@ -2852,7 +2852,7 @@ index 590ba29c85aba..02153d857531d 100644
  
  int module_sig_check(struct load_info *info, int flags)
 diff --git a/kernel/panic.c b/kernel/panic.c
-index 91e48d33b7dbb..b19fcc0d8d4e0 100644
+index 91e48d33b7db..b19fcc0d8d4e 100644
 --- a/kernel/panic.c
 +++ b/kernel/panic.c
 @@ -825,6 +825,17 @@ const struct taint_flag taint_flags[TAINT_FLAGS_COUNT] = {
@@ -2875,7 +2875,7 @@ index 91e48d33b7dbb..b19fcc0d8d4e0 100644
  #undef TAINT_FLAG
 diff --git a/kernel/rh_flags.c b/kernel/rh_flags.c
 new file mode 100644
-index 0000000000000..10d26958f840c
+index 000000000000..10d26958f840
 --- /dev/null
 +++ b/kernel/rh_flags.c
 @@ -0,0 +1,115 @@
@@ -2996,7 +2996,7 @@ index 0000000000000..10d26958f840c
 +subsys_initcall(rh_flags_init);
 diff --git a/kernel/rh_messages.c b/kernel/rh_messages.c
 new file mode 100644
-index 0000000000000..bb69e8965748b
+index 000000000000..bb69e8965748
 --- /dev/null
 +++ b/kernel/rh_messages.c
 @@ -0,0 +1,414 @@
@@ -3416,7 +3416,7 @@ index 0000000000000..bb69e8965748b
 +}
 diff --git a/kernel/rh_messages.h b/kernel/rh_messages.h
 new file mode 100644
-index 0000000000000..f741e7e1ef27b
+index 000000000000..f741e7e1ef27
 --- /dev/null
 +++ b/kernel/rh_messages.h
 @@ -0,0 +1,334 @@
@@ -3756,7 +3756,7 @@ index 0000000000000..f741e7e1ef27b
 +#endif /* __RH_MESSAGES_H */
 diff --git a/kernel/rh_waived.c b/kernel/rh_waived.c
 new file mode 100644
-index 0000000000000..20966f7c7277f
+index 000000000000..20966f7c7277
 --- /dev/null
 +++ b/kernel/rh_waived.c
 @@ -0,0 +1,147 @@
@@ -3908,7 +3908,7 @@ index 0000000000000..20966f7c7277f
 +}
 +late_initcall(__add_rh_flag);
 diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
-index 19e96b30a122f..f07be3c74b16b 100644
+index 19e96b30a122..f07be3c74b16 100644
 --- a/scripts/Makefile.lib
 +++ b/scripts/Makefile.lib
 @@ -207,7 +207,10 @@ objtool-args-$(CONFIG_STACK_VALIDATION)			+= --stackval
@@ -3923,7 +3923,7 @@ index 19e96b30a122f..f07be3c74b16b 100644
  objtool-args = $(objtool-args-y)					\
  	$(if $(delay-objtool), --link)					\
 diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
-index 75374c64b8cc7..62f1549582fd2 100644
+index 75374c64b8cc..62f1549582fd 100644
 --- a/scripts/mod/modpost.c
 +++ b/scripts/mod/modpost.c
 @@ -27,6 +27,7 @@
@@ -3956,7 +3956,7 @@ index 75374c64b8cc7..62f1549582fd2 100644
  	ret = snprintf(fname, sizeof(fname), "%s.mod.c", mod->name);
  	if (ret >= sizeof(fname)) {
 diff --git a/scripts/tags.sh b/scripts/tags.sh
-index 41e38df969840..d35505058ebb1 100755
+index 41e38df96984..d35505058ebb 100755
 --- a/scripts/tags.sh
 +++ b/scripts/tags.sh
 @@ -16,6 +16,8 @@ fi
@@ -3969,7 +3969,7 @@ index 41e38df969840..d35505058ebb1 100755
  # ignore arbitrary directories
  if [ -n "${IGNORE_DIRS}" ]; then
 diff --git a/security/integrity/platform_certs/load_uefi.c b/security/integrity/platform_certs/load_uefi.c
-index c0d6948446c30..bed56532e206c 100644
+index c0d6948446c3..bed56532e206 100644
 --- a/security/integrity/platform_certs/load_uefi.c
 +++ b/security/integrity/platform_certs/load_uefi.c
 @@ -74,7 +74,8 @@ static __init void *get_cert_list(efi_char16_t *name, efi_guid_t *guid,
@@ -3993,7 +3993,7 @@ index c0d6948446c30..bed56532e206c 100644
  	}
  
 diff --git a/security/lockdown/Kconfig b/security/lockdown/Kconfig
-index e84ddf4840101..d0501353a4b95 100644
+index e84ddf484010..d0501353a4b9 100644
 --- a/security/lockdown/Kconfig
 +++ b/security/lockdown/Kconfig
 @@ -16,6 +16,19 @@ config SECURITY_LOCKDOWN_LSM_EARLY
@@ -4017,7 +4017,7 @@ index e84ddf4840101..d0501353a4b95 100644
  	prompt "Kernel default lockdown mode"
  	default LOCK_DOWN_KERNEL_FORCE_NONE
 diff --git a/security/lockdown/lockdown.c b/security/lockdown/lockdown.c
-index 8d46886d2cca0..14a9cdff942b9 100644
+index 8d46886d2cca..14a9cdff942b 100644
 --- a/security/lockdown/lockdown.c
 +++ b/security/lockdown/lockdown.c
 @@ -72,6 +72,17 @@ static int lockdown_is_locked_down(enum lockdown_reason what)
@@ -4040,7 +4040,7 @@ index 8d46886d2cca0..14a9cdff942b9 100644
  };
 diff --git a/tools/testing/selftests/bpf/DENYLIST.rhel b/tools/testing/selftests/bpf/DENYLIST.rhel
 new file mode 100644
-index 0000000000000..9424a83c6f489
+index 000000000000..9424a83c6f48
 --- /dev/null
 +++ b/tools/testing/selftests/bpf/DENYLIST.rhel
 @@ -0,0 +1,76 @@
@@ -4121,7 +4121,7 @@ index 0000000000000..9424a83c6f489
 +test_bpffs                                       # needs CONFIG_BPF_PRELOAD
 +tunnel                                           # needs CONFIG_NET_FOU
 diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/selftests/bpf/Makefile.skel
-index e8699903feef2..652a116258313 100644
+index e8699903feef..652a11625831 100644
 --- a/tools/testing/selftests/bpf/Makefile.skel
 +++ b/tools/testing/selftests/bpf/Makefile.skel
 @@ -38,7 +38,7 @@ LSKELS := fexit_sleep.c trace_printk.c trace_vprintk.c map_ptr_kern.c 	\
@@ -4134,7 +4134,7 @@ index e8699903feef2..652a116258313 100644
  SKEL_BLACKLIST += $(LSKELS) $(LSKELS_SIGNED)
  
 diff --git a/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c b/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c
-index 1d7a2f1e07317..b22f3a9cb8b80 100644
+index 1d7a2f1e0731..b22f3a9cb8b8 100644
 --- a/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c
 +++ b/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c
 @@ -7,7 +7,6 @@
