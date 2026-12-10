@@ -1,6 +1,18 @@
-* Wed Dec 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b83b037f934e.48]
+* Thu Dec 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.07aa4b02beee.49]
 - Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
 - sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+Resolves: 
+
+* Thu Dec 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.07aa4b02beee.48]
+- redhat/configs: simplify CONFIG_QCOM_SOC selection (Eric Chanudet)
+- redhat/configs: automotive: make NLS_ASCII built-in (Jared Kangas)
+- redhat/configs: Always enable CONFIG_BPF_KPROBE_OVERRIDE (Viktor Malik)
+- redhat/configs: Enable CONFIG_FUNCTION_ERROR_INJECTION (Viktor Malik)
+- move CONFIG_SWIOTLB_DYNAMIC to common (Paolo Bonzini)
+- unify CONFIG_CPU_IDLE definitions (Paolo Bonzini)
+- redhat/configs: enable CONFIG_ANON_VMA_NAME for debug builds (Daniel P. Berrangé)
+- redhat: remove gemini versioning (Charles Haithcock)
+- Linux v7.4.0-0.rc6.07aa4b02beee
 Resolves: 
 
 * Wed Dec 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b83b037f934e.47]
