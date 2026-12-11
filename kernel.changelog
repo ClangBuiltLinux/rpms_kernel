@@ -1,6 +1,13 @@
-* Thu Dec 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.07aa4b02beee.49]
+* Fri Dec 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b3b75d4f18c4.50]
 - Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
 - sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+Resolves: 
+
+* Fri Dec 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b3b75d4f18c4.49]
+- redhat: def_variants.yaml.rhel: pin modules-partner kmods (Jan Stancek)
+- redhat/configs: automotive: enable Toradex i.MX8MP RTCs (Jared Kangas)
+- redhat/configs: disable dm-era and dm-switch in RHEL (Benjamin Marzinski)
+- Linux v7.4.0-0.rc6.b3b75d4f18c4
 Resolves: 
 
 * Thu Dec 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.07aa4b02beee.48]
