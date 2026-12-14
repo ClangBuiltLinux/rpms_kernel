@@ -169,18 +169,18 @@ Summary: The Linux kernel
 #  unreleased kernel development snapshot.
 %global released_kernel 1
 # define buildid .local
-%define specrpmversion 7.3.8
-%define specversion 7.3.8
+%define specrpmversion 7.3.9
+%define specversion 7.3.9
 %define patchversion 7.3
 %define pkgrelease 200
 %define kversion 7
-%define tarfile_release 7.3.8
+%define tarfile_release 7.3.9
 # This is needed to do merge window version magic
 %define patchlevel 3
 # This allows pkg_release to have configurable %%{?dist} tag
 %define specrelease 200%{?buildid}%{?dist}
 # This defines the kabi tarball version
-%define kabiversion 7.3.8
+%define kabiversion 7.3.9
 
 # If this variable is set to 1, a bpf selftests build failure will cause a
 # fatal kernel package build error
@@ -4827,8 +4827,13 @@ fi\
 #
 #
 %changelog
-* Sun Dec 06 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.3.8-200]
+* Mon Dec 14 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.3.9-200]
 - Default af_alg_restrict to unrestricted for F44 and older (Justin M. Forbes)
+
+* Mon Dec 14 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.3.9-0]
+- hwmon: (dell-smm) Add Dell Pro Precision 7 16 PW716260 to fan control whitelist (Shady Abu-Hussein)
+- interconnect: qcom: sc8280xp: Keep CN1 and PCI0 alive in the wake set (Xilin Wu)
+- Linux v7.3.9
 
 * Sun Dec 06 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.3.8-0]
 - media: ivsc: csi: Add sensor node in bound callback (Arpith Alexander)
