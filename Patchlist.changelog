@@ -1,8 +1,8 @@
-https://gitlab.com/cki-project/kernel-ark/-/commit/3e781754b0699028cafa45c149c9b05d5080e2a0
- 3e781754b0699028cafa45c149c9b05d5080e2a0 Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION"
+https://gitlab.com/cki-project/kernel-ark/-/commit/58e6d971169e4a946ffdcd40cf3943eb88610974
+ 58e6d971169e4a946ffdcd40cf3943eb88610974 Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION"
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/220c1b591ab21e0ad7eb2d1f81c344df695e6f4e
- 220c1b591ab21e0ad7eb2d1f81c344df695e6f4e sched: move stack_canary to the start of the randomizable region
+https://gitlab.com/cki-project/kernel-ark/-/commit/a4f78672804b38c993cd04d39a2eafeec4633b2e
+ a4f78672804b38c993cd04d39a2eafeec4633b2e sched: move stack_canary to the start of the randomizable region
 
 https://gitlab.com/cki-project/kernel-ark/-/commit/344afe0f30cf2afb77bc8ac97c35bc687282ff14
  344afe0f30cf2afb77bc8ac97c35bc687282ff14 rh_messages.h: remove linux/version.h

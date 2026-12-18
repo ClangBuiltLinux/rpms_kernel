@@ -1,6 +1,14 @@
-* Thu Dec 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.db76e4b3b62c.56]
+* Fri Dec 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.93204efc930b.57]
 - Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
 - sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+Resolves: 
+
+* Fri Dec 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.93204efc930b.56]
+- redhat: re-enable weak-modules for automotive (Eric Chanudet)
+- redhat: declare updates/weak-updates as %%dir in kernel-modules-core (Eric Chanudet)
+- redhat/configs: automotive: Disable CONFIG_SPMI (Mattijs Korpershoek)
+- redhat/configs: automotive: Set CONFIG_NVMEM_RCAR_EFUSE=m (Mattijs Korpershoek)
+- Linux v7.4.0-0.rc7.93204efc930b
 Resolves: 
 
 * Thu Dec 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.db76e4b3b62c.55]
