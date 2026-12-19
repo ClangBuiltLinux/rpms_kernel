@@ -169,18 +169,18 @@ Summary: The Linux kernel
 #  unreleased kernel development snapshot.
 %global released_kernel 1
 # define buildid .local
-%define specrpmversion 7.3.9
-%define specversion 7.3.9
+%define specrpmversion 7.3.10
+%define specversion 7.3.10
 %define patchversion 7.3
 %define pkgrelease 200
 %define kversion 7
-%define tarfile_release 7.3.9
+%define tarfile_release 7.3.10
 # This is needed to do merge window version magic
 %define patchlevel 3
 # This allows pkg_release to have configurable %%{?dist} tag
 %define specrelease 200%{?buildid}%{?dist}
 # This defines the kabi tarball version
-%define kabiversion 7.3.9
+%define kabiversion 7.3.10
 
 # If this variable is set to 1, a bpf selftests build failure will cause a
 # fatal kernel package build error
@@ -4827,8 +4827,13 @@ fi\
 #
 #
 %changelog
-* Mon Dec 14 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.3.9-200]
+* Sat Dec 19 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.3.10-200]
 - Default af_alg_restrict to unrestricted for F44 and older (Justin M. Forbes)
+
+* Sat Dec 19 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.3.10-0]
+- Config update for stable (Justin M. Forbes)
+- Revert "usb: pci-quirks: always assert xHCI OS ownership" (Mario Limonciello)
+- Linux v7.3.10
 
 * Mon Dec 14 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.3.9-0]
 - hwmon: (dell-smm) Add Dell Pro Precision 7 16 PW716260 to fan control whitelist (Shady Abu-Hussein)
