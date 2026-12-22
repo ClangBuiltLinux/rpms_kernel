@@ -79,10 +79,10 @@
  78 files changed, 2692 insertions(+), 115 deletions(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 62868c7461439..54c6c2ceb903c 100644
+index fb3f5e0f89cfd..2928a6a714574 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -6699,6 +6699,20 @@ Kernel parameters
+@@ -6705,6 +6705,20 @@ Kernel parameters
  		2	The "airplane mode" button toggles between everything
  			blocked and everything unblocked.
  
@@ -103,7 +103,7 @@ index 62868c7461439..54c6c2ceb903c 100644
  	ring3mwait=disable
  			[KNL] Disable ring 3 MONITOR/MWAIT feature on supported
  			CPUs.
-@@ -8121,6 +8135,15 @@ Kernel parameters
+@@ -8127,6 +8141,15 @@ Kernel parameters
  	unknown_nmi_panic
  			[X86] Cause panic on unknown NMI.
  
@@ -1718,7 +1718,7 @@ index 199d3f535a891..de41496a6abfe 100644
  	 * disconnected while waiting for the lock to succeed. */
  	usb_lock_device(hdev);
 diff --git a/fs/afs/main.c b/fs/afs/main.c
-index 7a883c59976ff..907ec60e500a1 100644
+index b12725f1d3d5c..9fa5bdeaf27b5 100644
 --- a/fs/afs/main.c
 +++ b/fs/afs/main.c
 @@ -194,6 +194,9 @@ static int __init afs_init(void)
@@ -1732,7 +1732,7 @@ index 7a883c59976ff..907ec60e500a1 100644
  
  error_proc:
 diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index e550d00bce0b3..a6aceeb6743f0 100644
+index 2b94eb17cd33b..9609f710d2b87 100644
 --- a/fs/erofs/super.c
 +++ b/fs/erofs/super.c
 @@ -681,6 +681,9 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
@@ -1759,10 +1759,10 @@ index e550d00bce0b3..a6aceeb6743f0 100644
  }
  
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 880f664d6c04b..ba70c690cd8a6 100644
+index 1e21043e8df3b..7b5b068848672 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -5854,6 +5854,17 @@ static int __ext4_fill_super(struct fs_context *fc, struct super_block *sb)
+@@ -5855,6 +5855,17 @@ static int __ext4_fill_super(struct fs_context *fc, struct super_block *sb)
  	atomic_set(&sbi->s_warning_count, 0);
  	atomic_set(&sbi->s_msg_count, 0);
  
@@ -1911,10 +1911,10 @@ index 87d9d06710cb2..a0dca6e06628b 100644
  LSM_HOOK(int, 0, perf_event_open, int type)
  LSM_HOOK(int, 0, perf_event_alloc, struct perf_event *event)
 diff --git a/include/linux/module.h b/include/linux/module.h
-index 76f4f35964773..ea17e84823f8b 100644
+index b5ea9698cea98..03e1d83e91edc 100644
 --- a/include/linux/module.h
 +++ b/include/linux/module.h
-@@ -413,6 +413,7 @@ struct module {
+@@ -414,6 +414,7 @@ struct module {
  	struct module_attribute *modinfo_attrs;
  	const char *version;
  	const char *srcversion;
@@ -1922,7 +1922,7 @@ index 76f4f35964773..ea17e84823f8b 100644
  	const char *imported_namespaces;
  	struct kobject *holders_dir;
  
-@@ -1029,6 +1030,10 @@ static inline unsigned long find_kallsyms_symbol_value(struct module *mod,
+@@ -1042,6 +1043,10 @@ static inline unsigned long find_kallsyms_symbol_value(struct module *mod,
  
  #endif  /* CONFIG_MODULES && CONFIG_KALLSYMS */
  
@@ -2656,10 +2656,10 @@ index adde12445b41d..0558c7266daa1 100644
  	 * Pointers to the (original) parent process, youngest child, younger sibling,
  	 * older sibling, respectively.  (p->father can be replaced with
 diff --git a/include/linux/security.h b/include/linux/security.h
-index 40831fab54709..5f1e561d57ae9 100644
+index 0f6ef39e20746..68ed8d4da2c3f 100644
 --- a/include/linux/security.h
 +++ b/include/linux/security.h
-@@ -2469,4 +2469,13 @@ static inline void security_initramfs_populated(void)
+@@ -2471,4 +2471,13 @@ static inline void security_initramfs_populated(void)
  }
  #endif /* CONFIG_SECURITY */
  
@@ -2699,7 +2699,7 @@ index f147803450513..9dcfacad651e2 100644
  		if (!strcmp(fn_name, entry->buf)) {
  			pr_debug("initcall %s blacklisted\n", fn_name);
 diff --git a/kernel/Makefile b/kernel/Makefile
-index 4ff92e24680c5..cdafe39a38f0e 100644
+index da712b4399ffc..28ffe5e5b4c74 100644
 --- a/kernel/Makefile
 +++ b/kernel/Makefile
 @@ -12,6 +12,8 @@ obj-y     = fork.o exec_domain.o exec_state.o panic.o \
@@ -2712,7 +2712,7 @@ index 4ff92e24680c5..cdafe39a38f0e 100644
  obj-$(CONFIG_VHOST_TASK) += vhost_task.o
  
 diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 6742f5be86586..7302258292f27 100644
+index 2118f20bf3cab..86f5256467142 100644
 --- a/kernel/bpf/core.c
 +++ b/kernel/bpf/core.c
 @@ -555,7 +555,12 @@ void bpf_prog_kallsyms_del_all(struct bpf_prog *fp)
