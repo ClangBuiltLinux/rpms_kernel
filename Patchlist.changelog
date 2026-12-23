@@ -1,468 +1,474 @@
-https://gitlab.com/cki-project/kernel-ark/-/commit/d0408c0391b4504f5220483bcde066486487c75a
- d0408c0391b4504f5220483bcde066486487c75a Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION"
+https://gitlab.com/cki-project/kernel-ark/-/commit/43a14ecc448158e252d31c8db6909e2c039d35dc
+ 43a14ecc448158e252d31c8db6909e2c039d35dc tags.sh: Ignore redhat/rpm
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/874fb3bd754708baa68b5cd2d8b53fb0eabbea86
- 874fb3bd754708baa68b5cd2d8b53fb0eabbea86 sched: move stack_canary to the start of the randomizable region
+https://gitlab.com/cki-project/kernel-ark/-/commit/ac92db51eae7bc1d14f3536ae0c3ea0cc8b4416b
+ ac92db51eae7bc1d14f3536ae0c3ea0cc8b4416b modules: add rhelversion MODULE_INFO tag
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/344afe0f30cf2afb77bc8ac97c35bc687282ff14
- 344afe0f30cf2afb77bc8ac97c35bc687282ff14 rh_messages.h: remove linux/version.h
+https://gitlab.com/cki-project/kernel-ark/-/commit/e5bad71d9bb6a4934571039dda9c1b74cac27061
+ e5bad71d9bb6a4934571039dda9c1b74cac27061 Revert "tags.sh: Ignore redhat/rpm"
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/2ae85a8196f764c91e04e9d4612fcbe75e792166
- 2ae85a8196f764c91e04e9d4612fcbe75e792166 random: set vdso is_ready later during boot process
+https://gitlab.com/cki-project/kernel-ark/-/commit/d0e9eb210072556b7d29cfa28fac3d268343a325
+ d0e9eb210072556b7d29cfa28fac3d268343a325 Revert "modules: add rhelversion MODULE_INFO tag"
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/85da6d37302a01d633bedbb291ada883e3699222
- 85da6d37302a01d633bedbb291ada883e3699222 random: Drop the extrng module reference when import_ubuf() fails
+https://gitlab.com/cki-project/kernel-ark/-/commit/c0ce6b32fb27f0592a5bcee84b7bf60eeabe181a
+ c0ce6b32fb27f0592a5bcee84b7bf60eeabe181a rh_messages.h: remove linux/version.h
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/6c23069d9e803e9e617a76d5c376fb8ebb5e71d3
- 6c23069d9e803e9e617a76d5c376fb8ebb5e71d3 rh_messages.h: Disable ConnectX-10 NVLink-C2C device
+https://gitlab.com/cki-project/kernel-ark/-/commit/27992657adc447fb262f0a4f636d112d7dcefc9e
+ 27992657adc447fb262f0a4f636d112d7dcefc9e random: set vdso is_ready later during boot process
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/9733c7ff7e2a3dd33a1faa40c41a2c94a4536930
- 9733c7ff7e2a3dd33a1faa40c41a2c94a4536930 [redhat] drivers/scsi/sd.c: cleanup
+https://gitlab.com/cki-project/kernel-ark/-/commit/f4cab04c8509ba469af3ded487d18fdc8170ecd3
+ f4cab04c8509ba469af3ded487d18fdc8170ecd3 random: Drop the extrng module reference when import_ubuf() fails
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/24c2cafc6000847b56a3deb028d1f1eda788c144
- 24c2cafc6000847b56a3deb028d1f1eda788c144 redhat: rh_flags: mark !CONFIG_RHEL_DIFFERENCES stubs as static inline
+https://gitlab.com/cki-project/kernel-ark/-/commit/5e5c92fd56b60b62a7b9b6bf8adccdb794dbd60a
+ 5e5c92fd56b60b62a7b9b6bf8adccdb794dbd60a rh_messages.h: Disable ConnectX-10 NVLink-C2C device
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/c12d2fbffc44233f1a02811427ad628c7f5cf3e0
- c12d2fbffc44233f1a02811427ad628c7f5cf3e0 redhat: Add DENYLIST.rhel to BPF selftests
+https://gitlab.com/cki-project/kernel-ark/-/commit/937bfc0a1f663e20291ee3a288803a26b049edc8
+ 937bfc0a1f663e20291ee3a288803a26b049edc8 [redhat] drivers/scsi/sd.c: cleanup
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/3ba539905f12c9b3373fe36d991744ff86851f3e
- 3ba539905f12c9b3373fe36d991744ff86851f3e Fix up rebase typo in drivers/pci/quirks.c
+https://gitlab.com/cki-project/kernel-ark/-/commit/d3963143f944f1e492a87c9156aec1d96617c7c7
+ d3963143f944f1e492a87c9156aec1d96617c7c7 redhat: rh_flags: mark !CONFIG_RHEL_DIFFERENCES stubs as static inline
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/fcd7d6abed8759ad962ae8f3e68b5354f6356a38
- fcd7d6abed8759ad962ae8f3e68b5354f6356a38 rh_message.h: update support status of mlx5 devices
+https://gitlab.com/cki-project/kernel-ark/-/commit/0dc3dfa16e48e6e455552f819645d6230ed042c7
+ 0dc3dfa16e48e6e455552f819645d6230ed042c7 redhat: Add DENYLIST.rhel to BPF selftests
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/17381702d2ae5101d673cca303ed1224a6dc3552
- 17381702d2ae5101d673cca303ed1224a6dc3552 efi: Fix swapped arguments to bsearch() in efi_status_to_*()
+https://gitlab.com/cki-project/kernel-ark/-/commit/ccacada999092758ea6313bc59fdd51b57d03ea5
+ ccacada999092758ea6313bc59fdd51b57d03ea5 Fix up rebase typo in drivers/pci/quirks.c
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/a405434fe825631a459fa1091c9d26e5cccaf659
- a405434fe825631a459fa1091c9d26e5cccaf659 Revert "Removing Obsolete hba pci-ids from rhel8"
+https://gitlab.com/cki-project/kernel-ark/-/commit/f85e3d09221de7ef224728ad9b7cda15ab9d898d
+ f85e3d09221de7ef224728ad9b7cda15ab9d898d rh_message.h: update support status of mlx5 devices
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/580c13675f21d3e67f19f403a393da07c21c6fbe
- 580c13675f21d3e67f19f403a393da07c21c6fbe rh_messages.h: add missing lpfc devices
+https://gitlab.com/cki-project/kernel-ark/-/commit/2de9a597208b6dca45e082174faff44333f80394
+ 2de9a597208b6dca45e082174faff44333f80394 efi: Fix swapped arguments to bsearch() in efi_status_to_*()
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/8e64332ff8f31fc43a292c79276cf55d5a928536
- 8e64332ff8f31fc43a292c79276cf55d5a928536 kernel: extend rh_waived to cope better with the CVE mitigations case
+https://gitlab.com/cki-project/kernel-ark/-/commit/74afb68f77169baf5849252ebcc2f41f71f83766
+ 74afb68f77169baf5849252ebcc2f41f71f83766 Revert "Removing Obsolete hba pci-ids from rhel8"
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/f204be85b2f1d94423c793bad2edf4d1ee322e46
- f204be85b2f1d94423c793bad2edf4d1ee322e46 rh_messages.h: add missing aacraid device
+https://gitlab.com/cki-project/kernel-ark/-/commit/51d0c388278e62b200e3d0a7cb35f6a80da55712
+ 51d0c388278e62b200e3d0a7cb35f6a80da55712 rh_messages.h: add missing lpfc devices
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/cf08f5f762ec98e4cf17baddf0b287ece15fdbbc
- cf08f5f762ec98e4cf17baddf0b287ece15fdbbc rh_messages.h: update unmaintained drivers
+https://gitlab.com/cki-project/kernel-ark/-/commit/d2762f48459097bad560f82888f600071cd7502a
+ d2762f48459097bad560f82888f600071cd7502a kernel: extend rh_waived to cope better with the CVE mitigations case
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/3af17d25e1a94698c525040748197a9c5a8fa277
- 3af17d25e1a94698c525040748197a9c5a8fa277 arm64: add early lockdown for secure boot
+https://gitlab.com/cki-project/kernel-ark/-/commit/16f7f929268acb0248ca8823fb7ff00cd42dc76e
+ 16f7f929268acb0248ca8823fb7ff00cd42dc76e rh_messages.h: add missing aacraid device
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/c0e32bd42dd637adbc1b0ff8d97d610844865761
- c0e32bd42dd637adbc1b0ff8d97d610844865761 efi: pass secure boot mode to kernel proper
+https://gitlab.com/cki-project/kernel-ark/-/commit/8b150662a88201049e50a19c0e75d1a6ea5f1dab
+ 8b150662a88201049e50a19c0e75d1a6ea5f1dab rh_messages.h: update unmaintained drivers
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/886c3483e1c45e8550acae9d1fd8ccac52e04e27
- 886c3483e1c45e8550acae9d1fd8ccac52e04e27 selftests/bpf: Remove ksyms_weak_lskel test
+https://gitlab.com/cki-project/kernel-ark/-/commit/31d645de5680026dc9ac33123de4abbaa96b2470
+ 31d645de5680026dc9ac33123de4abbaa96b2470 arm64: add early lockdown for secure boot
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/63119183eb54d83d0c71f7151beba50681bd9aaf
- 63119183eb54d83d0c71f7151beba50681bd9aaf Simplify include Makefile.rhelver
+https://gitlab.com/cki-project/kernel-ark/-/commit/9a5a4c822f4eb6441efa701601afdad8a5aec019
+ 9a5a4c822f4eb6441efa701601afdad8a5aec019 efi: pass secure boot mode to kernel proper
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/17853d99d7ca9e5e927d8df9f67928e41ef97d97
- 17853d99d7ca9e5e927d8df9f67928e41ef97d97 redhat: make ENABLE_WERROR also enable OBJTOOL_WERROR
+https://gitlab.com/cki-project/kernel-ark/-/commit/c2681e8f12794c08e5123e4f45e0a76269716a99
+ c2681e8f12794c08e5123e4f45e0a76269716a99 selftests/bpf: Remove ksyms_weak_lskel test
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/c7580c032b64dab7d50a3d769045a846c5d35643
- c7580c032b64dab7d50a3d769045a846c5d35643 main.c: fix initcall blacklisted
+https://gitlab.com/cki-project/kernel-ark/-/commit/510689bf656f931d55dd766b463b94c0378f1d43
+ 510689bf656f931d55dd766b463b94c0378f1d43 Simplify include Makefile.rhelver
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/a30261871e8640c58d19ede26e461997947f3e66
- a30261871e8640c58d19ede26e461997947f3e66 arch/x86/kernel/setup.c: fix rh_check_supported
+https://gitlab.com/cki-project/kernel-ark/-/commit/bcefa619ca89e0f143534cd4fe09e8eef3995a54
+ bcefa619ca89e0f143534cd4fe09e8eef3995a54 redhat: make ENABLE_WERROR also enable OBJTOOL_WERROR
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/c00c6bd9cedb4acdbc87d4e61c0a5bcc12c36deb
- c00c6bd9cedb4acdbc87d4e61c0a5bcc12c36deb efi,lockdown: fix kernel lockdown on Secure Boot
+https://gitlab.com/cki-project/kernel-ark/-/commit/86f5dec72f241775901e144712c901fd3fca42d1
+ 86f5dec72f241775901e144712c901fd3fca42d1 main.c: fix initcall blacklisted
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/7699bb63ef53f210a787cc1a0de02b920917b647
- 7699bb63ef53f210a787cc1a0de02b920917b647 redhat: automotive: define CONFIG_RH_AUTOMOTIVE
+https://gitlab.com/cki-project/kernel-ark/-/commit/643c97bcf65b2422f3a21029e6475f9f94db6d4a
+ 643c97bcf65b2422f3a21029e6475f9f94db6d4a arch/x86/kernel/setup.c: fix rh_check_supported
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/690f21589b48d15c1bb1dee0124265dd10346a67
- 690f21589b48d15c1bb1dee0124265dd10346a67 redhat: fix modules.order target
+https://gitlab.com/cki-project/kernel-ark/-/commit/0e33ef89ecdf6574d60460b292dfc18613742d9a
+ 0e33ef89ecdf6574d60460b292dfc18613742d9a efi,lockdown: fix kernel lockdown on Secure Boot
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/fd3578643fb08532a9965f238a622afb2f20bec7
- fd3578643fb08532a9965f238a622afb2f20bec7 [redhat] rh_messages.h: driver and device updates
+https://gitlab.com/cki-project/kernel-ark/-/commit/f2efc34dbca985fb582780285952e614e96337cd
+ f2efc34dbca985fb582780285952e614e96337cd redhat: automotive: define CONFIG_RH_AUTOMOTIVE
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/3e28ae0b7dbda7b3d42143ad02cb5a9c142aa2dd
- 3e28ae0b7dbda7b3d42143ad02cb5a9c142aa2dd crypto: sig - Disable signing
+https://gitlab.com/cki-project/kernel-ark/-/commit/16ac1f7884c1a5170ba473e51976d627c527bc07
+ 16ac1f7884c1a5170ba473e51976d627c527bc07 redhat: fix modules.order target
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/1a8e23aa642ba82c78fc938fa9045a92cd3d1de2
- 1a8e23aa642ba82c78fc938fa9045a92cd3d1de2 [redhat] rh_messages.h: Mark BlueField-4 as disabled
+https://gitlab.com/cki-project/kernel-ark/-/commit/baac3043392e15a0ce964d91d719d473bf0be4fc
+ baac3043392e15a0ce964d91d719d473bf0be4fc [redhat] rh_messages.h: driver and device updates
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/e1b1577f9f7e33e92bd160e01ca65a869a7c430a
- e1b1577f9f7e33e92bd160e01ca65a869a7c430a Update the RHEL_DIFFERENCES help string
+https://gitlab.com/cki-project/kernel-ark/-/commit/2f86d70f73adea459a58726d249cd1b4688e7c5a
+ 2f86d70f73adea459a58726d249cd1b4688e7c5a crypto: sig - Disable signing
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/7ce01e08a148c761b8807a722708fbfd02172ec7
- 7ce01e08a148c761b8807a722708fbfd02172ec7 redhat: include resolve_btfids in kernel-devel
+https://gitlab.com/cki-project/kernel-ark/-/commit/f56127a5eb18afaf15f218d21d73ec280a300675
+ f56127a5eb18afaf15f218d21d73ec280a300675 [redhat] rh_messages.h: Mark BlueField-4 as disabled
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/fe856e0375d57e66d022d03310d241549a289e46
- fe856e0375d57e66d022d03310d241549a289e46 redhat: workaround CKI cross compilation for scripts
+https://gitlab.com/cki-project/kernel-ark/-/commit/676c198956009c1f05e8472747019e84f354863f
+ 676c198956009c1f05e8472747019e84f354863f Update the RHEL_DIFFERENCES help string
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/1101789295264789ee82adeebd90bc6f68758482
- 1101789295264789ee82adeebd90bc6f68758482 crypto: akcipher - Disable signing and decryption
+https://gitlab.com/cki-project/kernel-ark/-/commit/abd644fccb1b29ca3c6be804b5ff892f2462d2fa
+ abd644fccb1b29ca3c6be804b5ff892f2462d2fa redhat: include resolve_btfids in kernel-devel
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/735dce20dc817cbdd5bcb1246f18160d29ccefc5
- 735dce20dc817cbdd5bcb1246f18160d29ccefc5 crypto: dh - implement FIPS PCT
+https://gitlab.com/cki-project/kernel-ark/-/commit/f60d3ae1658aba5beace93881a28749c0668da08
+ f60d3ae1658aba5beace93881a28749c0668da08 redhat: workaround CKI cross compilation for scripts
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/7257aee9e515a8176bde007eafd84a83690756b8
- 7257aee9e515a8176bde007eafd84a83690756b8 crypto: ecdh - disallow plain "ecdh" usage in FIPS mode
+https://gitlab.com/cki-project/kernel-ark/-/commit/4d779844609f39f998a7900ae6d8fdc8253ea781
+ 4d779844609f39f998a7900ae6d8fdc8253ea781 crypto: akcipher - Disable signing and decryption
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/6846a5ecfe448fa7877b52c3ebd9df776af3d998
- 6846a5ecfe448fa7877b52c3ebd9df776af3d998 crypto: seqiv - flag instantiations as FIPS compliant
+https://gitlab.com/cki-project/kernel-ark/-/commit/d759dea07d6c3bcb97faaf072c4845a66827a2d9
+ d759dea07d6c3bcb97faaf072c4845a66827a2d9 crypto: dh - implement FIPS PCT
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/e1ce1dc4de971554e1cf7ac42289bde26796aece
- e1ce1dc4de971554e1cf7ac42289bde26796aece [kernel] bpf: set default value for bpf_jit_harden
+https://gitlab.com/cki-project/kernel-ark/-/commit/2463dfbac37b18b50d2bfc7f000b1d0093df10c9
+ 2463dfbac37b18b50d2bfc7f000b1d0093df10c9 crypto: ecdh - disallow plain "ecdh" usage in FIPS mode
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/0985c011f66ddc19f1fc5bfd8e8750873194f162
- 0985c011f66ddc19f1fc5bfd8e8750873194f162 not upstream: Disable vdso getrandom when FIPS is enabled
+https://gitlab.com/cki-project/kernel-ark/-/commit/17cb5c7c383b63fea0da76fccb16525ffab3c62c
+ 17cb5c7c383b63fea0da76fccb16525ffab3c62c crypto: seqiv - flag instantiations as FIPS compliant
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/f3a2414a491e8354a1067b838ff92cef678fcb6d
- f3a2414a491e8354a1067b838ff92cef678fcb6d Add support to rh_waived cmdline boot parameter
+https://gitlab.com/cki-project/kernel-ark/-/commit/dea4293804b4b224f4f6f423d4462bdd1b550bfd
+ dea4293804b4b224f4f6f423d4462bdd1b550bfd [kernel] bpf: set default value for bpf_jit_harden
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/7f89599be1852c22cfbd7d99b5d99ba6e5ada3b6
- 7f89599be1852c22cfbd7d99b5d99ba6e5ada3b6 rh_flags: fix failed when register_sysctl_sz rh_flags_table to kernel
+https://gitlab.com/cki-project/kernel-ark/-/commit/1485e639f9322c1bef82711d4cd07a7feedc6fb7
+ 1485e639f9322c1bef82711d4cd07a7feedc6fb7 not upstream: Disable vdso getrandom when FIPS is enabled
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/769f5f3b7606e400bd12604b36e77ef7beac16aa
- 769f5f3b7606e400bd12604b36e77ef7beac16aa [redhat] rh_flags: constify the ctl_table argument of proc_handler
+https://gitlab.com/cki-project/kernel-ark/-/commit/823feb2d6dffa838f7b377a1db6067937066535e
+ 823feb2d6dffa838f7b377a1db6067937066535e Add support to rh_waived cmdline boot parameter
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/f6b53024ef12add9520d3016b6b2a37b5e44db38
- f6b53024ef12add9520d3016b6b2a37b5e44db38 redhat: rh_flags: declare proper static methods when !CONFIG_RHEL_DIFFERENCES
+https://gitlab.com/cki-project/kernel-ark/-/commit/6c54d7f6439336fb61a64fb138be6157a783f432
+ 6c54d7f6439336fb61a64fb138be6157a783f432 rh_flags: fix failed when register_sysctl_sz rh_flags_table to kernel
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/4891279bb04051462b646c77cf7999194c139cfc
- 4891279bb04051462b646c77cf7999194c139cfc redhat: make bnx2xx drivers unmaintained in rhel-10
+https://gitlab.com/cki-project/kernel-ark/-/commit/a772a66351813d74b6838d7a21a268382c77cc67
+ a772a66351813d74b6838d7a21a268382c77cc67 [redhat] rh_flags: constify the ctl_table argument of proc_handler
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/23bc529960285e98ff0521ec6d29cde44e3eadec
- 23bc529960285e98ff0521ec6d29cde44e3eadec rh_flags: Rename rh_features to rh_flags
+https://gitlab.com/cki-project/kernel-ark/-/commit/c492bd9df80dafdfd469b0177e1ae64ae3aae561
+ c492bd9df80dafdfd469b0177e1ae64ae3aae561 redhat: rh_flags: declare proper static methods when !CONFIG_RHEL_DIFFERENCES
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/3476b55a9d608cd698c153d45e3486eabc92d586
- 3476b55a9d608cd698c153d45e3486eabc92d586 kernel: rh_features: fix reading empty feature list from /proc
+https://gitlab.com/cki-project/kernel-ark/-/commit/57f9856c251b9e84217940f79394ce0c8e3a88a0
+ 57f9856c251b9e84217940f79394ce0c8e3a88a0 redhat: make bnx2xx drivers unmaintained in rhel-10
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/80272dc3183649f189ac03943ca072bd3c4ef38e
- 80272dc3183649f189ac03943ca072bd3c4ef38e rh_features: move rh_features entry to sys/kernel
+https://gitlab.com/cki-project/kernel-ark/-/commit/92a40e9695000d5a7a4e130d5169197b4342c014
+ 92a40e9695000d5a7a4e130d5169197b4342c014 rh_flags: Rename rh_features to rh_flags
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/1d516668f919faf4738525b9942a137ad54036c7
- 1d516668f919faf4738525b9942a137ad54036c7 rh_features: convert to atomic allocation
+https://gitlab.com/cki-project/kernel-ark/-/commit/200936b8476321b74560fe267e9c50d6fc04dc0a
+ 200936b8476321b74560fe267e9c50d6fc04dc0a kernel: rh_features: fix reading empty feature list from /proc
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/aaa943c74fd512d2a6293199c6eda4d683122169
- aaa943c74fd512d2a6293199c6eda4d683122169 add rh_features to /proc
+https://gitlab.com/cki-project/kernel-ark/-/commit/6d7ec5084bd0f057468f0b29832b943e3462d55c
+ 6d7ec5084bd0f057468f0b29832b943e3462d55c rh_features: move rh_features entry to sys/kernel
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/e42e950a7812c405bb38a27a63dca65f3fa9dde6
- e42e950a7812c405bb38a27a63dca65f3fa9dde6 add support for rh_features
+https://gitlab.com/cki-project/kernel-ark/-/commit/af06538371dba01d2def349f7e239b092b5f32ba
+ af06538371dba01d2def349f7e239b092b5f32ba rh_features: convert to atomic allocation
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/4b92188ee3f14e38867f0e748801eac52b8a4866
- 4b92188ee3f14e38867f0e748801eac52b8a4866 [redhat] PCI: Fix pci_rh_check_status() call semantics
+https://gitlab.com/cki-project/kernel-ark/-/commit/e219dfedb69d1249340f30743effa18f5250a911
+ e219dfedb69d1249340f30743effa18f5250a911 add rh_features to /proc
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/26fe04832204a27be984aa819b081997ecee8d69
- 26fe04832204a27be984aa819b081997ecee8d69 scsi: sd: condition probe_type under RHEL_DIFFERENCES
+https://gitlab.com/cki-project/kernel-ark/-/commit/2dd1d529976362b7e1362da4ace1da4cdd9bf7cb
+ 2dd1d529976362b7e1362da4ace1da4cdd9bf7cb add support for rh_features
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/7cc9345ee9f74338fecd2240b0d79c6e0e5a904b
- 7cc9345ee9f74338fecd2240b0d79c6e0e5a904b [redhat] rh_messages.h: mark mlx5 on Bluefield-3 as unmaintained
+https://gitlab.com/cki-project/kernel-ark/-/commit/8c8f9fc80b9109b305d20f9a1087d536a57e7739
+ 8c8f9fc80b9109b305d20f9a1087d536a57e7739 [redhat] PCI: Fix pci_rh_check_status() call semantics
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/962c6d0f7393d41cfa4ddd092ba4f2372e0b286b
- 962c6d0f7393d41cfa4ddd092ba4f2372e0b286b [redhat] rh_messages.h: initial driver and device lists
+https://gitlab.com/cki-project/kernel-ark/-/commit/881828c7001645e9eda362038293ac59acbfeb72
+ 881828c7001645e9eda362038293ac59acbfeb72 scsi: sd: condition probe_type under RHEL_DIFFERENCES
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/a1ceeed73daf9272e8fbc84e8eb9a7db6d227b96
- a1ceeed73daf9272e8fbc84e8eb9a7db6d227b96 arch/x86: Fix XSAVE check for x86_64-v2 check
+https://gitlab.com/cki-project/kernel-ark/-/commit/de3ee14c045084650e63ba83c9047cd3f7460ced
+ de3ee14c045084650e63ba83c9047cd3f7460ced [redhat] rh_messages.h: mark mlx5 on Bluefield-3 as unmaintained
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/0919a175a304b0dac409a31fcfc2e5e56ea9fd9e
- 0919a175a304b0dac409a31fcfc2e5e56ea9fd9e arch/x86/kernel/setup.c: fixup rh_check_supported
+https://gitlab.com/cki-project/kernel-ark/-/commit/8bdfaff27b8309ef6bb2433ccf1550c0a3769881
+ 8bdfaff27b8309ef6bb2433ccf1550c0a3769881 [redhat] rh_messages.h: initial driver and device lists
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/8f6596d3fa5995f966326600570e6be0f14be01d
- 8f6596d3fa5995f966326600570e6be0f14be01d lsm: update security_lock_kernel_down
+https://gitlab.com/cki-project/kernel-ark/-/commit/c88fd5e6d98a80cb2dd382ac7aa3ce2685233f4e
+ c88fd5e6d98a80cb2dd382ac7aa3ce2685233f4e arch/x86: Fix XSAVE check for x86_64-v2 check
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/951830c67adc13354b990f298fe1f9dfbfc39cc2
- 951830c67adc13354b990f298fe1f9dfbfc39cc2 arch/x86: mark x86_64-v1 and x86_64-v2 processors as deprecated
+https://gitlab.com/cki-project/kernel-ark/-/commit/b324bd7e75163bc42275ad645ee1c051e2b71d92
+ b324bd7e75163bc42275ad645ee1c051e2b71d92 arch/x86/kernel/setup.c: fixup rh_check_supported
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/a05ac4ebdf3b7a20e8250e229da6fdd0af1a8f31
- a05ac4ebdf3b7a20e8250e229da6fdd0af1a8f31 redhat: kABI: add missing RH_KABI_SIZE_ALIGN_CHECKS Kconfig option
+https://gitlab.com/cki-project/kernel-ark/-/commit/2a06fafe06f7d2bd14e91b4d11683d89ed629f18
+ 2a06fafe06f7d2bd14e91b4d11683d89ed629f18 lsm: update security_lock_kernel_down
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/f165e2afc49f8f6a002bc919d056eb52d9404211
- f165e2afc49f8f6a002bc919d056eb52d9404211 redhat: rh_kabi: introduce RH_KABI_EXCLUDE_WITH_SIZE
+https://gitlab.com/cki-project/kernel-ark/-/commit/cd00ce5def8ecb1e7fc0209721805be75203658f
+ cd00ce5def8ecb1e7fc0209721805be75203658f arch/x86: mark x86_64-v1 and x86_64-v2 processors as deprecated
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/39f34bbc4b8deb704a9be988beb2de5f588c8b0d
- 39f34bbc4b8deb704a9be988beb2de5f588c8b0d redhat: rh_kabi: move semicolon inside __RH_KABI_CHECK_SIZE
+https://gitlab.com/cki-project/kernel-ark/-/commit/b2fee2668082e24506ca5f44c5c90cec17ee9e08
+ b2fee2668082e24506ca5f44c5c90cec17ee9e08 redhat: kABI: add missing RH_KABI_SIZE_ALIGN_CHECKS Kconfig option
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/384a7574c38bca2269ca9e8a24902b50bc9b41fe
- 384a7574c38bca2269ca9e8a24902b50bc9b41fe random: replace import_single_range() with import_ubuf()
+https://gitlab.com/cki-project/kernel-ark/-/commit/a57b10939bf1b4d2e852405cfa5abcd20c96be2d
+ a57b10939bf1b4d2e852405cfa5abcd20c96be2d redhat: rh_kabi: introduce RH_KABI_EXCLUDE_WITH_SIZE
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/9083b592622cade729bad0ddd7b7cd9d04f095cc
- 9083b592622cade729bad0ddd7b7cd9d04f095cc ext4: Mark mounting fs-verity filesystems as tech-preview
+https://gitlab.com/cki-project/kernel-ark/-/commit/9b1f5ce7da3038ba569f172c7577b54561c9b53c
+ 9b1f5ce7da3038ba569f172c7577b54561c9b53c redhat: rh_kabi: move semicolon inside __RH_KABI_CHECK_SIZE
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/cad86b7a27007978be1b55fc8c86719a7f3c1a63
- cad86b7a27007978be1b55fc8c86719a7f3c1a63 erofs: Add tech preview markers at mount
+https://gitlab.com/cki-project/kernel-ark/-/commit/5b1fb8a02d65fdcb3233f5f8c867627c3b7a049c
+ 5b1fb8a02d65fdcb3233f5f8c867627c3b7a049c random: replace import_single_range() with import_ubuf()
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/3df0b29c5d6202e603c3a1565c292acad6cec575
- 3df0b29c5d6202e603c3a1565c292acad6cec575 kernel/rh_messages.c: Mark functions as possibly unused
+https://gitlab.com/cki-project/kernel-ark/-/commit/55e31d36866c17bb75e3b33d6d475b37a953e0b4
+ 55e31d36866c17bb75e3b33d6d475b37a953e0b4 ext4: Mark mounting fs-verity filesystems as tech-preview
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/251afba4506a68a474642b6c13668589ee956a53
- 251afba4506a68a474642b6c13668589ee956a53 random: Add hook to override device reads and getrandom(2)
+https://gitlab.com/cki-project/kernel-ark/-/commit/029888aa97b6c5b4f11b89c2851e5043e28de6cf
+ 029888aa97b6c5b4f11b89c2851e5043e28de6cf erofs: Add tech preview markers at mount
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/c28b02a91d238379cf8621a5246658bf886ce0bd
- c28b02a91d238379cf8621a5246658bf886ce0bd [redhat] kernel/rh_messages.c: move hardware tables to rh_messages.h
+https://gitlab.com/cki-project/kernel-ark/-/commit/79b3a80f4b63d296597f0172a2217eb48740b8fd
+ 79b3a80f4b63d296597f0172a2217eb48740b8fd kernel/rh_messages.c: Mark functions as possibly unused
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/b01debfaadeda9e497446324d531cd27c51a033c
- b01debfaadeda9e497446324d531cd27c51a033c [redhat] kernel/rh_messages.c: Wire up new calls
+https://gitlab.com/cki-project/kernel-ark/-/commit/c8d783f6866a7dc0b61d578dc2bf8fed5cf234d0
+ c8d783f6866a7dc0b61d578dc2bf8fed5cf234d0 random: Add hook to override device reads and getrandom(2)
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/cf8062a8dad06cac93d51fd280208bbeccd19c52
- cf8062a8dad06cac93d51fd280208bbeccd19c52 [redhat] drivers/pci: Update rh_messages.c
+https://gitlab.com/cki-project/kernel-ark/-/commit/fe9cf24dfb11e32d9ca15ec6ffd0925090683df4
+ fe9cf24dfb11e32d9ca15ec6ffd0925090683df4 [redhat] kernel/rh_messages.c: move hardware tables to rh_messages.h
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/cb3c5bc0e123b2138f82bb47f246dc448552cad5
- cb3c5bc0e123b2138f82bb47f246dc448552cad5 [redhat] drivers/pci: Remove RHEL-only pci_hw_*() functions
+https://gitlab.com/cki-project/kernel-ark/-/commit/4570ee783e2d02d556e92b51dc40bbf379d5ffe6
+ 4570ee783e2d02d556e92b51dc40bbf379d5ffe6 [redhat] kernel/rh_messages.c: Wire up new calls
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/88f294fed980138fc33c4d5b4f36e682fe353a3b
- 88f294fed980138fc33c4d5b4f36e682fe353a3b scsi: sd: Add "probe_type" module parameter to allow synchronous probing
+https://gitlab.com/cki-project/kernel-ark/-/commit/79e7a6c922db8021e86aed166170c17b1bccff9a
+ 79e7a6c922db8021e86aed166170c17b1bccff9a [redhat] drivers/pci: Update rh_messages.c
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/c93c7048958a728fcfe0f4b1f7a996ef52b9e509
- c93c7048958a728fcfe0f4b1f7a996ef52b9e509 Revert "Remove EXPERT from ARCH_FORCE_MAX_ORDER for aarch64"
+https://gitlab.com/cki-project/kernel-ark/-/commit/7cbb71d43728b12c71118e9bf071a03708bd5dc3
+ 7cbb71d43728b12c71118e9bf071a03708bd5dc3 [redhat] drivers/pci: Remove RHEL-only pci_hw_*() functions
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/cf70f998ab7638d010de5543c01ba8862126976c
- cf70f998ab7638d010de5543c01ba8862126976c kernel/rh_messages.c: Another gcc12 warning on redundant NULL test
+https://gitlab.com/cki-project/kernel-ark/-/commit/65f8ddb1630b4f69690e4db1dd7ee0986c63677b
+ 65f8ddb1630b4f69690e4db1dd7ee0986c63677b scsi: sd: Add "probe_type" module parameter to allow synchronous probing
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/419da67a912a25c6af2f177e9c48449d45d2759f
- 419da67a912a25c6af2f177e9c48449d45d2759f Enable IO_URING for RHEL
+https://gitlab.com/cki-project/kernel-ark/-/commit/e88ce608f352123ce9c65f2bf29f30b6cd7a6aee
+ e88ce608f352123ce9c65f2bf29f30b6cd7a6aee Revert "Remove EXPERT from ARCH_FORCE_MAX_ORDER for aarch64"
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/8daf96aecb8c51779509599bc0b47e4a2832bc98
- 8daf96aecb8c51779509599bc0b47e4a2832bc98 Remove EXPERT from ARCH_FORCE_MAX_ORDER for aarch64
+https://gitlab.com/cki-project/kernel-ark/-/commit/258096acaa5133f86bf6e0baeb9bea0b7b69b45f
+ 258096acaa5133f86bf6e0baeb9bea0b7b69b45f kernel/rh_messages.c: Another gcc12 warning on redundant NULL test
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/60b0e502f75f5344463c76207b451617d9a96ae2
- 60b0e502f75f5344463c76207b451617d9a96ae2 redhat: version two of Makefile.rhelver tweaks
+https://gitlab.com/cki-project/kernel-ark/-/commit/5266f60ebd53918fd37de540f50216b5ad6a8a33
+ 5266f60ebd53918fd37de540f50216b5ad6a8a33 Enable IO_URING for RHEL
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/20b173c0604245bc5d4f2e14b7122db734402cf0
- 20b173c0604245bc5d4f2e14b7122db734402cf0 redhat:  adapt to upstream Makefile change
+https://gitlab.com/cki-project/kernel-ark/-/commit/17fae19606502ede43ed18c8797922f3621572b7
+ 17fae19606502ede43ed18c8797922f3621572b7 Remove EXPERT from ARCH_FORCE_MAX_ORDER for aarch64
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/d7165d4bc5462f7a0b5fcdacc5883f859498cdb9
- d7165d4bc5462f7a0b5fcdacc5883f859498cdb9 kernel/rh_messages.c: gcc12 warning on redundant NULL test
+https://gitlab.com/cki-project/kernel-ark/-/commit/4731134eed7dffe4ab3719a4a3fa3e623477b233
+ 4731134eed7dffe4ab3719a4a3fa3e623477b233 redhat: version two of Makefile.rhelver tweaks
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/2b3cbe00e1010c43e2e72403296b04798803846d
- 2b3cbe00e1010c43e2e72403296b04798803846d Change acpi_bus_get_acpi_device to acpi_get_acpi_dev
+https://gitlab.com/cki-project/kernel-ark/-/commit/54f2cc130546f60ff8e2a28c32b27ec7558503e1
+ 54f2cc130546f60ff8e2a28c32b27ec7558503e1 redhat:  adapt to upstream Makefile change
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/c4bb363754135d9c5d79c860395e456c3d010b7c
- c4bb363754135d9c5d79c860395e456c3d010b7c ARK: Remove code marking devices unmaintained
+https://gitlab.com/cki-project/kernel-ark/-/commit/ca69e3619f1fb9da8f0b6662f58f14a59a70aa7a
+ ca69e3619f1fb9da8f0b6662f58f14a59a70aa7a kernel/rh_messages.c: gcc12 warning on redundant NULL test
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/9d6e48bbd7e072f1aba48f57f9f6046c938fb5cc
- 9d6e48bbd7e072f1aba48f57f9f6046c938fb5cc rh_message: Fix function name
+https://gitlab.com/cki-project/kernel-ark/-/commit/83b59e6a36e9cdbfb3284521b2426340d8026727
+ 83b59e6a36e9cdbfb3284521b2426340d8026727 Change acpi_bus_get_acpi_device to acpi_get_acpi_dev
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/d195e1b741e1a940153faff9921ad2d61ce4b933
- d195e1b741e1a940153faff9921ad2d61ce4b933 Add Partner Supported taint flag to kAFS
+https://gitlab.com/cki-project/kernel-ark/-/commit/17e36984b65b375a854be0566a1984a2bcd8d048
+ 17e36984b65b375a854be0566a1984a2bcd8d048 ARK: Remove code marking devices unmaintained
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/29de8b14ccabe5e0236aafaecee9c24b633c2c2a
- 29de8b14ccabe5e0236aafaecee9c24b633c2c2a Add Partner Supported taint flag
+https://gitlab.com/cki-project/kernel-ark/-/commit/e1364b8cd3700d6acbddadf728fadf9dee03034f
+ e1364b8cd3700d6acbddadf728fadf9dee03034f rh_message: Fix function name
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/71daf2433646deca42b62c4d79ab3cd65396f550
- 71daf2433646deca42b62c4d79ab3cd65396f550 kabi: Add kABI macros for enum type
+https://gitlab.com/cki-project/kernel-ark/-/commit/c1e0ba8707f5e93495465182517db146abb2c3fe
+ c1e0ba8707f5e93495465182517db146abb2c3fe Add Partner Supported taint flag to kAFS
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/fd6cdc4e2631fd8bae288fd0704b071b4e826b1d
- fd6cdc4e2631fd8bae288fd0704b071b4e826b1d kabi: expand and clarify documentation of aux structs
+https://gitlab.com/cki-project/kernel-ark/-/commit/6a3c05ce97a91cd0882aa5b08d246adea7c71230
+ 6a3c05ce97a91cd0882aa5b08d246adea7c71230 Add Partner Supported taint flag
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/9f999910b5da271fb72f5912f07ff6b24f205d94
- 9f999910b5da271fb72f5912f07ff6b24f205d94 kabi: introduce RH_KABI_USE_AUX_PTR
+https://gitlab.com/cki-project/kernel-ark/-/commit/2bef145d0eeca07631e290571cf8783e1d839751
+ 2bef145d0eeca07631e290571cf8783e1d839751 kabi: Add kABI macros for enum type
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/86456385350817d4907cba0b415093c81d282f4c
- 86456385350817d4907cba0b415093c81d282f4c kabi: rename RH_KABI_SIZE_AND_EXTEND to AUX
+https://gitlab.com/cki-project/kernel-ark/-/commit/4204f1703900be9124b9371b11681cf10639de39
+ 4204f1703900be9124b9371b11681cf10639de39 kabi: expand and clarify documentation of aux structs
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/1c26c52db7b90517c62bb5af87c08aafaa5dbf95
- 1c26c52db7b90517c62bb5af87c08aafaa5dbf95 kabi: more consistent _RH_KABI_SIZE_AND_EXTEND
+https://gitlab.com/cki-project/kernel-ark/-/commit/6acc071425ab346e8314f0bd82e3154fd30a8e7c
+ 6acc071425ab346e8314f0bd82e3154fd30a8e7c kabi: introduce RH_KABI_USE_AUX_PTR
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/af47c5b013e38bec117ec3e0d291bf016cea7c06
- af47c5b013e38bec117ec3e0d291bf016cea7c06 kabi: use fixed field name for extended part
+https://gitlab.com/cki-project/kernel-ark/-/commit/2e1b6b75c3cb47570d9397fbd7c77ac7045e4322
+ 2e1b6b75c3cb47570d9397fbd7c77ac7045e4322 kabi: rename RH_KABI_SIZE_AND_EXTEND to AUX
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/f120a5f69224e5ee5f059b0df918a7d4d3d90c2d
- f120a5f69224e5ee5f059b0df918a7d4d3d90c2d kabi: fix dereference in RH_KABI_CHECK_EXT
+https://gitlab.com/cki-project/kernel-ark/-/commit/5f9d2bf93d6d80969cdc5add75d817e8f15a3486
+ 5f9d2bf93d6d80969cdc5add75d817e8f15a3486 kabi: more consistent _RH_KABI_SIZE_AND_EXTEND
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/e81ea3f0c845b9f5b7bee6aa8069c53b7cc0a626
- e81ea3f0c845b9f5b7bee6aa8069c53b7cc0a626 kabi: fix RH_KABI_SET_SIZE macro
+https://gitlab.com/cki-project/kernel-ark/-/commit/fc44d09fa369e2cc710a2bfe1bf9d94ac88b36af
+ fc44d09fa369e2cc710a2bfe1bf9d94ac88b36af kabi: use fixed field name for extended part
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/2a1fe7ec7f49cc5ddf0137e9d28dd164dc87a4c7
- 2a1fe7ec7f49cc5ddf0137e9d28dd164dc87a4c7 kabi: expand and clarify documentation
+https://gitlab.com/cki-project/kernel-ark/-/commit/063ba3be9f95d29a94c396b8d68f4ba5148444f9
+ 063ba3be9f95d29a94c396b8d68f4ba5148444f9 kabi: fix dereference in RH_KABI_CHECK_EXT
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/6647ea61bbd6eb9e0e6db9a88b68a08baf3cda14
- 6647ea61bbd6eb9e0e6db9a88b68a08baf3cda14 kabi: make RH_KABI_USE replace any number of reserved fields
+https://gitlab.com/cki-project/kernel-ark/-/commit/d76417de4aa8013314184d3af9c3810af9fe6931
+ d76417de4aa8013314184d3af9c3810af9fe6931 kabi: fix RH_KABI_SET_SIZE macro
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/abefaf693e1baae4bcd0b7fff42472b2a2159c58
- abefaf693e1baae4bcd0b7fff42472b2a2159c58 kabi: rename RH_KABI_USE2 to RH_KABI_USE_SPLIT
+https://gitlab.com/cki-project/kernel-ark/-/commit/feebf6a32fcf4bb2772c3ebde50a10c8f503bdf4
+ feebf6a32fcf4bb2772c3ebde50a10c8f503bdf4 kabi: expand and clarify documentation
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/834a4362a8acb7f785d4b8e3947e4ea4d650854e
- 834a4362a8acb7f785d4b8e3947e4ea4d650854e kabi: change RH_KABI_REPLACE2 to RH_KABI_REPLACE_SPLIT
+https://gitlab.com/cki-project/kernel-ark/-/commit/144e1c7ea48ac644e727fdebb97f29041ae08152
+ 144e1c7ea48ac644e727fdebb97f29041ae08152 kabi: make RH_KABI_USE replace any number of reserved fields
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/e8247b4a8b368ee2ef97ede17f3d57c09a992e1c
- e8247b4a8b368ee2ef97ede17f3d57c09a992e1c kabi: change RH_KABI_REPLACE_UNSAFE to RH_KABI_BROKEN_REPLACE
+https://gitlab.com/cki-project/kernel-ark/-/commit/c5bf5929bcebb3f1011f03442d49f5ebe760ef8b
+ c5bf5929bcebb3f1011f03442d49f5ebe760ef8b kabi: rename RH_KABI_USE2 to RH_KABI_USE_SPLIT
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/b2d7612a71f0bcdc8c5f305a1af71b0f52453220
- b2d7612a71f0bcdc8c5f305a1af71b0f52453220 kabi: introduce RH_KABI_ADD_MODIFIER
+https://gitlab.com/cki-project/kernel-ark/-/commit/154071c49ba13019c167e11bf24c8ef8298f923d
+ 154071c49ba13019c167e11bf24c8ef8298f923d kabi: change RH_KABI_REPLACE2 to RH_KABI_REPLACE_SPLIT
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/9ebde3dd336f2ce5b854d65bbf52b13f1a84479b
- 9ebde3dd336f2ce5b854d65bbf52b13f1a84479b kabi: Include kconfig.h
+https://gitlab.com/cki-project/kernel-ark/-/commit/7b7fd540a6f638ab269119fc107ac49da6ebabf8
+ 7b7fd540a6f638ab269119fc107ac49da6ebabf8 kabi: change RH_KABI_REPLACE_UNSAFE to RH_KABI_BROKEN_REPLACE
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/6c3a9085b1aa10c3cf90d5f1caa627a45e41cf29
- 6c3a9085b1aa10c3cf90d5f1caa627a45e41cf29 kabi: macros for intentional kABI breakage
+https://gitlab.com/cki-project/kernel-ark/-/commit/b1342a91429d336387f5e1ef248f42c074a25727
+ b1342a91429d336387f5e1ef248f42c074a25727 kabi: introduce RH_KABI_ADD_MODIFIER
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/c284842913f776329df30bf54095fd1a140c20e9
- c284842913f776329df30bf54095fd1a140c20e9 kabi: fix the note about terminating semicolon
+https://gitlab.com/cki-project/kernel-ark/-/commit/cb54fb33124fe884ccb925d74b8f5532d65168a7
+ cb54fb33124fe884ccb925d74b8f5532d65168a7 kabi: Include kconfig.h
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/7cac635ad5b7859bf3c0d04ce560ffeea5e43b6d
- 7cac635ad5b7859bf3c0d04ce560ffeea5e43b6d kabi: introduce RH_KABI_HIDE_INCLUDE and RH_KABI_FAKE_INCLUDE
+https://gitlab.com/cki-project/kernel-ark/-/commit/44ef95d56ef66b305d3d2b0f03630f4a46e18aaf
+ 44ef95d56ef66b305d3d2b0f03630f4a46e18aaf kabi: macros for intentional kABI breakage
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/fec668990de1e84d8cd6068ed97f414d3a65dc45
- fec668990de1e84d8cd6068ed97f414d3a65dc45 pci.h: Fix static include
+https://gitlab.com/cki-project/kernel-ark/-/commit/4760666615795a0b5cecb7ac50df1be4855116da
+ 4760666615795a0b5cecb7ac50df1be4855116da kabi: fix the note about terminating semicolon
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/c42e2a886106e41d657c0ecfc1dced834b3d502a
- c42e2a886106e41d657c0ecfc1dced834b3d502a drivers/pci/pci-driver.c: Fix if/ifdef typo
+https://gitlab.com/cki-project/kernel-ark/-/commit/ee101b497d30e9b247c4f439ac3db97fda299d79
+ ee101b497d30e9b247c4f439ac3db97fda299d79 kabi: introduce RH_KABI_HIDE_INCLUDE and RH_KABI_FAKE_INCLUDE
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/666f73b4e412ad033a2528716d5b0f0ea41faa8f
- 666f73b4e412ad033a2528716d5b0f0ea41faa8f kernel/rh_taint.c: Update to new messaging
+https://gitlab.com/cki-project/kernel-ark/-/commit/e88bbe7e98b984e1e8418b8504a92ca66dcb0892
+ e88bbe7e98b984e1e8418b8504a92ca66dcb0892 pci.h: Fix static include
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/fa21d95027ff8d47e8c8fff902cde0006e4b6d64
- fa21d95027ff8d47e8c8fff902cde0006e4b6d64 redhat: Add mark_driver_deprecated()
+https://gitlab.com/cki-project/kernel-ark/-/commit/026a96d5025edf343b043d674ccc67b8a1f59772
+ 026a96d5025edf343b043d674ccc67b8a1f59772 drivers/pci/pci-driver.c: Fix if/ifdef typo
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/dda3e82d02eb73cfff314a31ce6b504d165e0f2e
- dda3e82d02eb73cfff314a31ce6b504d165e0f2e RHEL: disable io_uring support
+https://gitlab.com/cki-project/kernel-ark/-/commit/a1f924b999ef62e215fce5e19bd55f913cd47a35
+ a1f924b999ef62e215fce5e19bd55f913cd47a35 kernel/rh_taint.c: Update to new messaging
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/42e541cd3755ba30b344cab7ed12ca86ed0528cc
- 42e541cd3755ba30b344cab7ed12ca86ed0528cc bpf: Fix unprivileged_bpf_disabled setup
+https://gitlab.com/cki-project/kernel-ark/-/commit/a85575fd4fd8f0bcc8009304a057663c68137fb5
+ a85575fd4fd8f0bcc8009304a057663c68137fb5 redhat: Add mark_driver_deprecated()
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/15c6da74ba7adb0501e7060dbe5f4c0995adc32c
- 15c6da74ba7adb0501e7060dbe5f4c0995adc32c wireguard: disable in FIPS mode
+https://gitlab.com/cki-project/kernel-ark/-/commit/7859241ec469863f09a32c2596eded41e2d925b8
+ 7859241ec469863f09a32c2596eded41e2d925b8 RHEL: disable io_uring support
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/b76b922487b704dae058923b80a16e59325cbc14
- b76b922487b704dae058923b80a16e59325cbc14 REDHAT: coresight: etm4x: Disable coresight on HPE Apollo 70
+https://gitlab.com/cki-project/kernel-ark/-/commit/e2dab2612ef57def9f70a826bf5011cd2ec6f985
+ e2dab2612ef57def9f70a826bf5011cd2ec6f985 bpf: Fix unprivileged_bpf_disabled setup
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/f6a32db027e3af77b1432d63b13262055bc98356
- f6a32db027e3af77b1432d63b13262055bc98356 redhat: remove remaining references of CONFIG_RH_DISABLE_DEPRECATED
+https://gitlab.com/cki-project/kernel-ark/-/commit/b04e9013f14ec66160741788bb6080396381d292
+ b04e9013f14ec66160741788bb6080396381d292 wireguard: disable in FIPS mode
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/22df8615301a781eecc250663eb0b16017233422
- 22df8615301a781eecc250663eb0b16017233422 arch/x86: Remove vendor specific CPU ID checks
+https://gitlab.com/cki-project/kernel-ark/-/commit/5eba9e6b78d40d115ec033097c3ea406e1861d70
+ 5eba9e6b78d40d115ec033097c3ea406e1861d70 REDHAT: coresight: etm4x: Disable coresight on HPE Apollo 70
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/3f472b03d957f53a373da5b0fe94e492715f1adf
- 3f472b03d957f53a373da5b0fe94e492715f1adf redhat: Replace hardware.redhat.com link in Unsupported message
+https://gitlab.com/cki-project/kernel-ark/-/commit/0c5279e69b5d9fbab30671664ab200d25ddc0c3e
+ 0c5279e69b5d9fbab30671664ab200d25ddc0c3e redhat: remove remaining references of CONFIG_RH_DISABLE_DEPRECATED
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/70a8e573a8f7d4cd5386be5a4a1490b184a42631
- 70a8e573a8f7d4cd5386be5a4a1490b184a42631 x86: Fix compile issues with rh_check_supported()
+https://gitlab.com/cki-project/kernel-ark/-/commit/9c4c281f3c6a4388764b86e29c2e00f5565abbec
+ 9c4c281f3c6a4388764b86e29c2e00f5565abbec arch/x86: Remove vendor specific CPU ID checks
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/dbf2f67d1094bc831b6c28046af7a2bcc4e91603
- dbf2f67d1094bc831b6c28046af7a2bcc4e91603 KEYS: Make use of platform keyring for module signature verify
+https://gitlab.com/cki-project/kernel-ark/-/commit/7404d7c3937c4174006d2a8d5cae6fca1cd5be98
+ 7404d7c3937c4174006d2a8d5cae6fca1cd5be98 redhat: Replace hardware.redhat.com link in Unsupported message
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/d146d0c20ef3b654d686be6e26b167f45e5ded7e
- d146d0c20ef3b654d686be6e26b167f45e5ded7e ARM: tegra: usb no reset
+https://gitlab.com/cki-project/kernel-ark/-/commit/200c75314557818edb05a604c8023d3ca3d5614e
+ 200c75314557818edb05a604c8023d3ca3d5614e x86: Fix compile issues with rh_check_supported()
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/dba490b0df654f97f9c34f54288b53d47231f711
- dba490b0df654f97f9c34f54288b53d47231f711 arm: make CONFIG_HIGHPTE optional without CONFIG_EXPERT
+https://gitlab.com/cki-project/kernel-ark/-/commit/245319644fce99b954b4348d954969c877b00f22
+ 245319644fce99b954b4348d954969c877b00f22 KEYS: Make use of platform keyring for module signature verify
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/8a6a4ef2d99dd05f309e30701a4c41b56a6d64d8
- 8a6a4ef2d99dd05f309e30701a4c41b56a6d64d8 redhat: rh_kabi: deduplication friendly structs
+https://gitlab.com/cki-project/kernel-ark/-/commit/9a5ba655c9bd495be8880046e325bd073c41eb83
+ 9a5ba655c9bd495be8880046e325bd073c41eb83 ARM: tegra: usb no reset
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/dd6764026b00164bde1a87cb28bf87510a390feb
- dd6764026b00164bde1a87cb28bf87510a390feb redhat: rh_kabi add a comment with warning about RH_KABI_EXCLUDE usage
+https://gitlab.com/cki-project/kernel-ark/-/commit/7acb057d9a98974a8347209576f4ea63f79ac73d
+ 7acb057d9a98974a8347209576f4ea63f79ac73d arm: make CONFIG_HIGHPTE optional without CONFIG_EXPERT
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/225716a6b5334fcea60630f742190895c450262a
- 225716a6b5334fcea60630f742190895c450262a redhat: rh_kabi: introduce RH_KABI_EXTEND_WITH_SIZE
+https://gitlab.com/cki-project/kernel-ark/-/commit/9358151a4426a7ed881dec2212ff173cd3a27622
+ 9358151a4426a7ed881dec2212ff173cd3a27622 redhat: rh_kabi: deduplication friendly structs
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/16f9530a15d08eac6d7785c38f3d53d859f2ebc0
- 16f9530a15d08eac6d7785c38f3d53d859f2ebc0 redhat: rh_kabi: Indirect EXTEND macros so nesting of other macros will resolve.
+https://gitlab.com/cki-project/kernel-ark/-/commit/eedd485220047dca5a06b0974aeaaa0d1749bc8d
+ eedd485220047dca5a06b0974aeaaa0d1749bc8d redhat: rh_kabi add a comment with warning about RH_KABI_EXCLUDE usage
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/f2fcce9d1a5c074baa07e9e723f10c228e9d3a09
- f2fcce9d1a5c074baa07e9e723f10c228e9d3a09 redhat: rh_kabi: Fix RH_KABI_SET_SIZE to use dereference operator
+https://gitlab.com/cki-project/kernel-ark/-/commit/1e6142d9424c47993ce65c9836c8f5b13341e540
+ 1e6142d9424c47993ce65c9836c8f5b13341e540 redhat: rh_kabi: introduce RH_KABI_EXTEND_WITH_SIZE
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/9c896c8b6f921f12ac35faa18d0e836e328110bb
- 9c896c8b6f921f12ac35faa18d0e836e328110bb redhat: rh_kabi: Add macros to size and extend structs
+https://gitlab.com/cki-project/kernel-ark/-/commit/1c89e054afc2a34b41fcc722c153606855e6897f
+ 1c89e054afc2a34b41fcc722c153606855e6897f redhat: rh_kabi: Indirect EXTEND macros so nesting of other macros will resolve.
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/06c1b4035b5c01d7ae267baefd655c1f7be92a6d
- 06c1b4035b5c01d7ae267baefd655c1f7be92a6d Removing Obsolete hba pci-ids from rhel8
+https://gitlab.com/cki-project/kernel-ark/-/commit/0b3f579c08611b44d63c906fc994bfbbfe240fa8
+ 0b3f579c08611b44d63c906fc994bfbbfe240fa8 redhat: rh_kabi: Fix RH_KABI_SET_SIZE to use dereference operator
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/08b3da7480a4de17562b3bd6165fb21630cd40f4
- 08b3da7480a4de17562b3bd6165fb21630cd40f4 mptsas: pci-id table changes
+https://gitlab.com/cki-project/kernel-ark/-/commit/31ec49e7cb3842b1c45dceddd9813fbe4e7e5a4d
+ 31ec49e7cb3842b1c45dceddd9813fbe4e7e5a4d redhat: rh_kabi: Add macros to size and extend structs
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/b8b78346ac18ccaff846c93a2317c73ebe719a19
- b8b78346ac18ccaff846c93a2317c73ebe719a19 mptspi: pci-id table changes
+https://gitlab.com/cki-project/kernel-ark/-/commit/4b65da71e2b222ee8a2a491709071ee3b553f83f
+ 4b65da71e2b222ee8a2a491709071ee3b553f83f Removing Obsolete hba pci-ids from rhel8
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/5aaf404452a7ce335121488fc0bd8c55a6c8c740
- 5aaf404452a7ce335121488fc0bd8c55a6c8c740 qla2xxx: Remove PCI IDs of deprecated adapter
+https://gitlab.com/cki-project/kernel-ark/-/commit/ecc994c59d552e3c833163a41ad63edac1f6e4ae
+ ecc994c59d552e3c833163a41ad63edac1f6e4ae mptsas: pci-id table changes
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/80ec2328198d4440d7cc6e4ee1b43cb09f48657c
- 80ec2328198d4440d7cc6e4ee1b43cb09f48657c hpsa: remove old cciss-based smartarray pci ids
+https://gitlab.com/cki-project/kernel-ark/-/commit/c1e65062c0a84b2facf200b5a34e3c7628d2013b
+ c1e65062c0a84b2facf200b5a34e3c7628d2013b mptspi: pci-id table changes
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/2d417fa48606f10f31361277e9645ccd8b68100e
- 2d417fa48606f10f31361277e9645ccd8b68100e kernel: add SUPPORT_REMOVED kernel taint
+https://gitlab.com/cki-project/kernel-ark/-/commit/753ce5c679802ca9b76cd91cb84805c3be256b43
+ 753ce5c679802ca9b76cd91cb84805c3be256b43 qla2xxx: Remove PCI IDs of deprecated adapter
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/0f8c124d6937bb93a0513244310a3d75817f22d5
- 0f8c124d6937bb93a0513244310a3d75817f22d5 Rename RH_DISABLE_DEPRECATED to RHEL_DIFFERENCES
+https://gitlab.com/cki-project/kernel-ark/-/commit/458013f824b5df081296680ea4d75f90918cd096
+ 458013f824b5df081296680ea4d75f90918cd096 hpsa: remove old cciss-based smartarray pci ids
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/26fb213ad89ea0889203709beec72d945a4250d1
- 26fb213ad89ea0889203709beec72d945a4250d1 s390: Lock down the kernel when the IPL secure flag is set
+https://gitlab.com/cki-project/kernel-ark/-/commit/31373e62458d8c48a232f7b320e697fe687a8725
+ 31373e62458d8c48a232f7b320e697fe687a8725 kernel: add SUPPORT_REMOVED kernel taint
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/8c65185cf4c5847d23e8980823c47c9571e31a60
- 8c65185cf4c5847d23e8980823c47c9571e31a60 efi: Lock down the kernel if booted in secure boot mode
+https://gitlab.com/cki-project/kernel-ark/-/commit/a92e91e74a0502ce8a2c26da207aa44c6698ebe5
+ a92e91e74a0502ce8a2c26da207aa44c6698ebe5 Rename RH_DISABLE_DEPRECATED to RHEL_DIFFERENCES
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/a559db59fdd7d04124e99a21e708db64c8e09f7d
- a559db59fdd7d04124e99a21e708db64c8e09f7d efi: Add an EFI_SECURE_BOOT flag to indicate secure boot mode
+https://gitlab.com/cki-project/kernel-ark/-/commit/0c495a4c6fea4766bbdacddc7558e65038cc6608
+ 0c495a4c6fea4766bbdacddc7558e65038cc6608 s390: Lock down the kernel when the IPL secure flag is set
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/07472cf8ee588c21d6c82e3be59fb38f89245355
- 07472cf8ee588c21d6c82e3be59fb38f89245355 security: lockdown: expose a hook to lock the kernel down
+https://gitlab.com/cki-project/kernel-ark/-/commit/22517303e56f4025e06e5943ae9ce6131bf4c0d3
+ 22517303e56f4025e06e5943ae9ce6131bf4c0d3 efi: Lock down the kernel if booted in secure boot mode
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/a051c6e609fde75804f5937f23831410ef1ccc24
- a051c6e609fde75804f5937f23831410ef1ccc24 Make get_cert_list() use efi_status_to_str() to print error messages.
+https://gitlab.com/cki-project/kernel-ark/-/commit/c6b35a99bcca49b00664fcf48d8dfe63266a35d0
+ c6b35a99bcca49b00664fcf48d8dfe63266a35d0 efi: Add an EFI_SECURE_BOOT flag to indicate secure boot mode
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/123700b341fa4a37f2315f9544899b73d928db6c
- 123700b341fa4a37f2315f9544899b73d928db6c Add efi_status_to_str() and rework efi_status_to_err().
+https://gitlab.com/cki-project/kernel-ark/-/commit/1a6746d7df5e181a00b7e74ebd5297c578f37d34
+ 1a6746d7df5e181a00b7e74ebd5297c578f37d34 security: lockdown: expose a hook to lock the kernel down
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/e66c7b6bda6aba6fb3da38cfcc43f48158ea9910
- e66c7b6bda6aba6fb3da38cfcc43f48158ea9910 Add support for deprecating processors
+https://gitlab.com/cki-project/kernel-ark/-/commit/08f1d81199bc3c6903e5332ae374affa335a30ad
+ 08f1d81199bc3c6903e5332ae374affa335a30ad Make get_cert_list() use efi_status_to_str() to print error messages.
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/b80c06044e6d37d0eb8ff097d4ca02fb90e20066
- b80c06044e6d37d0eb8ff097d4ca02fb90e20066 arm: aarch64: Drop the EXPERT setting from ARM64_FORCE_52BIT
+https://gitlab.com/cki-project/kernel-ark/-/commit/3b7e99b856f01c9e7c832ebbeeb4571ca8b4901a
+ 3b7e99b856f01c9e7c832ebbeeb4571ca8b4901a Add efi_status_to_str() and rework efi_status_to_err().
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/ba547911831413196a74d0fcb61bbcf562e7d12b
- ba547911831413196a74d0fcb61bbcf562e7d12b iommu/arm-smmu: workaround DMA mode issues
+https://gitlab.com/cki-project/kernel-ark/-/commit/af5844c66e56777e88fe4fc2d505bf3785839160
+ af5844c66e56777e88fe4fc2d505bf3785839160 Add support for deprecating processors
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/162e99719b9bd31ae6f1f6230faab6d0f2f42944
- 162e99719b9bd31ae6f1f6230faab6d0f2f42944 rh_kabi: introduce RH_KABI_EXCLUDE
+https://gitlab.com/cki-project/kernel-ark/-/commit/f832f9a1f13c1b06e3067f26f8755ccd9659b447
+ f832f9a1f13c1b06e3067f26f8755ccd9659b447 arm: aarch64: Drop the EXPERT setting from ARM64_FORCE_52BIT
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/5e75cb2eb6e36962d630fd8a5eaa402b88bc1dd9
- 5e75cb2eb6e36962d630fd8a5eaa402b88bc1dd9 ipmi: do not configure ipmi for HPE m400
+https://gitlab.com/cki-project/kernel-ark/-/commit/76454f54461d4ad54a56cc843721a914f893d2b7
+ 76454f54461d4ad54a56cc843721a914f893d2b7 iommu/arm-smmu: workaround DMA mode issues
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/c0059ee5044b6c8b8ff4f3a68c7d9491dcd2ea07
- c0059ee5044b6c8b8ff4f3a68c7d9491dcd2ea07 kABI: Add generic kABI macros to use for kABI workarounds
+https://gitlab.com/cki-project/kernel-ark/-/commit/9024cbdbc7ea9c4a07b3e7c7a64d3dec86eb78cd
+ 9024cbdbc7ea9c4a07b3e7c7a64d3dec86eb78cd rh_kabi: introduce RH_KABI_EXCLUDE
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/847b123f93fa973a4516f3934cdaa3863151f607
- 847b123f93fa973a4516f3934cdaa3863151f607 add pci_hw_vendor_status()
+https://gitlab.com/cki-project/kernel-ark/-/commit/9f5ce8c7b24d3dbf8b8048f4b9fb11084dfc9b9e
+ 9f5ce8c7b24d3dbf8b8048f4b9fb11084dfc9b9e ipmi: do not configure ipmi for HPE m400
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/06834a6c3dc257f0892966a2f5c1f1b0abaeffc2
- 06834a6c3dc257f0892966a2f5c1f1b0abaeffc2 ahci: thunderx2: Fix for errata that affects stop engine
+https://gitlab.com/cki-project/kernel-ark/-/commit/bba02f1306a10e6bf94c498f62a2b64f409d5a8c
+ bba02f1306a10e6bf94c498f62a2b64f409d5a8c kABI: Add generic kABI macros to use for kABI workarounds
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/e77e7882fa6bdd9bb52da5503a6c7d65a4df9040
- e77e7882fa6bdd9bb52da5503a6c7d65a4df9040 Vulcan: AHCI PCI bar fix for Broadcom Vulcan early silicon
+https://gitlab.com/cki-project/kernel-ark/-/commit/871ca6d32a3ce5ca05d6b770c79a3189030547f7
+ 871ca6d32a3ce5ca05d6b770c79a3189030547f7 add pci_hw_vendor_status()
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/77616cd94fa94a174e8d4ec732736d99000bef3c
- 77616cd94fa94a174e8d4ec732736d99000bef3c bpf: set unprivileged_bpf_disabled to 1 by default, add a boot parameter
+https://gitlab.com/cki-project/kernel-ark/-/commit/99293d0ebae08199e7209ba985fba5c3b07331a2
+ 99293d0ebae08199e7209ba985fba5c3b07331a2 ahci: thunderx2: Fix for errata that affects stop engine
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/c8ecbd55a80f514d607448f333acc8b3188a0a7d
- c8ecbd55a80f514d607448f333acc8b3188a0a7d add Red Hat-specific taint flags
+https://gitlab.com/cki-project/kernel-ark/-/commit/ca09614fcefa2ae2a8f2cc5137ec442662e917a9
+ ca09614fcefa2ae2a8f2cc5137ec442662e917a9 Vulcan: AHCI PCI bar fix for Broadcom Vulcan early silicon
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/0fcb6bc8c4b59a3040734f31d1c46da684354ffa
- 0fcb6bc8c4b59a3040734f31d1c46da684354ffa tags.sh: Ignore redhat/rpm
+https://gitlab.com/cki-project/kernel-ark/-/commit/bea1a2e6df865ee95a2799760539a881f980049c
+ bea1a2e6df865ee95a2799760539a881f980049c bpf: set unprivileged_bpf_disabled to 1 by default, add a boot parameter
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/6e32bb3c9ad74a2acd93b72f4f6dcc63ce2b16be
- 6e32bb3c9ad74a2acd93b72f4f6dcc63ce2b16be put RHEL info into generated headers
+https://gitlab.com/cki-project/kernel-ark/-/commit/44e0c25b67fa1ebed936bf1bd20dfe644fe7b7d4
+ 44e0c25b67fa1ebed936bf1bd20dfe644fe7b7d4 add Red Hat-specific taint flags
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/d155b612c53a836ad87dfa56b2e65fa7e31a1e6c
- d155b612c53a836ad87dfa56b2e65fa7e31a1e6c aarch64: acpi scan: Fix regression related to X-Gene UARTs
+https://gitlab.com/cki-project/kernel-ark/-/commit/d1ee2bf27c9a8589da784c099dc636e2c269287d
+ d1ee2bf27c9a8589da784c099dc636e2c269287d tags.sh: Ignore redhat/rpm
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/d184802d93cb615b69169b9abc87a2b00e44bbc3
- d184802d93cb615b69169b9abc87a2b00e44bbc3 ACPI / irq: Workaround firmware issue on X-Gene based m400
+https://gitlab.com/cki-project/kernel-ark/-/commit/a8841c8ff1b142be5056192fcfc2465eb8972e38
+ a8841c8ff1b142be5056192fcfc2465eb8972e38 put RHEL info into generated headers
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/56a76c275cb53997760a46cc01aafdc397d7995f
- 56a76c275cb53997760a46cc01aafdc397d7995f modules: add rhelversion MODULE_INFO tag
+https://gitlab.com/cki-project/kernel-ark/-/commit/81e71becafc5612d7d9b182cdeee5b1bc50a5182
+ 81e71becafc5612d7d9b182cdeee5b1bc50a5182 aarch64: acpi scan: Fix regression related to X-Gene UARTs
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/33c929d2e653b39c34c8592e09b06062ab638bb8
- 33c929d2e653b39c34c8592e09b06062ab638bb8 ACPI: APEI: arm64: Ignore broken HPE moonshot APEI support
+https://gitlab.com/cki-project/kernel-ark/-/commit/a4553f3fa27d10d29a76e8636906e3f95da55cee
+ a4553f3fa27d10d29a76e8636906e3f95da55cee ACPI / irq: Workaround firmware issue on X-Gene based m400
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/34b822d0d62e00f58bf2c7bd2f2e4d0a7606066d
- 34b822d0d62e00f58bf2c7bd2f2e4d0a7606066d Add Red Hat tainting
+https://gitlab.com/cki-project/kernel-ark/-/commit/2bce784db9591ab60bf6ad53aa8c8afd7c310c36
+ 2bce784db9591ab60bf6ad53aa8c8afd7c310c36 modules: add rhelversion MODULE_INFO tag
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/6fb78862a81f1ebbaa1ab0b840c87bb0a906af8c
- 6fb78862a81f1ebbaa1ab0b840c87bb0a906af8c Introduce CONFIG_RH_DISABLE_DEPRECATED
+https://gitlab.com/cki-project/kernel-ark/-/commit/6d48b40fac8a7169f053951b2fa3903f2427546e
+ 6d48b40fac8a7169f053951b2fa3903f2427546e ACPI: APEI: arm64: Ignore broken HPE moonshot APEI support
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/9012817e958189af4f2cffe54fbea268bb8edb8c
- 9012817e958189af4f2cffe54fbea268bb8edb8c Pull the RHEL version defines out of the Makefile
+https://gitlab.com/cki-project/kernel-ark/-/commit/c5047a7ea88ed859886829d84c4c3d1468e532d4
+ c5047a7ea88ed859886829d84c4c3d1468e532d4 Add Red Hat tainting
 
-https://gitlab.com/cki-project/kernel-ark/-/commit/5dae49c15ae9a594ce655c65216a805699f9be73
- 5dae49c15ae9a594ce655c65216a805699f9be73 [initial commit] Add Red Hat variables in the top level makefile
+https://gitlab.com/cki-project/kernel-ark/-/commit/e5c2576a46926329b96c0f519803478237e7ff4e
+ e5c2576a46926329b96c0f519803478237e7ff4e Introduce CONFIG_RH_DISABLE_DEPRECATED
+
+https://gitlab.com/cki-project/kernel-ark/-/commit/545ef6a0eb68e7ed64fe0babef6a9fb265285c97
+ 545ef6a0eb68e7ed64fe0babef6a9fb265285c97 Pull the RHEL version defines out of the Makefile
+
+https://gitlab.com/cki-project/kernel-ark/-/commit/b7cbdb5a4f46c9f556a549f79de93d5b5cd33664
+ b7cbdb5a4f46c9f556a549f79de93d5b5cd33664 [initial commit] Add Red Hat variables in the top level makefile
 
