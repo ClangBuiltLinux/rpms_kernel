@@ -60,7 +60,7 @@
  kernel/bpf/syscall.c                               |  23 +
  kernel/module/main.c                               |  13 +
  kernel/module/signing.c                            |   9 +-
- kernel/panic.c                                     |  11 +
+ kernel/panic.c                                     |  10 +
  kernel/rh_flags.c                                  | 115 +++++
  kernel/rh_messages.c                               | 414 ++++++++++++++++
  kernel/rh_messages.h                               | 334 +++++++++++++
@@ -74,7 +74,7 @@
  tools/testing/selftests/bpf/DENYLIST.rhel          |  76 +++
  tools/testing/selftests/bpf/Makefile.skel          |   2 +-
  tools/testing/selftests/bpf/prog_tests/ksyms_btf.c |  31 --
- 76 files changed, 2678 insertions(+), 107 deletions(-)
+ 76 files changed, 2677 insertions(+), 107 deletions(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
 index 53d129f8ead05..67638201172d0 100644
@@ -2777,10 +2777,10 @@ index 590ba29c85aba..02153d857531d 100644
  
  int module_sig_check(struct load_info *info, int flags)
 diff --git a/kernel/panic.c b/kernel/panic.c
-index 81ea9ef9afb05..92c2f74692ad3 100644
+index 81ea9ef9afb05..5326c45874379 100644
 --- a/kernel/panic.c
 +++ b/kernel/panic.c
-@@ -826,6 +826,17 @@ const struct taint_flag taint_flags[TAINT_FLAGS_COUNT] = {
+@@ -826,6 +826,16 @@ const struct taint_flag taint_flags[TAINT_FLAGS_COUNT] = {
  	TAINT_FLAG(TEST,			'N', ' '),
  	TAINT_FLAG(FWCTL,			'J', ' '),
  	TAINT_FLAG(DRIVER_OVERRIDE,		'Z', ' '),
@@ -2788,12 +2788,11 @@ index 81ea9ef9afb05..92c2f74692ad3 100644
 +	TAINT_FLAG(22,				'?', '-'),
 +	TAINT_FLAG(23,				'?', '-'),
 +	TAINT_FLAG(24,				'?', '-'),
-+	TAINT_FLAG(25,				'?', '-'),
 +	TAINT_FLAG(PARTNER_SUPPORTED,		'p', ' '),
 +	TAINT_FLAG(SUPPORT_REMOVED,		'h', ' '),
++	TAINT_FLAG(RESERVED27,			'?', '-'),
 +	TAINT_FLAG(RESERVED28,			'?', '-'),
 +	TAINT_FLAG(RESERVED29,			'?', '-'),
-+	TAINT_FLAG(RESERVED30,			'?', '-'),
 +	TAINT_FLAG(UNPRIVILEGED_BPF,		'u', ' '),
  };
  
