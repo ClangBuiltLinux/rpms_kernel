@@ -1,3 +1,6 @@
+https://gitlab.com/cki-project/kernel-ark/-/commit/5b27c4476d76617bd93734a28afa0ce335ec1c8e
+ 5b27c4476d76617bd93734a28afa0ce335ec1c8e Fix up Red Hat Taint Flags for 7.5
+
 https://gitlab.com/cki-project/kernel-ark/-/commit/43a14ecc448158e252d31c8db6909e2c039d35dc
  43a14ecc448158e252d31c8db6909e2c039d35dc tags.sh: Ignore redhat/rpm
 

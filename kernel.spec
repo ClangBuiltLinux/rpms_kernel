@@ -4576,6 +4576,9 @@ fi\
 #
 #
 %changelog
+* Wed Dec 23 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.5.0-0.rc0.261223g204d9a62039b.1]
+- Fix up Red Hat Taint Flags for 7.5 (Justin M. Forbes)
+
 * Wed Dec 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.204d9a62039b.1]
 - Fix up some mismatches for the 7.5 merge window (Justin M. Forbes)
 - tags.sh: Ignore redhat/rpm (Jeremy Cline)

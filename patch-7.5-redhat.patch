@@ -47,7 +47,7 @@
  include/linux/kernel.h                             |  28 ++
  include/linux/lsm_hook_defs.h                      |   1 +
  include/linux/module.h                             |   5 +
- include/linux/panic.h                              |  14 +
+ include/linux/panic.h                              |  15 +-
  include/linux/pci.h                                |   5 +
  include/linux/random.h                             |  10 +
  include/linux/rh_flags.h                           |  34 ++
@@ -74,7 +74,7 @@
  tools/testing/selftests/bpf/DENYLIST.rhel          |  76 +++
  tools/testing/selftests/bpf/Makefile.skel          |   2 +-
  tools/testing/selftests/bpf/prog_tests/ksyms_btf.c |  31 --
- 76 files changed, 2678 insertions(+), 106 deletions(-)
+ 76 files changed, 2678 insertions(+), 107 deletions(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
 index 53d129f8ead05..67638201172d0 100644
@@ -1892,27 +1892,28 @@ index ce791f2d8b5e5..bc94d4615726d 100644
  			    unsigned long sym_start,
  			    const char **file, unsigned int *line);
 diff --git a/include/linux/panic.h b/include/linux/panic.h
-index 009232511cc7f..f91e19b9b8290 100644
+index 009232511cc7f..7d41876bee154 100644
 --- a/include/linux/panic.h
 +++ b/include/linux/panic.h
-@@ -91,6 +91,20 @@ static inline void set_arch_panic_timeout(int timeout, int arch_default_timeout)
+@@ -90,7 +90,20 @@ static inline void set_arch_panic_timeout(int timeout, int arch_default_timeout)
+ #define TAINT_TEST			18
  #define TAINT_FWCTL			19
  #define TAINT_DRIVER_OVERRIDE		20
- #define TAINT_FLAGS_COUNT		21
+-#define TAINT_FLAGS_COUNT		21
 +/* Start of Red Hat-specific taint flags */
++#define TAINT_21			21
 +#define TAINT_22			22
 +#define TAINT_23			23
 +#define TAINT_24			24
-+#define TAINT_25			25
-+#define TAINT_PARTNER_SUPPORTED 	26
-+#define TAINT_SUPPORT_REMOVED		27
-+/* Bits 28 - 31 are reserved for Red Hat use only */
++#define TAINT_PARTNER_SUPPORTED 	25
++#define TAINT_SUPPORT_REMOVED		26
++/* Bits 27 - 30 are reserved for Red Hat use only */
++#define TAINT_RESERVED27		27
 +#define TAINT_RESERVED28		28
 +#define TAINT_RESERVED29		29
-+#define TAINT_RESERVED30		30
-+#define TAINT_UNPRIVILEGED_BPF		31
++#define TAINT_UNPRIVILEGED_BPF		30
 +/* End of Red Hat-specific taint flags */
-+#define TAINT_FLAGS_COUNT		32
++#define TAINT_FLAGS_COUNT		31
  #define TAINT_FLAGS_MAX			((1UL << TAINT_FLAGS_COUNT) - 1)
  
  struct taint_flag {
