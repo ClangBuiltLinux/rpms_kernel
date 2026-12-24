@@ -1,3 +1,13 @@
+* Thu Dec 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.a79543c10b20.3]
+- Fix up Red Hat Taint Flags for 7.5 (Justin M. Forbes)
+Resolves: 
+
+* Thu Dec 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.a79543c10b20.2]
+- More mismatches for RHEL automotive (Justin M. Forbes)
+- Another mismatch fixup for 7.5 (Justin M. Forbes)
+- Linux v7.5.0-0.rc0.a79543c10b20
+Resolves: 
+
 * Wed Dec 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.204d9a62039b.1]
 - Fix up some mismatches for the 7.5 merge window (Justin M. Forbes)
 - tags.sh: Ignore redhat/rpm (Jeremy Cline)
