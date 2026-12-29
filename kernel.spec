@@ -85,12 +85,7 @@
 # NB: if default compression in /usr/lib/rpm/redhat/macros ever changes,
 # this one might need tweaking (e.g. if default changes to w3.xzdio,
 # change below to w4T.xzdio):
-#
-# This is disabled on i686 as it triggers oom errors
-
-%ifnarch i686
 %define _binary_payload w3T.xzdio
-%endif
 
 Summary: The Linux kernel
 %if 0%{?fedora}
@@ -152,7 +147,6 @@ Summary: The Linux kernel
 
 # kernel package name (should only be used to define %{name})
 %global package_name kernel
-%global gemini 0
 # Include Fedora files
 %global include_fedora 1
 # Include RHEL files
@@ -169,18 +163,18 @@ Summary: The Linux kernel
 #  unreleased kernel development snapshot.
 %global released_kernel 1
 # define buildid .local
-%define specrpmversion 7.3.1
-%define specversion 7.3.1
-%define patchversion 7.3
-%define pkgrelease 200
+%define specrpmversion 7.4.0
+%define specversion 7.4.0
+%define patchversion 7.4
+%define pkgrelease 300
 %define kversion 7
-%define tarfile_release 7.3.1
+%define tarfile_release 7.4
 # This is needed to do merge window version magic
-%define patchlevel 3
-# This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 200%{?buildid}%{?dist}
+%define patchlevel 4
+# The Release tag, including the configurable %%{?dist} tag
+%define specrelease 300%{?buildid}%{?dist}
 # This defines the kabi tarball version
-%define kabiversion 7.3.1
+%define kabiversion 7.4.0
 
 # If this variable is set to 1, a bpf selftests build failure will cause a
 # fatal kernel package build error
@@ -190,11 +184,18 @@ Summary: The Linux kernel
 # End of genspec.sh variables
 #
 
-%define pkg_release %{specrelease}
-
 # libexec dir is not used by the linker, so the shared object there
 # should not be exported to RPM provides
 %global __provides_exclude_from ^%{_libexecdir}/kselftests
+# Skip the interpreter requires of the selftest scripts: rpm runs its
+# script.req generator once per executable script (hundreds of them),
+# each run costing a fork and exec of the by then large rpmbuild process.
+%global __script_exclude_path ^%{_libexecdir}/kselftests/
+# Skip the ELF dependency generators for the selftest object files: elf.attr
+# on RHEL has no exeonly flag, so rpm forks elfdeps twice for each of the
+# ~2700 relocatable .o files there, which have no dynamic section and yield
+# nothing. [.] instead of \. because rpm strips a backslash per expansion.
+%global __elf_exclude_path %{__elf_exclude_path}|^%{_libexecdir}/kselftests/.*[.]o$
 
 # The following build options are (mostly) enabled by default, but may become
 # enabled/disabled by later architecture-specific checks.
@@ -271,6 +272,7 @@ Summary: The Linux kernel
 %define with_kernel_abi_stablelists %{?_without_kernel_abi_stablelists: 0} %{?!_without_kernel_abi_stablelists: 1}
 # internal samples and selftests
 %define with_selftests %{?_without_selftests: 0} %{?!_without_selftests: 1}
+%global selftests_targets bpf cgroup kmod mm net net/af_unix net/can net/forwarding net/hsr net/mptcp net/netfilter net/openvswitch net/packetdrill net/tcp_ao tc-testing memfd drivers/net drivers/net/hw iommu cachestat pid_namespace rlimits timens pidfd capabilities clone3 exec filesystems firmware landlock mount mount_setattr move_mount_set_group filesystems/nsfs filesystems/openat2 proc safesetid seccomp tmpfs uevent vDSO vfio
 #
 # Additional options for user-friendly one-off kernel building:
 #
@@ -302,9 +304,6 @@ Summary: The Linux kernel
 #
 # Control whether to install the vdso directories.
 %define with_vdso_install %{?_without_vdso_install: 0} %{?!_without_vdso_install: 1}
-#
-# should we do C=1 builds with sparse
-%define with_sparse    %{?_with_sparse:       1} %{?!_with_sparse:       0}
 #
 # Cross compile requested?
 %define with_cross    %{?_with_cross:         1} %{?!_with_cross:        0}
@@ -388,14 +387,6 @@ Summary: The Linux kernel
 %define KVERREL_RE %(echo %KVERREL | sed 's/+/[+]/g')
 %define hdrarch %_target_cpu
 %define asmarch %_target_cpu
-
-%if 0%{!?nopatches:1}
-%define nopatches 0
-%endif
-
-%if %{with_vanilla}
-%define nopatches 1
-%endif
 
 %if !%{with_debuginfo}
 %define _enable_debug_packages 0
@@ -541,10 +532,6 @@ Summary: The Linux kernel
 %define with_kabidwchk 0
 %endif
 
-%if %{with_vdso_install}
-%define use_vdso 1
-%endif
-
 %ifnarch noarch
 %define with_kernel_abi_stablelists 0
 %endif
@@ -579,11 +566,6 @@ Summary: The Linux kernel
 %define with_debug 0
 %endif
 
-# sparse blows up on ppc
-%ifnarch ppc64le
-%define with_sparse 0
-%endif
-
 # zfcpdump mechanism is s390 only
 %ifnarch s390x
 %define with_zfcpdump 0
@@ -603,12 +585,6 @@ Summary: The Linux kernel
 
 # Per-arch tweaks
 
-%ifarch i686
-%define asmarch x86
-%define hdrarch i386
-%define kernel_image arch/x86/boot/bzImage
-%endif
-
 %ifarch x86_64
 %define asmarch x86
 %define kernel_image arch/x86/boot/bzImage
@@ -619,7 +595,7 @@ Summary: The Linux kernel
 %define hdrarch powerpc
 %define make_target vmlinux
 %define kernel_image vmlinux
-%define use_vdso 0
+%define with_vdso_install 0
 %endif
 
 %ifarch s390x
@@ -645,7 +621,7 @@ Summary: The Linux kernel
 
 # Should make listnewconfig fail if there's config options
 # printed out?
-%if %{nopatches}
+%if %{with_vanilla}
 %define with_configchecks 0
 %endif
 
@@ -693,12 +669,6 @@ Summary: The Linux kernel
 # Architectures we build tools/cpupower on
 %define cpupowerarchs x86_64 ppc64le aarch64 riscv64
 
-%if 0%{?use_vdso}
-%define _use_vdso 1
-%else
-%define _use_vdso 0
-%endif
-
 # short-hand for "are we building base/non-debug variants of ...?"
 %if %{with_stock} && %{with_base}
 %define with_stock_base 1
@@ -736,23 +706,18 @@ Summary: The Linux kernel
 # Packages that need to be installed before the kernel is, because the %%post
 # scripts use them.
 #
-%define kernel_prereq  coreutils, systemd >= 203-2, /usr/bin/kernel-install
-%define initrd_prereq  dracut >= 027
+%define kernel_prereq  coreutils, systemd, /usr/bin/kernel-install
+%define initrd_prereq  dracut
 
 
 Name: %{package_name}
 License: ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-or-later) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
 URL: https://www.kernel.org/
 Version: %{specrpmversion}
-Release: %{pkg_release}
+Release: %{specrelease}
 # DO NOT CHANGE THE 'ExclusiveArch' LINE TO TEMPORARILY EXCLUDE AN ARCHITECTURE BUILD.
 # SET %%nobuildarches (ABOVE) INSTEAD
-%if 0%{?fedora}
 ExclusiveArch: noarch x86_64 s390x aarch64 ppc64le riscv64
-%else
-ExclusiveArch: noarch i386 i686 x86_64 s390x aarch64 ppc64le riscv64
-%endif
-ExclusiveOS: Linux
 %ifnarch %{nobuildarches}
 Requires: %{name}-core-uname-r = %{KVERREL}
 Requires: %{name}-modules-uname-r = %{KVERREL}
@@ -768,14 +733,14 @@ Provides: installonlypkg(kernel)
 # List the packages used during the kernel build
 #
 BuildRequires: kmod, bash, coreutils, tar, git-core, which
-BuildRequires: bzip2, xz, findutils, m4, perl-interpreter, perl-Carp, perl-devel, perl-generators, make, diffutils, gawk, %compression
+BuildRequires: bzip2, xz, findutils, perl-interpreter, perl-devel, perl-generators, make, diffutils, gawk, %compression
 # Kernel EFI/Compression set by CONFIG_KERNEL_ZSTD
 %ifarch x86_64 aarch64 riscv64
 BuildRequires: zstd
 %endif
 BuildRequires: gcc, binutils, redhat-rpm-config, hmaccalc, bison, flex, gcc-c++
 BuildRequires: rust, rust-src, bindgen, rustfmt, clippy
-BuildRequires: net-tools, hostname, bc, elfutils-devel
+BuildRequires: bc, elfutils-devel
 BuildRequires: dwarves
 BuildRequires: python3
 BuildRequires: python3-devel
@@ -790,11 +755,8 @@ BuildRequires: rsync
 %if %{with_doc}
 BuildRequires: xmlto, asciidoc, python3-sphinx, python3-sphinx_rtd_theme
 %endif
-%if %{with_sparse}
-BuildRequires: sparse
-%endif
 %if %{with_perf}
-BuildRequires: zlib-devel binutils-devel newt-devel perl(ExtUtils::Embed) bison flex xz-devel
+BuildRequires: zlib-devel binutils-devel newt-devel perl(ExtUtils::Embed) xz-devel
 BuildRequires: audit-libs-devel python3-setuptools
 BuildRequires: capstone-devel
 BuildRequires: elfutils-debuginfod-client-devel
@@ -816,7 +778,6 @@ BuildRequires: python3-docutils
 BuildRequires: gettext ncurses-devel
 BuildRequires: libcap-devel libcap-ng-devel
 # The following are rtla requirements
-BuildRequires: python3-docutils
 BuildRequires: libtraceevent-devel
 BuildRequires: libtracefs-devel
 BuildRequires: libbpf-devel
@@ -831,20 +792,20 @@ BuildRequires: swig
 %ifnarch s390x
 BuildRequires: pciutils-devel
 %endif
-%ifarch i686 x86_64
+%ifarch x86_64
 BuildRequires: libnl3-devel
 %endif
 %endif
 
 %if %{with_ynl}
-BuildRequires: python3-pyyaml python3-jsonschema python3-pip python3-setuptools >= 61
+BuildRequires: python3-jsonschema python3-pip python3-setuptools >= 61
 BuildRequires: (python3-wheel if python3-setuptools < 70)
 %endif
 
 BuildRequires: openssl-devel
 
 %if %{with_selftests}
-BuildRequires: clang llvm-devel fuse-devel zlib-devel binutils-devel libuuid-devel python3-docutils python3-jsonschema
+BuildRequires: clang llvm-devel fuse-devel zlib-devel binutils-devel libuuid-devel python3-docutils python3-jsonschema libasan
 %ifarch x86_64 riscv64
 BuildRequires: lld
 %endif
@@ -855,11 +816,8 @@ BuildRequires: libubsan
 BuildRequires: numactl-devel
 BuildRequires: xxd
 %endif
-BuildConflicts: rhbuildsys(DiskFree) < 500Mb
 %if %{with_debuginfo}
-BuildRequires: rpm-build, elfutils
-BuildConflicts: rpm < 4.13.0.1-19
-BuildConflicts: dwarves < 1.13
+BuildRequires: elfutils
 # Most of these should be enabled after more investigation
 %undefine _include_minidebuginfo
 %undefine _find_debuginfo_dwz_opts
@@ -888,7 +846,7 @@ BuildRequires: system-sb-certs
 %endif
 %ifarch x86_64 aarch64 riscv64
 BuildRequires: nss-tools
-BuildRequires: pesign >= 0.10-4
+BuildRequires: pesign
 %endif
 %endif
 %endif
@@ -924,8 +882,6 @@ BuildRequires: lld
 
 %if %{with_efiuki}
 BuildRequires: dracut
-# For dracut UEFI uki binaries
-BuildRequires: binutils
 # For the initrd
 BuildRequires: lvm2
 # For systemd-stub and systemd-pcrphase
@@ -1071,6 +1027,8 @@ Source86: dracut-virt.conf
 
 Source87: flavors
 
+Source88: uki.cmdline
+
 Source151: uki_create_addons.py
 Source152: uki_addons.json
 
@@ -1175,7 +1133,7 @@ Source4002: gating.yaml
 
 ## Patches needed for building this package
 
-%if !%{nopatches}
+%if !%{with_vanilla}
 
 Patch1: patch-%{patchversion}-redhat.patch
 %endif
@@ -1190,8 +1148,6 @@ The %{name} meta package
 
 # This macro does requires, provides, conflicts, obsoletes for a kernel package.
 #	%%kernel_reqprovconf [-o] <subpackage>
-# It uses any kernel_<subpackage>_conflicts and kernel_<subpackage>_obsoletes
-# macros defined above.
 #
 # Options:
 #   -o: Skip main "Provides" that would satisfy general kernel requirements that
@@ -1205,19 +1161,12 @@ The %{name} meta package
 Provides: kernel = %{specversion}-%{release}\
 Provides: %{name} = %{specversion}-%{release}\
 %endif\
-Provides: %{name}-%{_target_cpu} = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
 Provides: %{name}-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Requires: %{name}%{?1:-%{1}}-modules-core-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Requires(pre): %{kernel_prereq}\
 Requires(pre): %{initrd_prereq}\
-Requires(pre): ((linux-firmware >= 20150904-56.git6ebf5d57) if linux-firmware)\
 Recommends: linux-firmware\
-Requires(preun): systemd >= 200\
-Conflicts: xfsprogs < 4.3.0-1\
-Conflicts: xorg-x11-drv-vmmouse < 13.0.99\
-%{expand:%%{?kernel%{?1:_%{1}}_conflicts:Conflicts: %%{kernel%{?1:_%{1}}_conflicts}}}\
-%{expand:%%{?kernel%{?1:_%{1}}_obsoletes:Obsoletes: %%{kernel%{?1:_%{1}}_obsoletes}}}\
-%{expand:%%{?kernel%{?1:_%{1}}_provides:Provides: %%{kernel%{?1:_%{1}}_provides}}}\
+Requires(preun): systemd\
 # We can't let RPM do the dependencies automatic because it'll then pick up\
 # a correct but undesirable perl dependency from the module headers which\
 # isn't required for the kernel proper to function\
@@ -1241,10 +1190,6 @@ options that can be passed to Linux kernel modules at load time.
 Summary: Header files for the Linux kernel for use by glibc
 Obsoletes: glibc-kernheaders < 3.0-46
 Provides: glibc-kernheaders = 3.0-46
-%if 0%{?gemini}
-Provides: %{name}-headers = %{specversion}-%{release}
-Obsoletes: kernel-headers < %{specversion}
-%endif
 %description headers
 Kernel-headers includes the C header files that specify the interface
 between the Linux kernel and userspace libraries and programs.  The
@@ -1256,10 +1201,6 @@ glibc package.
 %if %{with_cross_headers}
 %package cross-headers
 Summary: Header files for the Linux kernel for use by cross-glibc
-%if 0%{?gemini}
-Provides: %{name}-cross-headers = %{specversion}-%{release}
-Obsoletes: kernel-cross-headers < %{specversion}
-%endif
 %description cross-headers
 Kernel-cross-headers includes the C header files that specify the interface
 between the Linux kernel and userspace libraries and programs.  The
@@ -1277,9 +1218,6 @@ It provides the kernel source files common to all builds.
 
 %if %{with_perf}
 %package -n perf
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Performance monitoring for the Linux kernel
 Requires: bzip2
 %description -n perf
@@ -1287,9 +1225,6 @@ This package contains the perf tool, which enables performance monitoring
 of the Linux kernel.
 
 %package -n perf-debuginfo
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Debug information for package perf
 Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
@@ -1303,9 +1238,6 @@ This package provides debug information for the perf package.
 %{expand:%%global _find_debuginfo_opts %{?_find_debuginfo_opts} -p '.*%%{_bindir}/perf(\.debug)?|.*%%{_libexecdir}/perf-core/.*|.*%%{_libdir}/libperf-jvmti.so(\.debug)?|XXX' -o perf-debuginfo.list}
 
 %package -n python3-perf
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Python bindings for apps which will manipulate perf events
 %description -n python3-perf
 The python3-perf package contains a module that permits applications
@@ -1313,9 +1245,6 @@ written in the Python programming language to use the interface
 to manipulate perf events.
 
 %package -n python3-perf-debuginfo
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Debug information for package perf python bindings
 Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
@@ -1334,15 +1263,15 @@ Summary: The perf library from kernel source
 This package contains the kernel source perf library.
 
 %package -n libperf-devel
-Summary: Developement files for the perf library from kernel source
-Requires: libperf = %{version}-%{release}
+Summary: Development files for the perf library from kernel source
+Requires: libperf = %{specrpmversion}-%{release}
 %description -n libperf-devel
 This package includes libraries and header files needed for development
 of applications which use perf library from kernel source.
 
 %package -n libperf-debuginfo
 Summary: Debug information for package libperf
-Requires: %{name}-debuginfo-common-%{_target_cpu} = %{version}-%{release}
+Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
 %description -n libperf-debuginfo
 This package provides debug information for the libperf package.
@@ -1359,13 +1288,6 @@ This package provides debug information for the libperf package.
 %package -n %{name}-tools
 Summary: Assortment of tools for the Linux kernel
 %ifarch %{cpupowerarchs}
-Provides:  cpupowerutils = 1:009-0.6.p1
-Obsoletes: cpupowerutils < 1:009-0.6.p1
-Provides:  cpufreq-utils = 1:009-0.6.p1
-Provides:  cpufrequtils = 1:009-0.6.p1
-Obsoletes: cpufreq-utils < 1:009-0.6.p1
-Obsoletes: cpufrequtils < 1:009-0.6.p1
-Obsoletes: cpuspeed < 1:1.5-16
 Requires: %{name}-tools-libs = %{specrpmversion}-%{release}
 %endif
 %description -n %{name}-tools
@@ -1373,19 +1295,15 @@ This package contains the tools/ directory from the kernel source
 and the supporting documentation.
 
 %package -n %{name}-tools-libs
-Summary: Libraries for the kernels-tools
+Summary: Libraries for the kernel-tools
 %description -n %{name}-tools-libs
 This package contains the libraries built from the tools/ directory
 from the kernel source.
 
 %package -n %{name}-tools-libs-devel
-Summary: Assortment of tools for the Linux kernel
-Requires: %{name}-tools = %{version}-%{release}
-%ifarch %{cpupowerarchs}
-Provides:  cpupowerutils-devel = 1:009-0.6.p1
-Obsoletes: cpupowerutils-devel < 1:009-0.6.p1
-%endif
-Requires: %{name}-tools-libs = %{version}-%{release}
+Summary: Development files for the kernel-tools libraries
+Requires: %{name}-tools = %{specrpmversion}-%{release}
+Requires: %{name}-tools-libs = %{specrpmversion}-%{release}
 Provides: %{name}-tools-devel
 %description -n %{name}-tools-libs-devel
 This package contains the development files for the tools/ directory from
@@ -1393,7 +1311,7 @@ the kernel source.
 
 %package -n %{name}-tools-debuginfo
 Summary: Debug information for package %{name}-tools
-Requires: %{name}-debuginfo-common-%{_target_cpu} = %{version}-%{release}
+Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
 %description -n %{name}-tools-debuginfo
 This package provides debug information for package %{name}-tools.
@@ -1413,15 +1331,12 @@ shipped as part of the kernel tools including ynl.
 %endif
 
 %package -n rtla
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Real-Time Linux Analysis tools
 Requires: libtraceevent
 Requires: libtracefs
 Requires: libbpf
 %ifarch %{cpupowerarchs}
-Requires: %{name}-tools-libs = %{version}-%{release}
+Requires: %{name}-tools-libs = %{specrpmversion}-%{release}
 %endif
 %description -n rtla
 The rtla meta-tool includes a set of commands that aims to analyze
@@ -1431,11 +1346,8 @@ about the properties and root causes of unexpected results.
 
 %if %{with_debuginfo}
 %package -n rtla-debuginfo
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Debug information for package rtla
-Requires: %{name}-debuginfo-common-%{_target_cpu} = %{version}-%{release}
+Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
 %description -n rtla-debuginfo
 This package provides debug information for the rtla package.
@@ -1448,9 +1360,6 @@ This package provides debug information for the rtla package.
 %endif
 
 %package -n rv
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: RV: Runtime Verification
 %description -n rv
 Runtime Verification (RV) is a lightweight (yet rigorous) method that
@@ -1462,11 +1371,8 @@ to analyze the logical and timing behavior of Linux.
 
 %if %{with_debuginfo}
 %package -n rv-debuginfo
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Debug information for package rv
-Requires: %{name}-debuginfo-common-%{_target_cpu} = %{version}-%{release}
+Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
 %description -n rv-debuginfo
 This package provides debug information for the rv package.
@@ -1484,7 +1390,6 @@ This package provides debug information for the rv package.
 %if %{with_kmap} && %{with_base}
 %package -n %{name}-kmap-internal
 Summary: Kernel source-to-module mapping data and module list
-BuildRequires: python3
 %description -n %{name}-kmap-internal
 The %{name}-kmap-internal package contains a JSON mapping file that describes
 which C source files contributed to each kernel module and to the built-in
@@ -1523,7 +1428,7 @@ Kernel sample programs and selftests.
 
 %define kernel_gcov_package() \
 %package %{?1:%{1}-}gcov\
-Summary: gcov graph and source files for coverage data collection.\
+Summary: gcov graph and source files for coverage data collection\
 %description %{?1:%{1}-}gcov\
 %{?1:%{1}-}gcov includes the gcov graph and source files for gcov coverage collection.\
 %{nil}
@@ -1535,7 +1440,7 @@ AutoReqProv: no
 %description -n %{name}-abi-stablelists
 The kABI package contains information pertaining to the Red Hat Enterprise
 Linux kernel ABI, including lists of kernel symbols that are needed by
-external Linux kernel modules, and a yum plugin to aid enforcement.
+external Linux kernel modules.
 %endif
 
 %if %{with_kabidw_base}
@@ -1560,7 +1465,6 @@ Linux kernel, suitable for the kabi-dw tool.
 %package %{?1:%{1}-}debuginfo\
 Summary: Debug information for package %{name}%{?1:-%{1}}\
 Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}\
-Provides: %{name}%{?1:-%{1}}-debuginfo-%{_target_cpu} = %{specrpmversion}-%{release}\
 Provides: installonlypkg(kernel)\
 AutoReqProv: no\
 %description %{?1:%{1}-}debuginfo\
@@ -1579,8 +1483,6 @@ This is required to use SystemTap with %{name}%{?1:-%{1}}-%{KVERREL}.\
 %define kernel_devel_package() \
 %package %{?1:%{1}-}devel\
 Summary: Development package for building kernel modules to match the %{?1:%{1} }kernel\
-Provides: %{name}%{?1:-%{1}}-devel-%{_target_cpu} = %{specrpmversion}-%{release}\
-Provides: %{name}-devel-%{_target_cpu} = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
 Provides: kernel-devel-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Provides: %{name}-devel-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Provides: installonlypkg(kernel)\
@@ -1619,7 +1521,7 @@ This meta package is used to install matching core and devel packages for a give
 #
 %define kernel_modules_extra_matched_package() \
 %package modules-extra-matched\
-Summary: Meta package which requires modules-extra to be installed for all kernels.\
+Summary: Meta package which requires modules-extra to be installed for all kernels\
 %description modules-extra-matched\
 This meta package provides a single reference that other packages can Require to have modules-extra installed for all kernels.\
 %{nil}
@@ -1630,10 +1532,7 @@ This meta package provides a single reference that other packages can Require to
 #
 %define kernel_modules_internal_package() \
 %package %{?1:%{1}-}modules-internal\
-Summary: Extra kernel modules to match the %{?1:%{1} }kernel\
-Provides: %{name}%{?1:-%{1}}-modules-internal-%{_target_cpu} = %{specrpmversion}-%{release}\
-Provides: %{name}%{?1:-%{1}}-modules-internal-%{_target_cpu} = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
-Provides: %{name}%{?1:-%{1}}-modules-internal = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
+Summary: Extra/test kernel modules to match the %{?1:%{1} }kernel\
 Provides: installonlypkg(kernel-module)\
 Provides: %{name}%{?1:-%{1}}-modules-internal-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Requires: %{name}-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
@@ -1643,7 +1542,7 @@ Supplements: (%{name}-selftests-internal-present and %{name}-uname-r = %{KVERREL
 AutoReq: no\
 AutoProv: yes\
 %description %{?1:%{1}-}modules-internal\
-This package provides kernel modules for the %{?1:%{1} }kernel package for Red Hat internal usage.\
+This package provides extra/test kernel modules for the %{?1:%{1} }kernel package.\
 %{nil}
 
 #
@@ -1656,9 +1555,6 @@ This package provides kernel modules for the %{?1:%{1} }kernel package for Red H
 %define kernel_modules_extra_package() \
 %package %{?1:%{1}-}modules-extra\
 Summary: Extra kernel modules to match the %{?1:%{1} }kernel\
-Provides: %{name}%{?1:-%{1}}-modules-extra-%{_target_cpu} = %{specrpmversion}-%{release}\
-Provides: %{name}%{?1:-%{1}}-modules-extra-%{_target_cpu} = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
-Provides: %{name}%{?1:-%{1}}-modules-extra = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
 Provides: installonlypkg(kernel-module)\
 Provides: %{name}%{?1:-%{1}}-modules-extra-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Requires: %{name}-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
@@ -1679,10 +1575,7 @@ This package provides less commonly used kernel modules for the %{?1:%{1} }kerne
 #
 %define kernel_modules_package() \
 %package %{?1:%{1}-}modules\
-Summary: kernel modules to match the %{?1:%{1}-}core kernel\
-Provides: %{name}%{?1:-%{1}}-modules-%{_target_cpu} = %{specrpmversion}-%{release}\
-Provides: %{name}%{?1:-%{1}}-modules-%{_target_cpu} = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
-Provides: %{name}%{?1:-%{1}}-modules = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
+Summary: Kernel modules to match the %{?1:%{1} }kernel\
 Provides: installonlypkg(kernel-module)\
 Provides: %{name}%{?1:-%{1}}-modules-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Requires: %{name}-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
@@ -1699,10 +1592,7 @@ This package provides commonly used kernel modules for the %{?1:%{1}-}core kerne
 #
 %define kernel_modules_core_package() \
 %package %{?1:%{1}-}modules-core\
-Summary: Core kernel modules to match the %{?1:%{1}-}core kernel\
-Provides: %{name}%{?1:-%{1}}-modules-core-%{_target_cpu} = %{specrpmversion}-%{release}\
-Provides: %{name}%{?1:-%{1}}-modules-core-%{_target_cpu} = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
-Provides: %{name}%{?1:-%{1}}-modules-core = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
+Summary: Core kernel modules to match the %{?1:%{1} }kernel\
 Provides: installonlypkg(kernel-module)\
 Provides: %{name}%{?1:-%{1}}-modules-core-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Requires: %{name}-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
@@ -1718,7 +1608,7 @@ This package provides essential kernel modules for the %{?1:%{1}-}core kernel pa
 #
 %define kernel_meta_package() \
 %package %{1}\
-summary: kernel meta-package for the %{1} kernel\
+Summary: Kernel meta-package for the %{1} kernel\
 Requires: %{name}-%{1}-core-uname-r = %{KVERREL}%{uname_suffix %{1}}\
 Requires: %{name}-%{1}-modules-uname-r = %{KVERREL}%{uname_suffix %{1}}\
 Requires: %{name}-%{1}-modules-core-uname-r = %{KVERREL}%{uname_suffix %{1}}\
@@ -1802,10 +1692,7 @@ Conflicts: %{name}%{?1:-%{1}}-core = %{specrpmversion}-%{release}\
 #
 %define kernel_modules_partner_package() \
 %package %{?1:%{1}-}modules-partner\
-Summary: Extra kernel modules to match the %{?1:%{1} }kernel\
-Provides: %{name}%{?1:-%{1}}-modules-partner-%{_target_cpu} = %{specrpmversion}-%{release}\
-Provides: %{name}%{?1:-%{1}}-modules-partner-%{_target_cpu} = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
-Provides: %{name}%{?1:-%{1}}-modules-partner = %{specrpmversion}-%{release}%{uname_suffix %{?1}}\
+Summary: Kernel modules used by Red Hat partners to match the %{?1:%{1} }kernel\
 Provides: installonlypkg(kernel-module)\
 Provides: %{name}%{?1:-%{1}}-modules-partner-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Requires: %{name}-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
@@ -1814,7 +1701,7 @@ Requires: %{name}%{?1:-%{1}}-modules-core-uname-r = %{KVERREL}%{uname_suffix %{?
 AutoReq: no\
 AutoProv: yes\
 %description %{?1:%{1}-}modules-partner\
-This package provides kernel modules for the %{?1:%{1} }kernel package for Red Hat partners usage.\
+This package provides kernel modules for the %{?1:%{1} }kernel package for use by Red Hat partners.\
 %{nil}
 
 # Now, each variant package.
@@ -1843,7 +1730,7 @@ The debug kernel package contains a variant of the ARM64 Linux kernel using
 a 16K page size.
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_arm64_64k_base}
@@ -1862,7 +1749,7 @@ The debug kernel package contains a variant of the ARM64 Linux kernel using
 a 64K page size.
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_debug} && %{with_realtime}
@@ -1876,7 +1763,7 @@ input and output, etc.
 
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_realtime_base}
@@ -1903,7 +1790,7 @@ The debug kernel package contains a variant of the ARM64 Linux PREEMPT_RT kernel
 a 64K page size.
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_debug} && %{with_automotive} && !%{with_automotive_build}
@@ -1917,7 +1804,7 @@ input and output, etc.
 
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_automotive_base}
@@ -1939,7 +1826,7 @@ input and output, etc.
 
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_stock_base}
@@ -2101,7 +1988,7 @@ cd linux-%{KVERREL}
 cp -a %{SOURCE1} .
 
 %{log_msg "Start of patch applications"}
-%if !%{nopatches}
+%if !%{with_vanilla}
 
 ApplyOptionalPatch patch-%{patchversion}-redhat.patch
 %endif
@@ -2113,7 +2000,6 @@ ApplyOptionalPatch linux-kernel-test.patch
 
 # Any further pre-build tree manipulations happen here.
 %{log_msg "Pre-build tree manipulations"}
-chmod +x scripts/checkpatch.pl
 mv COPYING COPYING-%{specrpmversion}-%{release}
 
 # on linux-next prevent scripts/setlocalversion from mucking with our version numbers
@@ -2300,10 +2186,6 @@ cd ..
 rm -rf %{buildroot_unstripped}
 mkdir -p %{buildroot_unstripped}
 
-%if %{with_sparse}
-%define sparse_mflags	C=1
-%endif
-
 cp_vmlinux()
 {
   eu-strip --remove-comment -o "$2" "$1"
@@ -2373,7 +2255,7 @@ InitBuildVars() {
 BuildBpftool(){
     export BPFBOOTSTRAP_CFLAGS=$(echo "%{__global_compiler_flags}" | sed -r "s/\-specs=[^\ ]+\/redhat-annobin-cc1//")
     export BPFBOOTSTRAP_LDFLAGS=$(echo "%{__global_ldflags}" | sed -r "s/\-specs=[^\ ]+\/redhat-annobin-cc1//")
-    CFLAGS="" LDFLAGS="" make HOST_EXTRACFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_CFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_CXXFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_LDFLAGS="${BPFBOOTSTRAP_LDFLAGS}" %{?make_opts} %{?clang_make_opts} V=1 -C tools/bpf/bpftool bootstrap
+    CFLAGS="" LDFLAGS="" make %{?_smp_mflags} HOST_EXTRACFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_CFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_CXXFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_LDFLAGS="${BPFBOOTSTRAP_LDFLAGS}" %{?make_opts} %{?clang_make_opts} V=1 -C tools/bpf/bpftool bootstrap
 }
 
 #  Main function to compile and install a kernel variant
@@ -2425,9 +2307,9 @@ BuildKernel() {
     %{log_msg "Setup build-ids"}
     # This ensures build-ids are unique to allow parallel debuginfo
     perl -p -i -e "s/^CONFIG_BUILD_SALT.*/CONFIG_BUILD_SALT=\"%{KVERREL}\"/" .config
-    %{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} $MakeTarget %{?sparse_mflags} %{?kernel_mflags}
+    %{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} $MakeTarget %{?kernel_mflags}
     if [ $DoModules -eq 1 ]; then
-	%{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} modules %{?sparse_mflags} || exit 1
+	%{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} modules || exit 1
     fi
 
     %{log_msg "Setup RPM_BUILD_ROOT directories"}
@@ -2441,7 +2323,7 @@ BuildKernel() {
 %ifarch %{dtb_arches}
     %{log_msg "Build dtb kernel"}
     mkdir -p $RPM_BUILD_ROOT/%{image_install_path}/dtb-$KernelVer
-    %{make} ARCH=$Arch dtbs INSTALL_DTBS_PATH=$RPM_BUILD_ROOT/%{image_install_path}/dtb-$KernelVer
+    %{make} %{?_smp_mflags} ARCH=$Arch dtbs INSTALL_DTBS_PATH=$RPM_BUILD_ROOT/%{image_install_path}/dtb-$KernelVer
     %{make} ARCH=$Arch dtbs_install INSTALL_DTBS_PATH=$RPM_BUILD_ROOT/%{image_install_path}/dtb-$KernelVer
     cp -r $RPM_BUILD_ROOT/%{image_install_path}/dtb-$KernelVer $RPM_BUILD_ROOT/lib/modules/$KernelVer/dtb
     find arch/$Arch/boot/dts -name '*.dtb' -type f -delete
@@ -2564,7 +2446,7 @@ BuildKernel() {
 	%{log_msg "Install modules in RPM_BUILD_ROOT"}
 	# Override $(mod-fw) because we don't want it to install any firmware
 	# we'll get it from the linux-firmware package and we don't want conflicts
-	%{make} %{?_smp_mflags} ARCH=$Arch INSTALL_MOD_PATH=$RPM_BUILD_ROOT %{?_smp_mflags} modules_install KERNELRELEASE=$KernelVer mod-fw=
+	%{make} %{?_smp_mflags} ARCH=$Arch INSTALL_MOD_PATH=$RPM_BUILD_ROOT modules_install KERNELRELEASE=$KernelVer mod-fw=
     fi
 
 %if %{with_gcov}
@@ -2577,16 +2459,8 @@ BuildKernel() {
 %endif
 
     %{log_msg "Add VDSO files"}
-    # add an a noop %%defattr statement 'cause rpm doesn't like empty file list files
-    echo '%%defattr(-,-,-)' > ../kernel${Variant:+-${Variant}}-ldsoconf.list
     if [ $DoVDSO -ne 0 ]; then
         %{make} ARCH=$Arch INSTALL_MOD_PATH=$RPM_BUILD_ROOT vdso_install KERNELRELEASE=$KernelVer
-        if [ -s ldconfig-kernel.conf ]; then
-             install -D -m 444 ldconfig-kernel.conf \
-                $RPM_BUILD_ROOT/etc/ld.so.conf.d/kernel-$KernelVer.conf
-	     echo /etc/ld.so.conf.d/kernel-$KernelVer.conf >> ../kernel${Variant:+-${Variant}}-ldsoconf.list
-        fi
-
         rm -rf $RPM_BUILD_ROOT/lib/modules/$KernelVer/vdso/.build-id
     fi
 
@@ -2612,9 +2486,6 @@ BuildKernel() {
     fi
     cp Module.symvers $RPM_BUILD_ROOT/lib/modules/$KernelVer/build
     cp System.map $RPM_BUILD_ROOT/lib/modules/$KernelVer/build
-    if [ -s Module.markers ]; then
-      cp Module.markers $RPM_BUILD_ROOT/lib/modules/$KernelVer/build
-    fi
 
     # create the kABI metadata for use in packaging
     # NOTENOTE: the name symvers is used by the rpm backend
@@ -2770,12 +2641,6 @@ BuildKernel() {
     if [ -d arch/$Arch/scripts ]; then
       cp -a arch/$Arch/scripts $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/arch/%{_arch} || :
     fi
-    if [ -f arch/$Arch/*lds ]; then
-      cp -a arch/$Arch/*lds $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/arch/%{_arch}/ || :
-    fi
-    if [ -f arch/%{asmarch}/kernel/module.lds ]; then
-      cp -a --parents arch/%{asmarch}/kernel/module.lds $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
-    fi
     find $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/scripts \( -iname "*.o" -o -iname "*.cmd" \) -exec rm -f {} +
 %ifarch ppc64le
     cp -a --parents arch/powerpc/lib/crtsavres.[So] $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
@@ -2795,7 +2660,7 @@ BuildKernel() {
     cp -a include $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/include
     # Cross-reference from include/perf/events/sof.h
     cp -a sound/soc/sof/sof-audio.h $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/sound/soc/sof
-%ifarch i686 x86_64
+%ifarch x86_64
     # files for 'make prepare' to succeed with kernel-devel
     cp -a --parents arch/x86/entry/syscalls/syscall_32.tbl $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
     cp -a --parents arch/x86/entry/syscalls/syscall_64.tbl $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
@@ -2913,9 +2778,6 @@ BuildKernel() {
         touch $RPM_BUILD_ROOT/lib/modules/$KernelVer/modules.builtin
     fi
 
-    # Copy the System.map file for depmod to use
-    cp System.map $RPM_BUILD_ROOT/.
-
     if [[ "$Variant" == "rt" || "$Variant" == "rt-debug" || "$Variant" == "rt-64k" || "$Variant" == "rt-64k-debug" || "$Variant" == "automotive" || "$Variant" == "automotive-debug" ]]; then
 	%{log_msg "Skipping efiuki build"}
     else
@@ -2938,7 +2800,7 @@ BuildKernel() {
 
 	ukify build --linux $(realpath $KernelImage) --initrd $KernelUnifiedInitrd \
 	   --sbat @uki.sbat --os-release @/etc/os-release --uname $KernelVer \
-	   --cmdline 'console=tty0 console=ttyS0' --output $KernelUnifiedImage
+	   --cmdline @%{SOURCE88} --output $KernelUnifiedImage
 
 	rm -f $KernelUnifiedInitrd
 
@@ -3172,8 +3034,6 @@ BuildKernel() {
     }
 
     # Cleanup
-    %{log_msg "Cleanup build files"}
-    rm -f $RPM_BUILD_ROOT/System.map
     %{log_msg "Remove depmod files"}
     remove_depmod_files
 
@@ -3261,70 +3121,83 @@ cd linux-%{KVERREL}
 
 %if %{with_debug}
 %if %{with_realtime}
-BuildKernel %make_target %kernel_image %{_use_vdso} rt-debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} rt-debug
 %endif
 
 %if %{with_realtime_arm64_64k}
-BuildKernel %make_target %kernel_image %{_use_vdso} rt-64k-debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} rt-64k-debug
 %endif
 
 %if %{with_automotive} && !%{with_automotive_build}
-BuildKernel %make_target %kernel_image %{_use_vdso} automotive-debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} automotive-debug
 %endif
 
 %if %{with_arm64_16k}
-BuildKernel %make_target %kernel_image %{_use_vdso} 16k-debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} 16k-debug
 %endif
 
 %if %{with_arm64_64k}
-BuildKernel %make_target %kernel_image %{_use_vdso} 64k-debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} 64k-debug
 %endif
 
 %if %{with_stock}
-BuildKernel %make_target %kernel_image %{_use_vdso} debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} debug
 %endif
 %endif
 
 %if %{with_zfcpdump}
-BuildKernel %make_target %kernel_image %{_use_vdso} zfcpdump
+BuildKernel %make_target %kernel_image %{with_vdso_install} zfcpdump
 %endif
 
 %if %{with_arm64_16k_base}
-BuildKernel %make_target %kernel_image %{_use_vdso} 16k
+BuildKernel %make_target %kernel_image %{with_vdso_install} 16k
 %endif
 
 %if %{with_arm64_64k_base}
-BuildKernel %make_target %kernel_image %{_use_vdso} 64k
+BuildKernel %make_target %kernel_image %{with_vdso_install} 64k
 %endif
 
 %if %{with_realtime_base}
-BuildKernel %make_target %kernel_image %{_use_vdso} rt
+BuildKernel %make_target %kernel_image %{with_vdso_install} rt
 %endif
 
 %if %{with_realtime_arm64_64k_base}
-BuildKernel %make_target %kernel_image %{_use_vdso} rt-64k
+BuildKernel %make_target %kernel_image %{with_vdso_install} rt-64k
 %endif
 
 %if %{with_automotive_base}
-BuildKernel %make_target %kernel_image %{_use_vdso} automotive
+BuildKernel %make_target %kernel_image %{with_vdso_install} automotive
 %endif
 
 %if %{with_stock_base}
-BuildKernel %make_target %kernel_image %{_use_vdso}
+BuildKernel %make_target %kernel_image %{with_vdso_install}
 %endif
 
 %ifnarch noarch %{nobuildarches}
-%if !%{with_debug} && !%{with_zfcpdump} && !%{with_stock} && !%{with_arm64_16k} && !%{with_arm64_64k} && !%{with_realtime} && !%{with_realtime_arm64_64k} && !%{with_automotive}
 # If only building the user space tools, then initialize the build environment
 # and some variables so that the various userspace tools can be built.
-%{log_msg "Initialize userspace tools build environment"}
-InitBuildVars
-# Some tests build also modules, and need Module.symvers
-if ! [[ -e Module.symvers ]] && [[ -f $DevelDir/Module.symvers ]]; then
-    %{log_msg "Found Module.symvers in DevelDir, copying to ."}
-    cp "$DevelDir/Module.symvers" .
+# tools_variant selects which variant config to use (e.g. debug, rt, rt-debug);
+# empty means the stock config.
+if [ -z "$DevelDir" ]; then
+    %{log_msg "Initialize userspace tools build environment"}
+    InitBuildVars %{?tools_variant}
+    # The CI build-tools stage may normalize the variant kernel-devel path
+    # to the base path (e.g. +debug → base).  If the variant DevelDir does
+    # not exist, fall back to the base path so Module.symvers, vmlinux.h,
+    # and vmlinux can still be found.
+    if [ ! -d "$DevelDir" ]; then
+        _base_devel="/usr/src/kernels/%{KVERREL}"
+        if [ -d "$_base_devel" ]; then
+            %{log_msg "DevelDir '$DevelDir' not found, falling back to '$_base_devel'"}
+            DevelDir="$_base_devel"
+        fi
+    fi
+    # Some tests build also modules, and need Module.symvers
+    if ! [[ -e Module.symvers ]] && [[ -f $DevelDir/Module.symvers ]]; then
+        %{log_msg "Found Module.symvers in DevelDir, copying to ."}
+        cp "$DevelDir/Module.symvers" .
+    fi
 fi
-%endif
 %endif
 
 %ifarch aarch64
@@ -3337,12 +3210,10 @@ fi
 %endif
 %endif
 %global perf_make \
-  %{__make} %{?make_opts} HOST_EXTRACFLAGS="${RPM_OPT_FLAGS}" EXTRA_CFLAGS="${RPM_OPT_FLAGS}" EXTRA_CXXFLAGS="${RPM_OPT_FLAGS}" LDFLAGS="%{__global_ldflags} -Wl,-E %{?perf_build_extra_ldflags}" %{?cross_opts} -C tools/perf V=1 NO_PERF_READ_VDSO32=1 NO_PERF_READ_VDSOX32=1 WERROR=0 NO_LIBUNWIND=1 HAVE_CPLUS_DEMANGLE=1 NO_GTK2=1 NO_STRLCPY=1 NO_BIONIC=1 LIBTRACEEVENT_DYNAMIC=1 %{?perf_build_extra_opts} prefix=%{_prefix} PYTHON=%{__python3}
+  %{__make} %{?make_opts} HOST_EXTRACFLAGS="${RPM_OPT_FLAGS}" EXTRA_CFLAGS="${RPM_OPT_FLAGS}" EXTRA_CXXFLAGS="${RPM_OPT_FLAGS}" LDFLAGS="%{__global_ldflags} -Wl,-E %{?perf_build_extra_ldflags}" %{?cross_opts} -C tools/perf V=1 NO_PERF_READ_VDSO32=1 NO_PERF_READ_VDSOX32=1 WERROR=0 NO_LIBUNWIND=1 HAVE_CPLUS_DEMANGLE=1 NO_GTK2=1 NO_BIONIC=1 %{?perf_build_extra_opts} prefix=%{_prefix} PYTHON=%{__python3}
 %if %{with_perf}
 %{log_msg "Build perf"}
 # perf
-# make sure check-headers.sh is executable
-chmod +x tools/perf/check-headers.sh
 %{perf_make} DESTDIR=$RPM_BUILD_ROOT all
 %endif
 
@@ -3350,7 +3221,7 @@ chmod +x tools/perf/check-headers.sh
 %global libperf_make \
   %{__make} %{?make_opts} EXTRA_CFLAGS="${RPM_OPT_FLAGS}" LDFLAGS="%{__global_ldflags}" %{?cross_opts} -C tools/lib/perf V=1
   %{log_msg "build libperf"}
-%{libperf_make} DESTDIR=$RPM_BUILD_ROOT
+%{libperf_make} %{?_smp_mflags} DESTDIR=$RPM_BUILD_ROOT
 %endif
 
 %global tools_make \
@@ -3381,8 +3252,6 @@ popd
 
 %ifarch %{cpupowerarchs}
 # cpupower
-# make sure version-gen.sh is executable.
-chmod +x tools/power/cpupower/utils/version-gen.sh
 %{log_msg "build cpupower"}
 %{tools_make} %{?_smp_mflags} -C tools/power/cpupower CPUFREQ_BENCH=false DEBUG=false
 %ifarch x86_64
@@ -3392,50 +3261,50 @@ chmod +x tools/power/cpupower/utils/version-gen.sh
     popd
    pushd tools/power/x86/x86_energy_perf_policy/
    %{log_msg "build x86_energy_perf_policy"}
-   %{tools_make}
+   %{tools_make} %{?_smp_mflags}
    popd
    pushd tools/power/x86/turbostat
    %{log_msg "build turbostat"}
-   %{tools_make}
+   %{tools_make} %{?_smp_mflags}
    popd
    pushd tools/power/x86/intel-speed-select
    %{log_msg "build intel-speed-select"}
-   %{tools_make}
+   %{tools_make} %{?_smp_mflags}
    popd
    pushd tools/arch/x86/intel_sdsi
    %{log_msg "build intel_sdsi"}
-   %{tools_make} CFLAGS="${RPM_OPT_FLAGS}"
+   %{tools_make} %{?_smp_mflags} CFLAGS="${RPM_OPT_FLAGS}"
    popd
 %endif
 %endif
 pushd tools/thermal/tmon/
 %{log_msg "build tmon"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/bootconfig/
 %{log_msg "build bootconfig"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/iio/
 %{log_msg "build iio"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/gpio/
 %{log_msg "build gpio"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 # build VM tools
 pushd tools/mm/
 %{log_msg "build slabinfo page_owner_sort"}
-%{tools_make} slabinfo page_owner_sort
+%{tools_make} %{?_smp_mflags} slabinfo page_owner_sort
 popd
 pushd tools/verification/rv/
 %{log_msg "build rv"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/tracing/rtla
 %{log_msg "build rtla"}
-%{rtla_make}
+%{rtla_make} %{?_smp_mflags}
 popd
 %endif
 
@@ -3488,7 +3357,32 @@ pushd tools/testing/selftests
 export CFLAGS="%{build_cflags}"
 export CXXFLAGS="%{build_cxxflags}"
 
-%{make} %{?_smp_mflags} EXTRA_CFLAGS="${RPM_OPT_FLAGS}" EXTRA_CXXFLAGS="${RPM_OPT_FLAGS}" EXTRA_LDFLAGS="%{__global_ldflags}" ARCH=$Arch V=1 TARGETS="bpf cgroup kmod mm net net/af_unix net/can net/forwarding net/hsr net/mptcp net/netfilter net/packetdrill net/tcp_ao tc-testing memfd drivers/net drivers/net/hw iommu cachestat pid_namespace rlimits timens pidfd capabilities clone3 exec filesystems firmware landlock mount mount_setattr move_mount_set_group nsfs openat2 proc safesetid seccomp tmpfs uevent vDSO vfio" SKIP_TARGETS="" $force_targets INSTALL_PATH=%{buildroot}%{_libexecdir}/kselftests VMLINUX_H="${RPM_VMLINUX_H}" install
+SELFTESTS_FLAGS=()
+SELFTESTS_FLAGS+=("ARCH=$Arch")
+SELFTESTS_FLAGS+=("V=1")
+SELFTESTS_FLAGS+=("$force_targets")
+SELFTESTS_FLAGS+=("SKIP_TARGETS=")
+SELFTESTS_FLAGS+=("TARGETS=%{selftests_targets}")
+
+SELFTESTS_BUILD_FLAGS=()
+SELFTESTS_BUILD_FLAGS+=("EXTRA_CFLAGS=${CFLAGS}")
+SELFTESTS_BUILD_FLAGS+=("EXTRA_CXXFLAGS=${CXXFLAGS}")
+SELFTESTS_BUILD_FLAGS+=("EXTRA_LDFLAGS=%{__global_ldflags}")
+SELFTESTS_BUILD_FLAGS+=("USERCFLAGS=-fPIE")
+SELFTESTS_BUILD_FLAGS+=("VMLINUX_H=${RPM_VMLINUX_H}")
+SELFTESTS_BUILD_FLAGS+=("INSTALL_PATH=%{buildroot}%{_libexecdir}/kselftests")
+
+SELFTESTS_BPF_FLAGS=()
+%if %{with_automotive} || !%{selftests_must_build}
+  SELFTESTS_BPF_FLAGS+=("BPF_STRICT_BUILD=0")
+%endif
+
+%{log_msg "build selftests"}
+%{make} %{?_smp_mflags} \
+  "${SELFTESTS_FLAGS[@]}" \
+  "${SELFTESTS_BUILD_FLAGS[@]}" \
+  "${SELFTESTS_BPF_FLAGS[@]}" \
+  install
 
 # Restore the original level of source fortification
 %define _fortify_level %{_fortify_level_bak}
@@ -3548,7 +3442,7 @@ popd
 %{log_msg "start install docs"}
 # Make the HTML pages.
 %{log_msg "build html docs"}
-%{__make} PYTHON=/usr/bin/python3 htmldocs
+%{__make} PYTHON=%{python3} htmldocs
 
 # sometimes non-world-readable files sneak into the kernel source tree
 chmod -R a=rX Documentation
@@ -3636,7 +3530,78 @@ find Documentation -type d | xargs chmod u+w
   %{__os_install_post}\
   %{__remove_unwanted_dbginfo_install_post}\
   %{__restore_unstripped_root_post}\
-  %{__modsign_install_post}
+  %{__modsign_install_post}\
+  %{__kmod_depcache_install_post}
+
+#
+# Avoid forking the ksym/modalias provides generators once per module
+# during file classification, which takes minutes with thousands of
+# modules. The stock kernel-rpm-macros scripts are run in parallel after
+# modules are signed and compressed, their output is cached per module,
+# and the generators are replaced by Lua macros that only read the cache.
+#
+%global kmod_depcache %{_builddir}/kmod-depcache
+
+# kernel-rpm-macros defines the ksym and modalias provides generators in its
+# attr files. The macros below replace them, so capture the stock definitions
+# first. The cache step fails the build if they are not the ones this was
+# validated with: a kernel-rpm-macros update that moves the scripts, adds
+# arguments, sets a protocol or drops the generators must be reviewed here,
+# rather than silently caching for a generator rpm no longer calls.
+%global kmod_depcache_ksyms_prov /usr/lib/rpm/redhat/find-provides.ksyms
+%global kmod_depcache_modalias_prov /usr/lib/rpm/redhat/find-provides.d/modalias.prov
+%global kmod_depcache_stock_ksyms %{?__provided_ksyms_provides}
+%global kmod_depcache_stock_modalias %{?__modalias_provides}
+
+# %1 = module path as rpm passes it (buildroot included), %2 = cache suffix,
+# %3 = generator script. The cache is keyed by that full path, so no
+# buildroot stripping is needed on either side.
+# A Lua error() would only be logged and the provides silently dropped, and
+# os.exit() is not permitted here, so on a cache miss warn and run the
+# generator for this module like rpm would.
+%define __kmod_depcache_lookup() %{lua:
+  local path = rpm.expand("%1")
+  local f = io.open(rpm.expand("%{kmod_depcache}") .. path .. "." .. rpm.expand("%2"))
+  if not f then
+    io.stderr:write("warning: no " .. rpm.expand("%2") .. " cache for " .. path .. "\\n")
+    f = io.popen("echo '" .. path .. "' | RPM_BUILD_ROOT='" ..
+                 rpm.expand("%{buildroot}") .. "' " .. rpm.expand("%3"))
+  end
+  print(f:read("a"))
+  f:close()
+}
+
+%define __provided_ksyms_provides() %{__kmod_depcache_lookup %1 ksyms %{kmod_depcache_ksyms_prov}}
+%define __modalias_provides() %{__kmod_depcache_lookup %1 modalias %{kmod_depcache_modalias_prov}}
+
+# Fill the cache read by __kmod_depcache_lookup. This runs as the last step
+# of __spec_install_post, after __modsign_install_post has signed and
+# compressed the modules, so the file names and contents are final. Every
+# .ko* file in the buildroot is fed to the stock find-provides.ksyms and
+# modalias.prov scripts, one module per invocation and RPM_BUILD_NCPUS at a
+# time, and each script's output is stored as <cache>/<full module path>.ksyms
+# and .modalias. The scripts need RPM_BUILD_ROOT, which %%install exports, to
+# tell in-tree modules (kernel() provides) from the rest (ksym() provides).
+# A failed mkdir or generator aborts the build. The %% in ${1%%/*} is rpm's
+# escape for a single %, so the shell sees ${1%/*}, the module's directory.
+%define __kmod_depcache_install_post \
+  if [ "%{?kmod_depcache_stock_ksyms}" != "%{kmod_depcache_ksyms_prov}" ] || \
+     [ "%{?kmod_depcache_stock_modalias}" != "%{kmod_depcache_modalias_prov}" ] || \
+     [ -n "%{?__provided_ksyms_protocol}%{?__modalias_protocol}" ]; then \
+    echo "error: kernel-rpm-macros provides generators differ from what the kmod depcache expects:" >&2 \
+    echo "  __provided_ksyms_provides='%{?kmod_depcache_stock_ksyms}' protocol='%{?__provided_ksyms_protocol}'" >&2 \
+    echo "  __modalias_provides='%{?kmod_depcache_stock_modalias}' protocol='%{?__modalias_protocol}'" >&2 \
+    exit 1 \
+  fi \
+  %{log_msg "Generating kernel module provides cache ..."} \
+  rm -rf %{kmod_depcache} \
+  find $RPM_BUILD_ROOT ! -type d -regextype posix-extended -regex '.*[.]ko([.](gz|bz2|xz|zst))?' -print0 | \
+  xargs -0 -r -n 1 -P${RPM_BUILD_NCPUS} sh -c ' \
+    mkdir -p "%{kmod_depcache}${1%%/*}" || exit 1 \
+    echo "$1" | %{kmod_depcache_ksyms_prov} > "%{kmod_depcache}$1.ksyms" || exit 1 \
+    echo "$1" | %{kmod_depcache_modalias_prov} > "%{kmod_depcache}$1.modalias" \
+  ' _ || exit 1 \
+%{nil}
 
 ###
 ### install
@@ -3664,7 +3629,7 @@ chmod 0644 $docdir/kernel.changelog.xz
 
 %if %{with_headers}
 # Install kernel headers
-%{__make} ARCH=%{hdrarch} INSTALL_HDR_PATH=$RPM_BUILD_ROOT/usr headers_install
+%{__make} %{?_smp_mflags} ARCH=%{hdrarch} INSTALL_HDR_PATH=$RPM_BUILD_ROOT/usr headers_install
 
 find $RPM_BUILD_ROOT/usr/include \
      \( -name .install -o -name .check -o \
@@ -3678,7 +3643,7 @@ mkdir -p $RPM_BUILD_ROOT/usr/tmp-headers
 
 for arch in $HDR_ARCH_LIST; do
 	mkdir $RPM_BUILD_ROOT/usr/tmp-headers/arch-${arch}
-	%{__make} ARCH=${arch} INSTALL_HDR_PATH=$RPM_BUILD_ROOT/usr/tmp-headers/arch-${arch} headers_install
+	%{__make} %{?_smp_mflags} ARCH=${arch} INSTALL_HDR_PATH=$RPM_BUILD_ROOT/usr/tmp-headers/arch-${arch} headers_install
 done
 
 find $RPM_BUILD_ROOT/usr/tmp-headers \
@@ -3710,26 +3675,12 @@ tar -xvf %{SOURCE300} -C $INSTALL_KABI_PATH
 # remove the 'trace' symlink.
 rm -f %{buildroot}%{_bindir}/trace
 
-# For both of the below, yes, this should be using a macro but right now
-# it's hard coded and we don't actually want it anyway right now.
-# Whoever wants examples can fix it up!
-
-# remove examples
-rm -rf %{buildroot}/usr/lib/perf/examples
-rm -rf %{buildroot}/usr/lib/perf/include
-
 # python-perf extension
 %{perf_make} DESTDIR=$RPM_BUILD_ROOT install-python_ext
 
 # perf man pages (note: implicit rpm magic compresses them later)
 mkdir -p %{buildroot}/%{_mandir}/man1
 %{perf_make} DESTDIR=$RPM_BUILD_ROOT install-man
-
-# remove any tracevent files, eg. its plugins still gets built and installed,
-# even if we build against system's libtracevent during perf build (by setting
-# LIBTRACEEVENT_DYNAMIC=1 above in perf_make macro). Those files should already
-# ship with libtraceevent package.
-rm -rf %{buildroot}%{_libdir}/traceevent
 %endif
 
 %if %{with_libperf}
@@ -3800,15 +3751,6 @@ pushd tools/verification/rv/
 popd
 pushd tools/tracing/rtla/
 %{tools_make} DESTDIR=%{buildroot} STRIP=/bin/true install
-rm -f %{buildroot}%{_bindir}/hwnoise
-rm -f %{buildroot}%{_bindir}/osnoise
-rm -f %{buildroot}%{_bindir}/timerlat
-(cd %{buildroot}
-
-        ln -sf rtla ./%{_bindir}/hwnoise
-        ln -sf rtla ./%{_bindir}/osnoise
-        ln -sf rtla ./%{_bindir}/timerlat
-)
 popd
 %endif
 
@@ -3833,256 +3775,34 @@ find . -type f -executable -exec install -m755 {} %{buildroot}%{_libexecdir}/ksa
 find . -type f ! -executable -exec install -m644 {} %{buildroot}%{_libexecdir}/ksamples/pktgen/{} \;
 popd
 popd
-# install mm selftests
-pushd tools/testing/selftests/mm
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/mm/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/mm/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/mm/{} \;
-popd
-# install cgroup selftests
-pushd tools/testing/selftests/cgroup
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/cgroup/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/cgroup/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/cgroup/{} \;
-popd
-# install drivers/net selftests
-pushd tools/testing/selftests/drivers/net
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/drivers/net/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/drivers/net/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/drivers/net/{} \;
-popd
-# install drivers/net/mlxsw selftests
-pushd tools/testing/selftests/drivers/net/mlxsw
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/drivers/net/mlxsw/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/drivers/net/mlxsw/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/drivers/net/mlxsw/{} \;
-popd
-# install drivers/net/hw selftests
-pushd tools/testing/selftests/drivers/net/hw
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/drivers/net/hw/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/drivers/net/hw/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/drivers/net/hw/{} \;
-popd
-# install drivers/net/netdevsim selftests
-pushd tools/testing/selftests/drivers/net/netdevsim
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/drivers/net/netdevsim/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/drivers/net/netdevsim/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/drivers/net/netdevsim/{} \;
-popd
-# install drivers/net/bonding selftests
-pushd tools/testing/selftests/drivers/net/bonding
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/drivers/net/bonding/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/drivers/net/bonding/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/drivers/net/bonding/{} \;
-popd
-# install net/af_unix selftests
-pushd tools/testing/selftests/net/af_unix
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/net/af_unix/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/net/af_unix/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/net/af_unix/{} \;
-popd
-# install net/can selftests
-pushd tools/testing/selftests/net/can
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/net/can/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/net/can/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/net/can/{} \;
-popd
-# install net/forwarding selftests
-pushd tools/testing/selftests/net/forwarding
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/net/forwarding/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/net/forwarding/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/net/forwarding/{} \;
-popd
-# install net/hsr selftests
-pushd tools/testing/selftests/net/hsr
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/net/hsr/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/net/hsr/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/net/hsr/{} \;
-popd
-# install net/mptcp selftests
-pushd tools/testing/selftests/net/mptcp
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/net/mptcp/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/net/mptcp/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/net/mptcp/{} \;
-popd
-# install tc-testing selftests
-pushd tools/testing/selftests/tc-testing
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/tc-testing/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/tc-testing/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/tc-testing/{} \;
-popd
-# install net/netfilter selftests
-pushd tools/testing/selftests/net/netfilter
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/net/netfilter/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/net/netfilter/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/net/netfilter/{} \;
-popd
-# install net/packetdrill selftests
-pushd tools/testing/selftests/net/packetdrill
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/net/packetdrill/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/net/packetdrill/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/net/packetdrill/{} \;
-popd
 
-# install net/tcp_ao selftests
-pushd tools/testing/selftests/net/tcp_ao
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/net/tcp_ao/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/net/tcp_ao/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/net/tcp_ao/{} \;
-popd
-
-# install memfd selftests
-pushd tools/testing/selftests/memfd
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/memfd/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/memfd/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/memfd/{} \;
-popd
-# install iommu selftests
-pushd tools/testing/selftests/iommu
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/iommu/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/iommu/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/iommu/{} \;
-popd
-# install rlimits selftests
-pushd tools/testing/selftests/rlimits
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/rlimits/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/rlimits/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/rlimits/{} \;
-popd
-# install pid_namespace selftests
-pushd tools/testing/selftests/pid_namespace
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/pid_namespace/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/pid_namespace/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/pid_namespace/{} \;
-popd
-# install timens selftests
-pushd tools/testing/selftests/timens
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/timens/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/timens/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/timens/{} \;
-popd
-# install pidfd selftests
-pushd tools/testing/selftests/pidfd
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/pidfd/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/pidfd/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/pidfd/{} \;
-popd
-# install capabilities selftests
-pushd tools/testing/selftests/capabilities
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/capabilities/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/capabilities/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/capabilities/{} \;
-popd
-# install clone3 selftests
-pushd tools/testing/selftests/clone3
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/clone3/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/clone3/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/clone3/{} \;
-popd
-# install exec selftests
-pushd tools/testing/selftests/exec
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/exec/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/exec/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/exec/{} \;
-popd
-# install filesystems selftests
-pushd tools/testing/selftests/filesystems
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/filesystems/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/filesystems/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/filesystems/{} \;
-popd
-# install firmware selftests
-pushd tools/testing/selftests/firmware
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/firmware/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/firmware/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/firmware/{} \;
-popd
-# install landlock selftests
-pushd tools/testing/selftests/landlock
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/landlock/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/landlock/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/landlock/{} \;
-popd
-# install mount selftests
-pushd tools/testing/selftests/mount
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/mount/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/mount/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/mount/{} \;
-popd
-# install mount_setattr selftests
-pushd tools/testing/selftests/mount_setattr
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/mount_setattr/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/mount_setattr/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/mount_setattr/{} \;
-popd
-# install move_mount_set_group selftests
-pushd tools/testing/selftests/move_mount_set_group
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/move_mount_set_group/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/move_mount_set_group/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/move_mount_set_group/{} \;
-popd
-# install nsfs selftests
-pushd tools/testing/selftests/nsfs
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/nsfs/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/nsfs/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/nsfs/{} \;
-popd
-# install openat2 selftests
-pushd tools/testing/selftests/openat2
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/openat2/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/openat2/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/openat2/{} \;
-popd
-# install proc selftests
-pushd tools/testing/selftests/proc
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/proc/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/proc/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/proc/{} \;
-popd
-# install safesetid selftests
-pushd tools/testing/selftests/safesetid
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/safesetid/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/safesetid/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/safesetid/{} \;
-popd
-# install seccomp selftests
-pushd tools/testing/selftests/seccomp
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/seccomp/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/seccomp/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/seccomp/{} \;
-popd
-# install tmpfs selftests
-pushd tools/testing/selftests/tmpfs
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/tmpfs/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/tmpfs/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/tmpfs/{} \;
-popd
-# install uevent selftests
-pushd tools/testing/selftests/uevent
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/uevent/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/uevent/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/uevent/{} \;
-popd
-# install vDSO selftests
-pushd tools/testing/selftests/vDSO
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/vDSO/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/vDSO/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/vDSO/{} \;
-popd
-# install vfio selftests
-pushd tools/testing/selftests/vfio
-find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/vfio/{} \;
-find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/vfio/{} \;
-find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/vfio/{} \;
-popd
+# install remaining selftests
+# skipping bpf which has custom install logic above
+# skip net itself; only copy its selected subdirectories
+for _selftest_dir in %{selftests_targets}; do
+    [ "$_selftest_dir" = "bpf" ] && continue
+    [ "$_selftest_dir" = "net" ] && continue
+    test -d tools/testing/selftests/$_selftest_dir || continue
+    pushd tools/testing/selftests/$_selftest_dir
+    find -type d -exec install -d %{buildroot}%{_libexecdir}/kselftests/$_selftest_dir/{} \;
+    find -type f -executable -exec install -D -m755 {} %{buildroot}%{_libexecdir}/kselftests/$_selftest_dir/{} \;
+    find -type f ! -executable -exec install -D -m644 {} %{buildroot}%{_libexecdir}/kselftests/$_selftest_dir/{} \;
+    popd
+done
 %endif
 
 %if %{with_kmap} && %{with_base}
-# Install kmap data files produced during %build.
+# Install kmap data files produced during %build.  The data only exists if
+# a non-debug variant was built; with_base alone does not guarantee that
+# (e.g. --without stock on ppc64le), in which case the package is empty.
 _kmap_basedir=%{_builddir}/kmap-data
 _kmap_destbase=$RPM_BUILD_ROOT%{_datadir}/%{name}-kmap-internal
 mkdir -p $_kmap_destbase
-install -m 644 $_kmap_basedir/kernel-map.json $_kmap_destbase/kernel-map-%{KVERREL}.json
+if [ -f $_kmap_basedir/kernel-map.json ]; then
+    install -m 644 $_kmap_basedir/kernel-map.json $_kmap_destbase/kernel-map-%{KVERREL}.json
+else
+    echo "warning: no kmap data was generated, %{name}-kmap-internal will be empty" >&2
+fi
 %endif
 
 ###
@@ -4093,24 +3813,12 @@ install -m 644 $_kmap_basedir/kernel-map.json $_kmap_destbase/kernel-map-%{KVERR
 ### scripts
 ###
 
-%if %{with_tools}
-%post -n %{name}-tools-libs
-/sbin/ldconfig
-
-%postun -n %{name}-tools-libs
-/sbin/ldconfig
-%endif
-
 #
 # This macro defines a %%post script for a kernel*-devel package.
 #	%%kernel_devel_post [<subpackage>]
 # Note we don't run hardlink if ostree is in use, as ostree is
 # a far more sophisticated hardlink implementation.
 # https://github.com/projectatomic/rpm-ostree/commit/58a79056a889be8814aa51f507b2c7a4dccee526
-#
-# The deletion of *.hardlink-temporary files is a temporary workaround
-# for this bug in the hardlink binary (fixed in util-linux 2.38):
-# https://github.com/util-linux/util-linux/issues/1602
 #
 # Arguments:
 #   %1 - Variant name (e.g., "debug", "rt"), or empty for stock kernel
@@ -4130,8 +3838,7 @@ then\
     (cd /usr/src/kernels/%{KVERREL}%{?1:+%{1}} &&\
      /usr/bin/find . -type f | while read f; do\
        hardlink -c /usr/src/kernels/*%{?dist}.*/$f $f > /dev/null\
-     done;\
-     /usr/bin/find /usr/src/kernels -type f -name '*.hardlink-temporary' -delete\
+     done\
     )\
 fi\
 %endif\
@@ -4237,27 +3944,59 @@ fi\
 %define kernel_variant_posttrans(v:u:) \
 %{expand:%%posttrans %{?-v:%{-v*}-}%{!?-u*:core}%{?-u*:uki-%{-u*}}}\
 %if 0%{!?fedora:1}\
-%if !%{with_automotive}\
 if [ -x %{_sbindir}/weak-modules ]\
 then\
     %{_sbindir}/weak-modules --add-kernel %{KVERREL}%{?-v:+%{-v*}} || exit 0\
 fi\
 %endif\
-%endif\
 rm -f %{_localstatedir}/lib/rpm-state/%{name}/installing_core_%{KVERREL}%{?-v:+%{-v*}}\
 /bin/kernel-install add %{KVERREL}%{?-v:+%{-v*}} /lib/modules/%{KVERREL}%{?-v:+%{-v*}}/vmlinuz%{?-u:-%{-u*}.efi} || exit 0\
-if [[ ! -e "/boot/symvers-%{KVERREL}%{?-v:+%{-v*}}.%compext" ]]; then\
+if [ ! -e "/boot/symvers-%{KVERREL}%{?-v:+%{-v*}}.%compext" ]; then\
     cp "/lib/modules/%{KVERREL}%{?-v:+%{-v*}}/symvers.%compext" "/boot/symvers-%{KVERREL}%{?-v:+%{-v*}}.%compext"\
-    if command -v restorecon &>/dev/null; then\
+    if command -v restorecon >/dev/null 2>&1; then\
         restorecon "/boot/symvers-%{KVERREL}%{?-v:+%{-v*}}.%compext"\
     fi\
 fi\
 %{nil}
 
 #
+# This macro defines a %%verifyscript for a kernel package.
+#	%%kernel_variant_verify [-v <subpackage>]
+# kernel-install copies the packaged image out of /lib/modules, so the copy
+# is not owned by the package and rpm -V does not check it. Depending on the
+# kernel-install layout the copy is at:
+#   /boot/vmlinuz-<version>              (grub plugin, layout other than uki)
+#   <boot-root>/<entry-token>/<version>/linux   (BLS Type 1 layout)
+# A UKI layout builds a new image instead of copying, so there is nothing
+# to compare.
+#
+%define kernel_variant_verify(v:) \
+%{expand:%%verifyscript %{?-v:%{-v*}-}core}\
+_kver=%{KVERREL}%{?-v:+%{-v*}}\
+_mod_img=/lib/modules/$_kver/vmlinuz\
+_copy=/%{image_install_path}/vmlinuz-$_kver\
+if [ -x /bin/kernel-install ]; then\
+    _inspect=$(/bin/kernel-install inspect "$_kver" "$_mod_img" 2>/dev/null)\
+    _layout=$(echo "$_inspect" | grep -o 'KERNEL_INSTALL_LAYOUT=.*' | cut -d= -f2-)\
+    _boot_root=$(echo "$_inspect" | grep -o 'KERNEL_INSTALL_BOOT_ROOT=.*' | cut -d= -f2-)\
+    _token=$(echo "$_inspect" | grep -o 'KERNEL_INSTALL_ENTRY_TOKEN=.*' | cut -d= -f2-)\
+    if [ "$_layout" = bls ] && [ -n "$_boot_root" ] && [ -n "$_token" ]; then\
+        _copy="$_boot_root/$_token/$_kver/linux"\
+    fi\
+fi\
+if [ "$_layout" != uki ] && [ -f "$_mod_img" ] && [ -f "$_copy" ] &&\
+    [ "$(sha512sum $_mod_img | cut -d' ' -f1)" != "$(sha512sum $_copy | cut -d' ' -f1)" ]; then\
+    echo "$_copy does not match $_mod_img" >&2\
+    exit 1\
+fi\
+exit 0\
+%{nil}
+
+#
 # This macro defines a %%post script for a kernel package and its devel package.
 #	%%kernel_variant_post [-v <subpackage>] [-r <replace>]
-# More text can follow to go at the end of this variant's %%post.
+# A variant-specific addition to its %%post go before %%end at the end of this
+# macro; e.g. %%if "%%{?-v*}" == "rt"\ ... %%endif\ %%end\
 #
 # Options:
 #   -v <variant>: Variant name (e.g., "debug", "rt")
@@ -4280,14 +4019,16 @@ fi\
 %{expand:%%kernel_modules_partner_post %{?-v*}}\
 %endif\
 %{expand:%%kernel_variant_posttrans %{?-v*:-v %{-v*}}}\
+%{expand:%%kernel_variant_verify %{?-v*:-v %{-v*}}}\
 %{expand:%%post %{?-v*:%{-v*}-}core}\
 %{-r:\
-if [ `uname -i` == "x86_64" -o `uname -i` == "i386" ] &&\
+if [ `uname -i` = "x86_64" ] &&\
    [ -f /etc/sysconfig/kernel ]; then\
   /bin/sed -r -i -e 's/^DEFAULTKERNEL=%{-r*}$/DEFAULTKERNEL=kernel%{?-v:-%{-v*}}/' /etc/sysconfig/kernel || exit 0\
 fi}\
 mkdir -p %{_localstatedir}/lib/rpm-state/%{name}\
 touch %{_localstatedir}/lib/rpm-state/%{name}/installing_core_%{KVERREL}%{?-v:+%{-v*}}\
+%end\
 %{nil}
 
 #
@@ -4295,6 +4036,8 @@ touch %{_localstatedir}/lib/rpm-state/%{name}/installing_core_%{KVERREL}%{?-v:+%
 #	%%kernel_variant_preun [-v <subpackage>] [-u uki-suffix] [-e]
 # Add kernel-install's --entry-type=type1|type2|all option (if supported) to limit removal
 # to a specific boot entry type.
+# A variant-specific addition to its %%preun go before %%end at the end of this
+# macro; e.g. %%if "%%{?-v*}" == "rt"\ ... %%endif\ %%end\
 #
 # Options:
 #   -v <variant>: Variant name (e.g., "debug", "rt")
@@ -4313,13 +4056,12 @@ entry_type=""\
 }\
 /bin/kernel-install remove %{KVERREL}%{?-v:+%{-v*}} $entry_type || exit 0\
 %if 0%{!?fedora:1}\
-%if !%{with_automotive}\
 if [ -x %{_sbindir}/weak-modules ]\
 then\
     %{_sbindir}/weak-modules --remove-kernel %{KVERREL}%{?-v:+%{-v*}} || exit 0\
 fi\
 %endif\
-%endif\
+%end\
 %{nil}
 
 %if %{with_stock_base} && %{with_efiuki}
@@ -4453,7 +4195,6 @@ fi\
 %if %{with_kabidw_base}
 %ifarch x86_64 s390x ppc64le aarch64 riscv64
 %files -n %{name}-kabidw-base-internal
-%defattr(-,root,root)
 /kabidw-base/%{_target_cpu}*/*
 %endif
 %endif
@@ -4461,7 +4202,6 @@ fi\
 # only some architecture builds need kernel-doc
 %if %{with_doc}
 %files doc
-%defattr(-,root,root)
 %{_datadir}/doc/kernel-doc-%{specversion}-%{pkgrelease}/Documentation/*
 %dir %{_datadir}/doc/kernel-doc-%{specversion}-%{pkgrelease}/Documentation
 %dir %{_datadir}/doc/kernel-doc-%{specversion}-%{pkgrelease}
@@ -4643,9 +4383,7 @@ fi\
 
 %if %{with_kmap} && %{with_base}
 %files -n %{name}-kmap-internal
-%defattr(-,root,root)
-%dir %{_datadir}/%{name}-kmap-internal
-%{_datadir}/%{name}-kmap-internal/kernel-map-%{KVERREL}.json
+%{_datadir}/%{name}-kmap-internal/
 %endif
 
 # empty meta-package
@@ -4658,7 +4396,7 @@ fi\
 #
 # This macro defines the %%files sections for a kernel package
 # and its devel and debuginfo packages.
-#	%%kernel_variant_files <use_vdso> <condition> <subpackage>
+#	%%kernel_variant_files <with_vdso_install> <condition> <subpackage>
 #
 # Arguments:
 #   %1 - Whether VDSO was built (1=yes, 0=no) - controls if vdso files are included
@@ -4678,9 +4416,9 @@ fi\
 #
 %define kernel_variant_files() \
 %if %{2}\
-%{expand:%%files %{?1:-f kernel-%{?3:%{3}-}ldsoconf.list} %{?3:%{3}-}core}\
+%{expand:%%files %{?3:%{3}-}core}\
 %{!?_licensedir:%global license %%doc}\
-%%license linux-%{KVERREL}/COPYING-%{version}-%{release}\
+%%license linux-%{KVERREL}/COPYING-%{specrpmversion}-%{release}\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/vmlinuz\
 %ghost /%{image_install_path}/vmlinuz-%{KVERREL}%{?3:+%{3}}\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/.vmlinuz.hmac \
@@ -4705,8 +4443,8 @@ fi\
 %dir /lib/modules/%{KVERREL}%{?3:+%{3}}/kernel\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/build\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/source\
-/lib/modules/%{KVERREL}%{?3:+%{3}}/updates\
-/lib/modules/%{KVERREL}%{?3:+%{3}}/weak-updates\
+%dir /lib/modules/%{KVERREL}%{?3:+%{3}}/updates\
+%dir /lib/modules/%{KVERREL}%{?3:+%{3}}/weak-updates\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/systemtap\
 %{_datadir}/doc/kernel-keys/%{KVERREL}%{?3:+%{3}}\
 %if %{1}\
@@ -4753,6 +4491,9 @@ fi\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/modules.builtin*\
 %attr(0644, root, root) /lib/modules/%{KVERREL}%{?3:+%{3}}/vmlinuz-virt.efi\
 %attr(0644, root, root) /lib/modules/%{KVERREL}%{?3:+%{3}}/.vmlinuz-virt.efi.hmac\
+# kernel-install copies a uki image to <entry_token>-KVERREL.efi. <entry_token> is known only at\
+# install time, so the following records a ghost file with a literal * in the name. Informational\
+# only as rpm can not use this to modify the real file. kernel-install properly adds/removes still.\
 %ghost /%{image_install_path}/efi/EFI/Linux/*-%{KVERREL}%{?3:+%{3}}.efi\
 %{expand:%%files %{?3:%{3}-}uki-virt-addons}\
 %dir /lib/modules/%{KVERREL}%{?3:+%{3}}/vmlinuz-virt.efi.extras.optional/ \
@@ -4760,7 +4501,7 @@ fi\
 %endif\
 %if %{with_dtbloader} && ("%{?3}" == "" || "%{?3}" == "debug")\
 %{expand:%%files %{?3:%{3}-}uki-dtbloader}\
-%%license linux-%{KVERREL}/COPYING-%{version}-%{release}\
+%%license linux-%{KVERREL}/COPYING-%{specrpmversion}-%{release}\
 %dir /lib/modules\
 %dir /lib/modules/%{KVERREL}%{?3:+%{3}}\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/System.map\
@@ -4791,31 +4532,31 @@ fi\
 %endif\
 %{nil}
 
-%kernel_variant_files %{_use_vdso} %{with_stock_base}
+%kernel_variant_files %{with_vdso_install} %{with_stock_base}
 %if %{with_stock}
-%kernel_variant_files %{_use_vdso} %{with_debug} debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} debug
 %endif
 %if %{with_arm64_16k}
-%kernel_variant_files %{_use_vdso} %{with_debug} 16k-debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} 16k-debug
 %endif
 %if %{with_arm64_64k}
-%kernel_variant_files %{_use_vdso} %{with_debug} 64k-debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} 64k-debug
 %endif
-%kernel_variant_files %{_use_vdso} %{with_realtime_base} rt
+%kernel_variant_files %{with_vdso_install} %{with_realtime_base} rt
 %if %{with_realtime}
-%kernel_variant_files %{_use_vdso} %{with_debug} rt-debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} rt-debug
 %endif
-%kernel_variant_files %{_use_vdso} %{with_automotive_base} automotive
+%kernel_variant_files %{with_vdso_install} %{with_automotive_base} automotive
 %if %{with_automotive} && !%{with_automotive_build}
-%kernel_variant_files %{_use_vdso} %{with_debug} automotive-debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} automotive-debug
 %endif
 
-%kernel_variant_files %{_use_vdso} %{with_zfcpdump} zfcpdump
-%kernel_variant_files %{_use_vdso} %{with_arm64_16k_base} 16k
-%kernel_variant_files %{_use_vdso} %{with_arm64_64k_base} 64k
-%kernel_variant_files %{_use_vdso} %{with_realtime_arm64_64k_base} rt-64k
+%kernel_variant_files %{with_vdso_install} %{with_zfcpdump} zfcpdump
+%kernel_variant_files %{with_vdso_install} %{with_arm64_16k_base} 16k
+%kernel_variant_files %{with_vdso_install} %{with_arm64_64k_base} 64k
+%kernel_variant_files %{with_vdso_install} %{with_realtime_arm64_64k_base} rt-64k
 %if %{with_realtime_arm64_64k}
-%kernel_variant_files %{_use_vdso} %{with_debug} rt-64k-debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} rt-64k-debug
 %endif
 
 %ifnarch noarch %{nobuildarches}
@@ -4827,95 +4568,334 @@ fi\
 #
 #
 %changelog
-* Fri Oct 30 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.3.1-0]
+* Tue Dec 29 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.4.0-300]
+- Reset RHEL_RELEASE for stable (Justin M. Forbes)
 - Initial setup for stable Fedora release (Justin M. Forbes)
-- Allow hmac(sha512) for unpriviledged users (Justin M. Forbes)
+
+* Mon Dec 21 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.4.0-59]
+- Linux v7.4.0
+
+* Sat Dec 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.015013480955.58]
+- Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
+- sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+
+* Sat Dec 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.015013480955.57]
+- Linux v7.4.0-0.rc7.015013480955
+
+* Fri Dec 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.93204efc930b.56]
+- redhat: re-enable weak-modules for automotive (Eric Chanudet)
+- redhat: declare updates/weak-updates as %%dir in kernel-modules-core (Eric Chanudet)
+- redhat/configs: automotive: Disable CONFIG_SPMI (Mattijs Korpershoek)
+- redhat/configs: automotive: Set CONFIG_NVMEM_RCAR_EFUSE=m (Mattijs Korpershoek)
+- Linux v7.4.0-0.rc7.93204efc930b
+
+* Thu Dec 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.db76e4b3b62c.55]
+- Linux v7.4.0-0.rc7.db76e4b3b62c
+
+* Wed Dec 16 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.d74658b96e25.54]
+- Linux v7.4.0-0.rc7.d74658b96e25
+
+* Tue Dec 15 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.741be8d29b7e.53]
+- Linux v7.4.0-0.rc7.741be8d29b7e
+
+* Sun Dec 13 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.52]
+- Linux v7.4.0-0.rc7
+
+* Sun Dec 13 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.09a36f3815fa.51]
+- Linux v7.4.0-0.rc6.09a36f3815fa
+
+* Sat Dec 12 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.c7e6e95444f8.50]
+- Fedora config updates for 7.4 (Justin M. Forbes)
+- Linux v7.4.0-0.rc6.c7e6e95444f8
+
+* Fri Dec 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b3b75d4f18c4.49]
+- redhat: def_variants.yaml.rhel: pin modules-partner kmods (Jan Stancek)
+- redhat/configs: automotive: enable Toradex i.MX8MP RTCs (Jared Kangas)
+- redhat/configs: disable dm-era and dm-switch in RHEL (Benjamin Marzinski)
+- Linux v7.4.0-0.rc6.b3b75d4f18c4
+
+* Thu Dec 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.07aa4b02beee.48]
+- redhat/configs: simplify CONFIG_QCOM_SOC selection (Eric Chanudet)
+- redhat/configs: automotive: make NLS_ASCII built-in (Jared Kangas)
+- redhat/configs: Always enable CONFIG_BPF_KPROBE_OVERRIDE (Viktor Malik)
+- redhat/configs: Enable CONFIG_FUNCTION_ERROR_INJECTION (Viktor Malik)
+- move CONFIG_SWIOTLB_DYNAMIC to common (Paolo Bonzini)
+- unify CONFIG_CPU_IDLE definitions (Paolo Bonzini)
+- redhat/configs: enable CONFIG_ANON_VMA_NAME for debug builds (Daniel P. Berrangé)
+- redhat: remove gemini versioning (Charles Haithcock)
+- Linux v7.4.0-0.rc6.07aa4b02beee
+
+* Wed Dec 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b83b037f934e.47]
+- Linux v7.4.0-0.rc6.b83b037f934e
+
+* Tue Dec 08 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.36727e33dc6a.46]
+- Linux v7.4.0-0.rc6.36727e33dc6a
+
+* Mon Dec 07 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.45]
+- Linux v7.4.0-0.rc6
+
+* Sun Dec 06 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.d14d00a5fea1.44]
+- Linux v7.4.0-0.rc5.d14d00a5fea1
+
+* Sat Dec 05 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.28a23309c8e4.43]
+- Linux v7.4.0-0.rc5.28a23309c8e4
+
+* Thu Dec 03 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.d06ce6f1eb5e.42]
+- redhat/configs: riscv: enable 64 MiB default CMA area (Iker Pedrosa)
+- redhat/Makefile: remove an empty line from the dist-fedora-release rule (Jan Stancek)
+- redhat/Makefile: drop the quotes from DIST_PUSH and RH_DIST_GIT_TEST (Jan Stancek)
+- redhat/Makefile: add the release files with one git command (Jan Stancek)
+- redhat/Makefile: do not update the release on a dry run (Jan Stancek)
+- redhat/Makefile: print the DISTLOCALVERSION message in one place (Jan Stancek)
+- redhat/Makefile: use RELEASE_LOCALVERSION for the release commit (Jan Stancek)
+- redhat/configs: Remove CONFIG_CRYPTO_SHA256_S390 & CONFIG_CRYPTO_SHA256_RISCV64 (Eric Chanudet)
+- redhat/configs: Remove CONFIG_CRYPTO_SHA256_ARM (Eric Chanudet)
+- redhat: Remove comments leaked into variant -core packages (Charles Haithcock)
+- redhat: Making scriplets POSIX compliant (Charles Haithcock)
+- redhat: A series of spec hygiene changes (Charles Haithcock)
+- redhat: Spelling/grammar revisions and description updates (Charles Haithcock)
+- redhat/configs: Disable Ssqosid support on RISC-V (Charles Mirabile)
+- redhat/configs: Merge shared RISC-V config into common (Charles Mirabile)
+- Linux v7.4.0-0.rc5.d06ce6f1eb5e
+
+* Wed Dec 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.693c2e04e3f1.41]
+- Linux v7.4.0-0.rc5.693c2e04e3f1
+
+* Tue Dec 01 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.19cc08c1a6a6.40]
+- configs/ppc - move to distro-wide HZ=1000 (Dan Horák)
+- Linux v7.4.0-0.rc5.19cc08c1a6a6
+
+* Mon Nov 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.39]
+- configs: unify CONFIG_KVM_PRIVATE_MEMATTR_VM between Fedora and RHEL (Paolo Bonzini)
+- redhat/configs: fedora: set qcom icc and pinctrl drivers to built in (Vivek Puar)
+- Linux v7.4.0-0.rc5
+
+* Sun Nov 29 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.4f069ab1ec24.38]
+- Linux v7.4.0-0.rc4.4f069ab1ec24
+
+* Sat Nov 28 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.7cd8495c0f16.37]
+- Linux v7.4.0-0.rc4.7cd8495c0f16
+
+* Fri Nov 27 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.9437ee8b6cf6.36]
+- redhat: add net/openvswitch kselftests to kernel-selftests-internal (Timothy Redaelli) [RHEL-286991]
+- redhat: drop duplicate _smp_mflags on modules_install (Jan Stancek)
+- redhat: build libperf with -j (Jan Stancek)
+- redhat: run headers_install with -j in %%install (Jan Stancek)
+- redhat: build dtbs with -j (Jan Stancek)
+- redhat: build the bootstrap bpftool with -j (Jan Stancek)
+- redhat: build the small tools with -j (Jan Stancek)
+- Linux v7.4.0-0.rc4.9437ee8b6cf6
+
+* Thu Nov 26 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.25faec9ce61c.35]
+- Linux v7.4.0-0.rc4.25faec9ce61c
+
+* Wed Nov 25 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.4dce97c6c265.34]
+- Linux v7.4.0-0.rc4.4dce97c6c265
+
+* Tue Nov 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.8d7fe9885c62.33]
+- Increase PPC64LE Baseline to Power10 (Justin M. Forbes)
+- Linux v7.4.0-0.rc4.8d7fe9885c62
+
+* Mon Nov 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.32]
+- Linux v7.4.0-0.rc4
+
+* Sun Nov 22 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.4843f6873f7c.31]
+- Linux v7.4.0-0.rc3.4843f6873f7c
+
+* Sat Nov 21 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.c44104f3642d.30]
+- redhat/configs: enable NVIDIA GB10 (Jiri Benc)
+- Linux v7.4.0-0.rc3.c44104f3642d
+
+* Fri Nov 20 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.65e4fd942f72.29]
+- redhat/configs: Enable USB device/xDCI Device ID Support (Dennis Chen) [RHEL-288093]
+- redhat/configs: x86: Enable UFS Controller Device ID Support (Dennis Chen) [RHEL-288096]
+- redhat/configs: Enable CONFIG_EXTCON_PTN5150 for arm/aarch64 (Dennis Chen) [RHEL-287424]
+- redhat/configs: Update powerpc CONFIG_HZ_1000 config (Mamatha Inamdar) [RHEL-190828]
+- redhat/configs: disable MMC_USHC (Eric Chanudet) [RHEL-266570]
+- redhat/configs: fedora: set some qcom icc, and pinctrl drivers to built in (Vivek Puar)
+- Linux v7.4.0-0.rc3.65e4fd942f72
+
+* Thu Nov 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.4405c18c95d2.28]
+- redhat/configs: automotive: enable TOUCHSCREEN_ILITEK (Jared Kangas)
+- Linux v7.4.0-0.rc3.4405c18c95d2
+
+* Wed Nov 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.20eef29b7c84.27]
+- Linux v7.4.0-0.rc3.20eef29b7c84
+
+* Tue Nov 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.666539eecdf4.26]
+- redhat/self-test: update data for exported RHTEST and ARCH_MACH (Jan Stancek)
+- redhat/Makefile: export AUTOMOTIVE_BUILD for automotive sub-makes (Jan Stancek)
+- redhat/Makefile: export DIST for the dist-brew sub-make (Jan Stancek)
+- redhat/Makefile: export RHTEST and ARCH_MACH again (Jan Stancek)
+- redhat/Makefile: fix distg-koji target name (Jan Stancek)
+- Linux v7.4.0-0.rc3.666539eecdf4
+
+* Mon Nov 16 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.25]
+- Linux v7.4.0-0.rc3
+
+* Sun Nov 15 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.23c62304dde2.24]
+- Linux v7.4.0-0.rc2.23c62304dde2
+
+* Sat Nov 14 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.97d73c825122.23]
+- Linux v7.4.0-0.rc2.97d73c825122
+
+* Fri Nov 13 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.7e1392a42ea2.22]
+- redhat: Bump SBAT generation on the UKI (Vitaly Kuznetsov) {CVE-2026-121876}
+- redhat: Tighten the default image policy in the UKI (Vitaly Kuznetsov) {CVE-2026-121876}
+- redhat: Disable emergency console by default in the UKI (Vitaly Kuznetsov) {CVE-2026-121876}
+- redhat: Move UKI cmdline to a separate file (Vitaly Kuznetsov) {CVE-2026-121876}
+- redhat/configs: Enable CONFIG_SPI_SPIDEV for arm/aarch64 (Nirmala Dalvi)
+- redhat/configs: automotive: basic enablement for Toradex Verdin iMX8M Plus (Jared Kangas)
+- Linux v7.4.0-0.rc2.7e1392a42ea2
+
+* Thu Nov 12 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.9d66f26fefac.21]
+- Linux v7.4.0-0.rc2.9d66f26fefac
+
+* Wed Nov 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.067c5c24cef2.20]
+- Linux v7.4.0-0.rc2.067c5c24cef2
+
+* Tue Nov 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.b3dfbde62cf1.19]
+- redhat/configs: riscv: Misc fixes for K3 and DP1000 (Jennifer Berringer)
+- redhat/configs: enable tc modules required by tc-testing selftests (Ivan Vecera)
+- redhat/configs: automotive: enable NXP i.MX platform support (Vinicius Zein) [RHEL-254743]
+- redhat: BPF_STRICT_BUILD (Nico Pache)
+- redhat: selftests: correct build flags (Nico Pache)
+- redhat: selftests: seperate out the shared selftests flags (Nico Pache)
+- redhat: selftests: handle nsfs and openat2 dir move (Nico Pache)
+- redhat: selftests: add libasan as a build dependencies (Nico Pache)
+- redhat: selftests: install selftest builds in a loop (Nico Pache)
+- fedora: updates for 7.4-rc2 (Peter Robinson)
+- Linux v7.4.0-0.rc2.b3dfbde62cf1
+
+* Mon Nov 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.18]
+- Linux v7.4.0-0.rc2
+
+* Sun Nov 08 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.fa4ad798f6f6.17]
+- redhat: spec: fix tools_variant detection (Nico Pache)
+- mptsas, mptscsih, mptbase: disable the drivers (Tomas Henzl)
+- mptspi: disable the driver (Tomas Henzl)
+- hpsa: disable the driver (Tomas Henzl)
+- aacraid: disable the driver (Tomas Henzl)
+- redhat/configs: Enable Printk Ringbuffer KUNIT tests (Derek Barbosa)
+- redhat/configs: Enable some automotive configs (Derek Barbosa)
+- redhat/configs: Enable 8250_NI (Derek Barbosa)
+- Linux v7.4.0-0.rc1.fa4ad798f6f6
+
+* Sat Nov 07 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.d48723711bae.16]
+- Linux v7.4.0-0.rc1.d48723711bae
+
+* Fri Nov 06 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.f66469d9905b.15]
+- redhat: drop the explicit self-name provides from the modules packages (Jan Stancek)
+- redhat: drop the <package>-<arch> provides (Jan Stancek)
+- Linux v7.4.0-0.rc1.f66469d9905b
+
+* Thu Nov 05 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.05441d697f7f.14]
+- redhat: kernel.spec: tolerate missing kmap data when no base kernel is built (Jan Stancek)
+- redhat: fix the stale pkg_release comment in the kernel-headers spec (Jan Stancek)
+- redhat: drop the pkg_release alias of specrelease (Jan Stancek)
+- redhat: drop the nopatches alias of with_vanilla (Jan Stancek)
+- redhat: drop the use_vdso and _use_vdso aliases of with_vdso_install (Jan Stancek)
+- redhat: drop the with_sparse build option (Jan Stancek)
+- redhat: drop the i686 remnants that no build can reach (Jan Stancek)
+- redhat: drop the vdso ldconfig machinery (Jan Stancek)
+- redhat: drop the 2013-2015 dependency floors and RHEL 6/7-era obsoletes (Jan Stancek)
+- redhat: use one spelling for the version in versioned requires (Jan Stancek)
+- redhat: drop the BuildRequires nothing in the build uses (Jan Stancek)
+- redhat: drop the duplicate python3-docutils BuildRequires (Jan Stancek)
+- redhat: drop the ancient BuildConflicts and the rpm-build BuildRequires (Jan Stancek)
+- redhat: drop the unused per-variant Conflicts/Obsoletes/Provides hooks (Jan Stancek)
+- redhat: drop the ldconfig scriptlets of kernel-tools-libs (Jan Stancek)
+- redhat: drop the chmod +x on scripts the tarball already ships executable (Jan Stancek)
+- redhat: drop the rtla symlink fixup after install (Jan Stancek)
+- redhat: drop the perf examples cleanup (Jan Stancek)
+- redhat: drop NO_STRLCPY from the perf build flags (Jan Stancek)
+- redhat: drop the libtraceevent leftovers from the perf build (Jan Stancek)
+- redhat: drop the hardlink-temporary cleanup from the devel %%post (Jan Stancek)
+- redhat: drop the unused System.map copy in the buildroot root (Jan Stancek)
+- redhat: drop the stale linker-script copies from the devel tree (Jan Stancek)
+- redhat: drop the Module.markers copy from the devel tree (Jan Stancek)
+- Fix up some Fedora configs for 7.4 (Justin M. Forbes)
+- Fedora: Updates for 7.4 (Peter Robinson)
+- fedora: replace the staging rtl8723bs driver with rtw88 (Peter Robinson)
+
+* Wed Nov 04 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.05441d697f7f.13]
+- redhat: kernel.spec: cache module provides to avoid per-file forks (Jan Stancek)
+- redhat/configs: disable MMC_TOSHIBA_PCI (Eric Chanudet) [RHEL-266569]
+- redhat/configs: disable MMC_VIA_SDMMC (Eric Chanudet) [RHEL-266571]
+- redhat/configs: disable MMC_ARMMMCI (Eric Chanudet) [RHEL-266566]
+- redhat/configs: disable MMC_CB710 (Eric Chanudet) [RHEL-266565]
+- redhat/configs: disable MMC_TIFM_SD (Eric Chanudet) [RHEL-266568]
+- redhat/configs: remove MMC_VUB300 (Eric Chanudet) [RHEL-266572]
+- redhat/configs: disable MMC_SDHCI_OF_ESDHC (Eric Chanudet) [RHEL-266567]
+- redhat: kernel.spec: skip elfdeps for kselftests object files (Jan Stancek)
+- redhat: kernel.spec: skip script.req for kselftests (Jan Stancek)
+- gitlab-ci: enable ccache save on selected baselines (Tales da Aparecida)
+- redhat/configs: Enable CONFIG_VIDEOBUF2_DMA_CONTIG for arm/aarch64 builds (Nirmala Dalvi)
+- Linux v7.4.0-0.rc1.05441d697f7f
+
+* Mon Nov 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.12]
+- Fix up some mismatches for 7.4 aarch64 (Justin M. Forbes)
+- Linux v7.4.0-0.rc1
+
+* Fri Oct 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.d89e1d186ec9.11]
+- Linux v7.4.0-0.rc0.d89e1d186ec9
+
+* Thu Oct 29 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.c339f4010dea.10]
+- Linux v7.4.0-0.rc0.c339f4010dea
+
+* Wed Oct 28 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.65ba8f34ec88.9]
+- redhat/configs: enable CONFIG_CPU_IDLE and the TEO governor on s390x (Jan Polensky)
+- Revert "redhat: ark-merge-driver: initial commit" (Scott Weaver)
+- Revert "redhat: prepare-commit-msg: initial commit" (Scott Weaver)
+- Revert "redhat: ark-linux-next.sh: initial commit" (Scott Weaver)
+- Revert "ark-linux-next: check for git hooks directory" (Scott Weaver)
+- Revert "merge-linux-next: use gitlab remote" (Scott Weaver)
+- redhat/kernel.spec: verify installed kernel image matches boot copy (Charles Haithcock)
+- Linux v7.4.0-0.rc0.65ba8f34ec88
+
+* Tue Oct 27 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.d135ab453a74.8]
+- rh_messages.h: remove linux/version.h (Scott Weaver)
+- Add initial config for DEBUG_INFO_BTF_INLINE (Justin M. Forbes)
+- Linux v7.4.0-0.rc0.d135ab453a74
+
+* Mon Oct 26 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.6b4b543fa187.7]
+- Fix up mismatches for merge window configs (Justin M. Forbes)
+- Linux v7.4.0-0.rc0.6b4b543fa187
+
+* Sun Oct 25 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.5b0764a53235.6]
+- Linux v7.4.0-0.rc0.5b0764a53235
+
+* Fri Oct 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.734bef548a96.5]
+- Linux v7.4.0-0.rc0.734bef548a96
+
+* Fri Oct 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.7be4bc52fd9e.4]
+- redhat/genlog: remove bugzilla tickets from the changelog (Oleksii Baranov)
+
+* Thu Oct 22 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.7be4bc52fd9e.3]
+- Fix up a mismatch for Fedora (Justin M. Forbes)
+- Linux v7.4.0-0.rc0.7be4bc52fd9e
+
+* Wed Oct 21 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.a804c5742bff.2]
+- Trim changelog for 7.4 rebase (Justin M. Forbes)
+- Linux v7.4.0-0.rc0.a804c5742bff
+
+* Tue Oct 20 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.f47d223627f8.1]
 - Reset RHEL_RELEASE for 7.4 series (Justin M. Forbes)
 - redhat: fix builds by disabling HYPERV_MOUSE_KUNIT_TEST (Nico Pache)
 - Merge configs into common for 7.3 (Justin M. Forbes)
 - Turn on EROFS_FS_PAGE_CACHE_SHARE for Fedora (Justin M. Forbes)
-- Linux v7.3.1
-
-* Mon Oct 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-64]
-- Linux v7.3.0
-
-* Sun Oct 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.32c52ec87d62.63]
-- Linux v7.3.0-0.rc7.32c52ec87d62
-
-* Sat Oct 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.58161ead29e5.62]
-- Linux v7.3.0-0.rc7.58161ead29e5
-
-* Fri Oct 16 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.2f2f7eeef8b0.61]
-- Linux v7.3.0-0.rc7.2f2f7eeef8b0
-
-* Fri Oct 16 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.0fcb05b72344.60]
 - Turn on POWERCTRL_GENERIC for RHEL aarch64 (Justin M. Forbes)
 - Finalize 7.3 configs for Fedora (Justin M. Forbes)
 - redhat/configs: enable additional fedora riscv64 options (Jason Montleon)
-- Linux v7.3.0-0.rc7.0fcb05b72344
-
-* Wed Oct 14 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.4056b3c9d3c9.59]
-- Linux v7.3.0-0.rc7.4056b3c9d3c9
-
-* Tue Oct 13 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.58]
 - Enable AMDXDNA on RHEL x86_64. (John Wiele)
 - redhat/configs: enable CONFIG_IMA_INIT_LATE_SYNC for aarch64 (Bruno Meneguele) [RHEL-261837]
 - redhat: Move CONFIG_CRYPTO_PHMAC_S390 to the s390x subfolder (Thomas Huth)
 - redhat: Remove config files for non-existing CONFIG_CRYPTO_SHA256_ARM64 (Thomas Huth)
-
-* Mon Oct 12 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.57]
-- Linux v7.3.0-0.rc7
-
-* Sun Oct 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.a5ebb76233b7.56]
-- Linux v7.3.0-0.rc6.a5ebb76233b7
-
-* Sat Oct 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.3857c2fe5449.55]
-- Linux v7.3.0-0.rc6.3857c2fe5449
-
-* Fri Oct 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.af32da41b032.54]
-- Linux v7.3.0-0.rc6.af32da41b032
-
-* Thu Oct 08 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.0c2669a9f4a1.53]
-- Linux v7.3.0-0.rc6.0c2669a9f4a1
-
-* Wed Oct 07 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.602042bf29f6.52]
-- Linux v7.3.0-0.rc6.602042bf29f6
-
-* Tue Oct 06 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.22430ae5d90a.51]
-- Linux v7.3.0-0.rc6.22430ae5d90a
-
-* Mon Oct 05 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.50]
 - fedora: updates for the 7.3 merge window (Peter Robinson)
 - redhat/genlog: exclude only the merged branch of an excluded merge (Oleksii Baranov)
 - fedora: switch from old Android binder driver to rust (Peter Robinson)
-- Linux v7.3.0-0.rc6
-
-* Sun Oct 04 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.6addb4f38557.49]
-- Linux v7.3.0-0.rc5.6addb4f38557
-
-* Sat Oct 03 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.e767a4ea70a3.48]
-- Linux v7.3.0-0.rc5.e767a4ea70a3
-
-* Fri Oct 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.ce1e0223d8ad.47]
-- Linux v7.3.0-0.rc5.ce1e0223d8ad
-
-* Thu Oct 01 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.551c722f4080.46]
 - redhat: resolve rpmbuild via PATH and fail early if missing (Julio Faracco)
 - block: disable ublk (Jeff Moyer) [RHEL-266578]
-
-* Wed Sep 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.551c722f4080.45]
-- Linux v7.3.0-0.rc5.551c722f4080
-
-* Mon Sep 28 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.44]
-- Linux v7.3.0-0.rc5
-
-* Sun Sep 27 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.fd179f8a05be.43]
-- Linux v7.3.0-0.rc4.fd179f8a05be
-
-* Sat Sep 26 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.6812ce4e4379.42]
-- Linux v7.3.0-0.rc4.6812ce4e4379
-
-* Fri Sep 25 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.165768bb7026.41]
 - redhat: correct the scriptlet name in the posttrans doc comment (Jan Stancek)
 - redhat: drop the pre-5.11 archaeology from the build-id comment (Jan Stancek)
 - redhat: modernize the devel build-link comment (Jan Stancek)
@@ -4957,157 +4937,42 @@ fi\
 - redhat: add realtime_arm64_64k to the supported variants table (Jan Stancek)
 - redhat: fix realtime typo in the build-switch comment (Jan Stancek)
 - add net/af_unix category to kernel-selftests-internal (Davide Caratti)
-- Linux v7.3.0-0.rc4.165768bb7026
-
-* Thu Sep 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.62f4c998b297.40]
 - redhat/configs/fedora: Enable AW88399 HDA side codec (Junjie Cao) [2537033]
-- Linux v7.3.0-0.rc4.62f4c998b297
-
-* Wed Sep 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.fe2ec83746e5.39]
 - fedora: arm64: enable Samsung S6E3FA7 panel driver (Sam Day)
 - fedora: arm64: SDM670 pinctrl+NoC drivers (Sam Day)
 - fedora: arm64: built-in SDM845 core drivers (Sam Day)
 - Enable kmod ML-DSA-87 signing for Fedora (Justin M. Forbes)
 - fedora: riscv: Enable SpacemiT K1 and K3 configs (Jennifer Berringer)
-- Linux v7.3.0-0.rc4.fe2ec83746e5
-
-* Tue Sep 22 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.f0100363d8c3.38]
 - redhat/configs/rhel: Enable kmod ML-DSA-87 signing for RHEL (Lenny Szubowicz)
-- Linux v7.3.0-0.rc4.f0100363d8c3
-
-* Mon Sep 21 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.37]
-- Linux v7.3.0-0.rc4
-
-* Sat Sep 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.40288c9206c1.36]
 - Keep the older NTFS3 module around as well for Fedora (Justin M. Forbes)
-- Linux v7.3.0-0.rc3.40288c9206c1
-
-* Fri Sep 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.5dd1818b15d9.35]
 - redhat: add vfio selftests to kernel-modules-internal package (Rodolfo Vick) [RHEL-237560]
 - random: set vdso is_ready later during boot process (Vladislav Dronov) [RHEL-127733]
 - configs: rhel: riscv: Enable THERMAL_OF and UFSHCD (Jennifer Berringer)
 - redhat: kernel.spec: allow overriding CROSS_COMPILE (Scott Weaver)
 - redhat/configs: riscv: Enable SpacemiT V100 RISC-V platform support (Iker Pedrosa)
-- Linux v7.3.0-0.rc3.5dd1818b15d9
-
-* Thu Sep 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.238650ef6c7c.34]
-- Linux v7.3.0-0.rc3.238650ef6c7c
-
-* Wed Sep 16 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.9b87fdc9af2f.33]
-- Linux v7.3.0-0.rc3.9b87fdc9af2f
-
-* Tue Sep 15 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.587858367581.32]
 - redhat/configs/fedora: Enable dwc dual-role and ulpi phy support (Hans de Goede)
 - redhat/configs/fedora: Enable some drivers for x86 tablets (Hans de Goede)
-- Linux v7.3.0-0.rc3.587858367581
-
-* Mon Sep 14 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.704340f1cd0d.31]
 - redhat/configs: automotive: disable CONFIG_CRYPTO_DEV_TEGRA (Erico Nunes)
 - redhat/configs: automotive: disable CONFIG_CRYPTO_DEV_VIRTIO (Erico Nunes)
-- Linux v7.3.0-0.rc3.704340f1cd0d
-
-* Sun Sep 13 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.2f0c1cf72f46.30]
-- Linux v7.3.0-0.rc2.2f0c1cf72f46
-
-* Sat Sep 12 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.5225b8eec4c9.29]
 - Switch to NTFS_FS module for Fedora (Justin M. Forbes)
 - redhat: configs: fedora: Enable Sony IMX471 image sensor (Kate Hsuan)
-- Linux v7.3.0-0.rc2.5225b8eec4c9
-
-* Fri Sep 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.08df884136f1.28]
 - gitlab-ci: remove default gitlab config file (Scott Weaver)
-- Linux v7.3.0-0.rc2.08df884136f1
-
-* Thu Sep 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.50d05c7c76c9.27]
-- Linux v7.3.0-0.rc2.50d05c7c76c9
-
-* Wed Sep 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.893e11787f78.26]
-- Linux v7.3.0-0.rc2.893e11787f78
-
-* Tue Sep 08 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.28924df2a08f.25]
 - redhat: remove the dead debugbuildsenabled machinery (Jan Stancek)
 - Fix the statement regarding CONFIG_RHEL_DIFFERENCES in the FAQ (Vladislav Dronov)
-- Linux v7.3.0-0.rc2.28924df2a08f
-
-* Mon Sep 07 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.24]
-- Linux v7.3.0-0.rc2
-
-* Sun Sep 06 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.1fc5a74b108f.23]
-- Linux v7.3.0-0.rc1.1fc5a74b108f
-
-* Sat Sep 05 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.4d7d9486c04d.22]
-- Linux v7.3.0-0.rc1.4d7d9486c04d
-
-* Fri Sep 04 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.bc35965f6940.21]
-- Linux v7.3.0-0.rc1.bc35965f6940
-
-* Thu Sep 03 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.940de590b839.20]
 - random: Drop the extrng module reference when import_ubuf() fails (Junjie Cao) [2524262]
-- Linux v7.3.0-0.rc1.940de590b839
-
-* Wed Sep 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.89a312991dc6.19]
 - rh_messages.h: Disable ConnectX-10 NVLink-C2C device (Benjamin Poirier)
-- Linux v7.3.0-0.rc1.89a312991dc6
-
-* Tue Sep 01 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.786262be6048.18]
 - Turn off CONFIG_DRIVER_PE_KUNIT_TEST (Justin M. Forbes)
-- Linux v7.3.0-0.rc1.786262be6048
-
-* Mon Aug 31 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.17]
-- Linux v7.3.0-0.rc1
-
-* Sun Aug 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.08dbfad3f504.16]
-- Linux v7.3.0-0.rc0.08dbfad3f504
-
-* Sat Aug 29 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.cf72cbb39da8.15]
-- Linux v7.3.0-0.rc0.cf72cbb39da8
-
-* Fri Aug 28 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.1b78070aaef6.14]
-- Linux v7.3.0-0.rc0.1b78070aaef6
-
-* Thu Aug 27 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.3ba13f5e7180.13]
 - One more mismatch for automotive (Justin M. Forbes)
 - redhat/configs: disable CONFIG_INTERCONNECT_QCOM_MAILI (Brian Masney)
 - Fix up mismatches for aarch64 (Justin M. Forbes)
-- Linux v7.3.0-0.rc0.3ba13f5e7180
-
-* Wed Aug 26 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.45c13f3f9e3b.12]
-- Linux v7.3.0-0.rc0.45c13f3f9e3b
-
-* Tue Aug 25 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.66498c75b4f8.11]
-- Linux v7.3.0-0.rc0.66498c75b4f8
-
-* Mon Aug 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.47096fc3d064.10]
 - Fix up an s390 mismatch (Justin M. Forbes)
 - Switch CPU_IDLE for a mismatch (Justin M. Forbes)
 - Build drm_log (Jocelyn Falempe)
-- Linux v7.3.0-0.rc0.47096fc3d064
-
-* Sun Aug 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.2709dd5ae32f.9]
-- Linux v7.3.0-0.rc0.2709dd5ae32f
-
-* Sat Aug 22 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.26260251022f.8]
-- Linux v7.3.0-0.rc0.26260251022f
-
-* Fri Aug 21 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.818bebeb63dd.7]
-- Linux v7.3.0-0.rc0.818bebeb63dd
-
-* Thu Aug 20 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.11260c335ec6.6]
 - Fix up some s390x mismatches for Fedora (Justin M. Forbes)
 - A number of mismatch fixes for 7.3 merge window (Justin M. Forbes)
-- Linux v7.3.0-0.rc0.11260c335ec6
-
-* Thu Aug 20 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.bd5f485f3f02.5]
 - Turn off RUST in pending for ppc to revisit after merge window (Justin M. Forbes)
-
-* Wed Aug 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.bd5f485f3f02.4]
 - Turn on QCOM_PAS in pending (Justin M. Forbes)
-- Linux v7.3.0-0.rc0.bd5f485f3f02
-
-* Wed Aug 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.0f23d56f17fd.3]
 - Trim changelog for rebase (Justin M. Forbes)
-
-* Tue Aug 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.0f23d56f17fd.2]
 - Turn on CONFIG_BLK_INLINE_ENCRYPTION for RHEL pending too (Justin M. Forbes)
 - Turn on BLK_INLINE_ENCRYPTION_FALLBACK for mismatch (Justin M. Forbes)
 - Reset Makefile.rhelver for the 7.3 cycle (Justin M. Forbes)
@@ -8461,7 +8326,7 @@ fi\
 - [initial commit] Add scripts (Laura Abbott)
 - [initial commit] Add configs (Laura Abbott)
 - [initial commit] Add Makefiles (Laura Abbott)
-- Linux v7.3.0-0.rc0.0f23d56f17fd
+- Linux v7.4.0-0.rc0.f47d223627f8
 
 ###
 # The following Emacs magic makes C-c C-e use UTC dates.

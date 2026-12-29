@@ -1,116 +1,385 @@
-* Fri Oct 30 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.3.1-0]
-- Initial setup for stable Fedora release (Justin M. Forbes)
-- Allow hmac(sha512) for unpriviledged users (Justin M. Forbes)
+* Mon Dec 21 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.4.0-59]
+- Linux v7.4.0
+Resolves: 
+
+* Sat Dec 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.015013480955.58]
+- Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
+- sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+Resolves: 
+
+* Sat Dec 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.015013480955.57]
+- Linux v7.4.0-0.rc7.015013480955
+Resolves: 
+
+* Fri Dec 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.93204efc930b.56]
+- redhat: re-enable weak-modules for automotive (Eric Chanudet)
+- redhat: declare updates/weak-updates as %%dir in kernel-modules-core (Eric Chanudet)
+- redhat/configs: automotive: Disable CONFIG_SPMI (Mattijs Korpershoek)
+- redhat/configs: automotive: Set CONFIG_NVMEM_RCAR_EFUSE=m (Mattijs Korpershoek)
+- Linux v7.4.0-0.rc7.93204efc930b
+Resolves: 
+
+* Thu Dec 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.db76e4b3b62c.55]
+- Linux v7.4.0-0.rc7.db76e4b3b62c
+Resolves: 
+
+* Wed Dec 16 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.d74658b96e25.54]
+- Linux v7.4.0-0.rc7.d74658b96e25
+Resolves: 
+
+* Tue Dec 15 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.741be8d29b7e.53]
+- Linux v7.4.0-0.rc7.741be8d29b7e
+Resolves: 
+
+* Sun Dec 13 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.52]
+- Linux v7.4.0-0.rc7
+Resolves: 
+
+* Sun Dec 13 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.09a36f3815fa.51]
+- Linux v7.4.0-0.rc6.09a36f3815fa
+Resolves: 
+
+* Sat Dec 12 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.c7e6e95444f8.50]
+- Fedora config updates for 7.4 (Justin M. Forbes)
+- Linux v7.4.0-0.rc6.c7e6e95444f8
+Resolves: 
+
+* Fri Dec 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b3b75d4f18c4.49]
+- redhat: def_variants.yaml.rhel: pin modules-partner kmods (Jan Stancek)
+- redhat/configs: automotive: enable Toradex i.MX8MP RTCs (Jared Kangas)
+- redhat/configs: disable dm-era and dm-switch in RHEL (Benjamin Marzinski)
+- Linux v7.4.0-0.rc6.b3b75d4f18c4
+Resolves: 
+
+* Thu Dec 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.07aa4b02beee.48]
+- redhat/configs: simplify CONFIG_QCOM_SOC selection (Eric Chanudet)
+- redhat/configs: automotive: make NLS_ASCII built-in (Jared Kangas)
+- redhat/configs: Always enable CONFIG_BPF_KPROBE_OVERRIDE (Viktor Malik)
+- redhat/configs: Enable CONFIG_FUNCTION_ERROR_INJECTION (Viktor Malik)
+- move CONFIG_SWIOTLB_DYNAMIC to common (Paolo Bonzini)
+- unify CONFIG_CPU_IDLE definitions (Paolo Bonzini)
+- redhat/configs: enable CONFIG_ANON_VMA_NAME for debug builds (Daniel P. Berrangé)
+- redhat: remove gemini versioning (Charles Haithcock)
+- Linux v7.4.0-0.rc6.07aa4b02beee
+Resolves: 
+
+* Wed Dec 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b83b037f934e.47]
+- Linux v7.4.0-0.rc6.b83b037f934e
+Resolves: 
+
+* Tue Dec 08 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.36727e33dc6a.46]
+- Linux v7.4.0-0.rc6.36727e33dc6a
+Resolves: 
+
+* Mon Dec 07 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.45]
+- Linux v7.4.0-0.rc6
+Resolves: 
+
+* Sun Dec 06 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.d14d00a5fea1.44]
+- Linux v7.4.0-0.rc5.d14d00a5fea1
+Resolves: 
+
+* Sat Dec 05 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.28a23309c8e4.43]
+- Linux v7.4.0-0.rc5.28a23309c8e4
+Resolves: 
+
+* Thu Dec 03 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.d06ce6f1eb5e.42]
+- redhat/configs: riscv: enable 64 MiB default CMA area (Iker Pedrosa)
+- redhat/Makefile: remove an empty line from the dist-fedora-release rule (Jan Stancek)
+- redhat/Makefile: drop the quotes from DIST_PUSH and RH_DIST_GIT_TEST (Jan Stancek)
+- redhat/Makefile: add the release files with one git command (Jan Stancek)
+- redhat/Makefile: do not update the release on a dry run (Jan Stancek)
+- redhat/Makefile: print the DISTLOCALVERSION message in one place (Jan Stancek)
+- redhat/Makefile: use RELEASE_LOCALVERSION for the release commit (Jan Stancek)
+- redhat/configs: Remove CONFIG_CRYPTO_SHA256_S390 & CONFIG_CRYPTO_SHA256_RISCV64 (Eric Chanudet)
+- redhat/configs: Remove CONFIG_CRYPTO_SHA256_ARM (Eric Chanudet)
+- redhat: Remove comments leaked into variant -core packages (Charles Haithcock)
+- redhat: Making scriplets POSIX compliant (Charles Haithcock)
+- redhat: A series of spec hygiene changes (Charles Haithcock)
+- redhat: Spelling/grammar revisions and description updates (Charles Haithcock)
+- redhat/configs: Disable Ssqosid support on RISC-V (Charles Mirabile)
+- redhat/configs: Merge shared RISC-V config into common (Charles Mirabile)
+- Linux v7.4.0-0.rc5.d06ce6f1eb5e
+Resolves: 
+
+* Wed Dec 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.693c2e04e3f1.41]
+- Linux v7.4.0-0.rc5.693c2e04e3f1
+Resolves: 
+
+* Tue Dec 01 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.19cc08c1a6a6.40]
+- configs/ppc - move to distro-wide HZ=1000 (Dan Horák)
+- Linux v7.4.0-0.rc5.19cc08c1a6a6
+Resolves: 
+
+* Mon Nov 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.39]
+- configs: unify CONFIG_KVM_PRIVATE_MEMATTR_VM between Fedora and RHEL (Paolo Bonzini)
+- redhat/configs: fedora: set qcom icc and pinctrl drivers to built in (Vivek Puar)
+- Linux v7.4.0-0.rc5
+Resolves: 
+
+* Sun Nov 29 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.4f069ab1ec24.38]
+- Linux v7.4.0-0.rc4.4f069ab1ec24
+Resolves: 
+
+* Sat Nov 28 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.7cd8495c0f16.37]
+- Linux v7.4.0-0.rc4.7cd8495c0f16
+Resolves: 
+
+* Fri Nov 27 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.9437ee8b6cf6.36]
+- redhat: add net/openvswitch kselftests to kernel-selftests-internal (Timothy Redaelli) [RHEL-286991]
+- redhat: drop duplicate _smp_mflags on modules_install (Jan Stancek)
+- redhat: build libperf with -j (Jan Stancek)
+- redhat: run headers_install with -j in %%install (Jan Stancek)
+- redhat: build dtbs with -j (Jan Stancek)
+- redhat: build the bootstrap bpftool with -j (Jan Stancek)
+- redhat: build the small tools with -j (Jan Stancek)
+- Linux v7.4.0-0.rc4.9437ee8b6cf6
+Resolves: RHEL-286991
+
+* Thu Nov 26 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.25faec9ce61c.35]
+- Linux v7.4.0-0.rc4.25faec9ce61c
+Resolves: 
+
+* Wed Nov 25 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.4dce97c6c265.34]
+- Linux v7.4.0-0.rc4.4dce97c6c265
+Resolves: 
+
+* Tue Nov 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.8d7fe9885c62.33]
+- Increase PPC64LE Baseline to Power10 (Justin M. Forbes)
+- Linux v7.4.0-0.rc4.8d7fe9885c62
+Resolves: 
+
+* Mon Nov 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.32]
+- Linux v7.4.0-0.rc4
+Resolves: 
+
+* Sun Nov 22 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.4843f6873f7c.31]
+- Linux v7.4.0-0.rc3.4843f6873f7c
+Resolves: 
+
+* Sat Nov 21 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.c44104f3642d.30]
+- redhat/configs: enable NVIDIA GB10 (Jiri Benc)
+- Linux v7.4.0-0.rc3.c44104f3642d
+Resolves: 
+
+* Fri Nov 20 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.65e4fd942f72.29]
+- redhat/configs: Enable USB device/xDCI Device ID Support (Dennis Chen) [RHEL-288093]
+- redhat/configs: x86: Enable UFS Controller Device ID Support (Dennis Chen) [RHEL-288096]
+- redhat/configs: Enable CONFIG_EXTCON_PTN5150 for arm/aarch64 (Dennis Chen) [RHEL-287424]
+- redhat/configs: Update powerpc CONFIG_HZ_1000 config (Mamatha Inamdar) [RHEL-190828]
+- redhat/configs: disable MMC_USHC (Eric Chanudet) [RHEL-266570]
+- redhat/configs: fedora: set some qcom icc, and pinctrl drivers to built in (Vivek Puar)
+- Linux v7.4.0-0.rc3.65e4fd942f72
+Resolves: RHEL-190828, RHEL-266570, RHEL-287424, RHEL-288093, RHEL-288096
+
+* Thu Nov 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.4405c18c95d2.28]
+- redhat/configs: automotive: enable TOUCHSCREEN_ILITEK (Jared Kangas)
+- Linux v7.4.0-0.rc3.4405c18c95d2
+Resolves: 
+
+* Wed Nov 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.20eef29b7c84.27]
+- Linux v7.4.0-0.rc3.20eef29b7c84
+Resolves: 
+
+* Tue Nov 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.666539eecdf4.26]
+- redhat/self-test: update data for exported RHTEST and ARCH_MACH (Jan Stancek)
+- redhat/Makefile: export AUTOMOTIVE_BUILD for automotive sub-makes (Jan Stancek)
+- redhat/Makefile: export DIST for the dist-brew sub-make (Jan Stancek)
+- redhat/Makefile: export RHTEST and ARCH_MACH again (Jan Stancek)
+- redhat/Makefile: fix distg-koji target name (Jan Stancek)
+- Linux v7.4.0-0.rc3.666539eecdf4
+Resolves: 
+
+* Mon Nov 16 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.25]
+- Linux v7.4.0-0.rc3
+Resolves: 
+
+* Sun Nov 15 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.23c62304dde2.24]
+- Linux v7.4.0-0.rc2.23c62304dde2
+Resolves: 
+
+* Sat Nov 14 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.97d73c825122.23]
+- Linux v7.4.0-0.rc2.97d73c825122
+Resolves: 
+
+* Fri Nov 13 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.7e1392a42ea2.22]
+- redhat: Bump SBAT generation on the UKI (Vitaly Kuznetsov) {CVE-2026-121876}
+- redhat: Tighten the default image policy in the UKI (Vitaly Kuznetsov) {CVE-2026-121876}
+- redhat: Disable emergency console by default in the UKI (Vitaly Kuznetsov) {CVE-2026-121876}
+- redhat: Move UKI cmdline to a separate file (Vitaly Kuznetsov) {CVE-2026-121876}
+- redhat/configs: Enable CONFIG_SPI_SPIDEV for arm/aarch64 (Nirmala Dalvi)
+- redhat/configs: automotive: basic enablement for Toradex Verdin iMX8M Plus (Jared Kangas)
+- Linux v7.4.0-0.rc2.7e1392a42ea2
+Resolves: 
+
+* Thu Nov 12 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.9d66f26fefac.21]
+- Linux v7.4.0-0.rc2.9d66f26fefac
+Resolves: 
+
+* Wed Nov 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.067c5c24cef2.20]
+- Linux v7.4.0-0.rc2.067c5c24cef2
+Resolves: 
+
+* Tue Nov 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.b3dfbde62cf1.19]
+- redhat/configs: riscv: Misc fixes for K3 and DP1000 (Jennifer Berringer)
+- redhat/configs: enable tc modules required by tc-testing selftests (Ivan Vecera)
+- redhat/configs: automotive: enable NXP i.MX platform support (Vinicius Zein) [RHEL-254743]
+- redhat: BPF_STRICT_BUILD (Nico Pache)
+- redhat: selftests: correct build flags (Nico Pache)
+- redhat: selftests: seperate out the shared selftests flags (Nico Pache)
+- redhat: selftests: handle nsfs and openat2 dir move (Nico Pache)
+- redhat: selftests: add libasan as a build dependencies (Nico Pache)
+- redhat: selftests: install selftest builds in a loop (Nico Pache)
+- fedora: updates for 7.4-rc2 (Peter Robinson)
+- Linux v7.4.0-0.rc2.b3dfbde62cf1
+Resolves: RHEL-254743
+
+* Mon Nov 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.18]
+- Linux v7.4.0-0.rc2
+Resolves: 
+
+* Sun Nov 08 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.fa4ad798f6f6.17]
+- redhat: spec: fix tools_variant detection (Nico Pache)
+- mptsas, mptscsih, mptbase: disable the drivers (Tomas Henzl)
+- mptspi: disable the driver (Tomas Henzl)
+- hpsa: disable the driver (Tomas Henzl)
+- aacraid: disable the driver (Tomas Henzl)
+- redhat/configs: Enable Printk Ringbuffer KUNIT tests (Derek Barbosa)
+- redhat/configs: Enable some automotive configs (Derek Barbosa)
+- redhat/configs: Enable 8250_NI (Derek Barbosa)
+- Linux v7.4.0-0.rc1.fa4ad798f6f6
+Resolves: 
+
+* Sat Nov 07 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.d48723711bae.16]
+- Linux v7.4.0-0.rc1.d48723711bae
+Resolves: 
+
+* Fri Nov 06 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.f66469d9905b.15]
+- redhat: drop the explicit self-name provides from the modules packages (Jan Stancek)
+- redhat: drop the <package>-<arch> provides (Jan Stancek)
+- Linux v7.4.0-0.rc1.f66469d9905b
+Resolves: 
+
+* Thu Nov 05 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.05441d697f7f.14]
+- redhat: kernel.spec: tolerate missing kmap data when no base kernel is built (Jan Stancek)
+- redhat: fix the stale pkg_release comment in the kernel-headers spec (Jan Stancek)
+- redhat: drop the pkg_release alias of specrelease (Jan Stancek)
+- redhat: drop the nopatches alias of with_vanilla (Jan Stancek)
+- redhat: drop the use_vdso and _use_vdso aliases of with_vdso_install (Jan Stancek)
+- redhat: drop the with_sparse build option (Jan Stancek)
+- redhat: drop the i686 remnants that no build can reach (Jan Stancek)
+- redhat: drop the vdso ldconfig machinery (Jan Stancek)
+- redhat: drop the 2013-2015 dependency floors and RHEL 6/7-era obsoletes (Jan Stancek)
+- redhat: use one spelling for the version in versioned requires (Jan Stancek)
+- redhat: drop the BuildRequires nothing in the build uses (Jan Stancek)
+- redhat: drop the duplicate python3-docutils BuildRequires (Jan Stancek)
+- redhat: drop the ancient BuildConflicts and the rpm-build BuildRequires (Jan Stancek)
+- redhat: drop the unused per-variant Conflicts/Obsoletes/Provides hooks (Jan Stancek)
+- redhat: drop the ldconfig scriptlets of kernel-tools-libs (Jan Stancek)
+- redhat: drop the chmod +x on scripts the tarball already ships executable (Jan Stancek)
+- redhat: drop the rtla symlink fixup after install (Jan Stancek)
+- redhat: drop the perf examples cleanup (Jan Stancek)
+- redhat: drop NO_STRLCPY from the perf build flags (Jan Stancek)
+- redhat: drop the libtraceevent leftovers from the perf build (Jan Stancek)
+- redhat: drop the hardlink-temporary cleanup from the devel %%post (Jan Stancek)
+- redhat: drop the unused System.map copy in the buildroot root (Jan Stancek)
+- redhat: drop the stale linker-script copies from the devel tree (Jan Stancek)
+- redhat: drop the Module.markers copy from the devel tree (Jan Stancek)
+- Fix up some Fedora configs for 7.4 (Justin M. Forbes)
+- Fedora: Updates for 7.4 (Peter Robinson)
+- fedora: replace the staging rtl8723bs driver with rtw88 (Peter Robinson)
+Resolves: 
+
+* Wed Nov 04 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.05441d697f7f.13]
+- redhat: kernel.spec: cache module provides to avoid per-file forks (Jan Stancek)
+- redhat/configs: disable MMC_TOSHIBA_PCI (Eric Chanudet) [RHEL-266569]
+- redhat/configs: disable MMC_VIA_SDMMC (Eric Chanudet) [RHEL-266571]
+- redhat/configs: disable MMC_ARMMMCI (Eric Chanudet) [RHEL-266566]
+- redhat/configs: disable MMC_CB710 (Eric Chanudet) [RHEL-266565]
+- redhat/configs: disable MMC_TIFM_SD (Eric Chanudet) [RHEL-266568]
+- redhat/configs: remove MMC_VUB300 (Eric Chanudet) [RHEL-266572]
+- redhat/configs: disable MMC_SDHCI_OF_ESDHC (Eric Chanudet) [RHEL-266567]
+- redhat: kernel.spec: skip elfdeps for kselftests object files (Jan Stancek)
+- redhat: kernel.spec: skip script.req for kselftests (Jan Stancek)
+- gitlab-ci: enable ccache save on selected baselines (Tales da Aparecida)
+- redhat/configs: Enable CONFIG_VIDEOBUF2_DMA_CONTIG for arm/aarch64 builds (Nirmala Dalvi)
+- Linux v7.4.0-0.rc1.05441d697f7f
+Resolves: RHEL-266565, RHEL-266566, RHEL-266567, RHEL-266568, RHEL-266569, RHEL-266571, RHEL-266572
+
+* Mon Nov 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.12]
+- Fix up some mismatches for 7.4 aarch64 (Justin M. Forbes)
+- Linux v7.4.0-0.rc1
+Resolves: 
+
+* Fri Oct 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.d89e1d186ec9.11]
+- Linux v7.4.0-0.rc0.d89e1d186ec9
+Resolves: 
+
+* Thu Oct 29 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.c339f4010dea.10]
+- Linux v7.4.0-0.rc0.c339f4010dea
+Resolves: 
+
+* Wed Oct 28 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.65ba8f34ec88.9]
+- redhat/configs: enable CONFIG_CPU_IDLE and the TEO governor on s390x (Jan Polensky)
+- Revert "redhat: ark-merge-driver: initial commit" (Scott Weaver)
+- Revert "redhat: prepare-commit-msg: initial commit" (Scott Weaver)
+- Revert "redhat: ark-linux-next.sh: initial commit" (Scott Weaver)
+- Revert "ark-linux-next: check for git hooks directory" (Scott Weaver)
+- Revert "merge-linux-next: use gitlab remote" (Scott Weaver)
+- redhat/kernel.spec: verify installed kernel image matches boot copy (Charles Haithcock)
+- Linux v7.4.0-0.rc0.65ba8f34ec88
+Resolves: 
+
+* Tue Oct 27 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.d135ab453a74.8]
+- rh_messages.h: remove linux/version.h (Scott Weaver)
+- Add initial config for DEBUG_INFO_BTF_INLINE (Justin M. Forbes)
+- Linux v7.4.0-0.rc0.d135ab453a74
+Resolves: 
+
+* Mon Oct 26 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.6b4b543fa187.7]
+- Fix up mismatches for merge window configs (Justin M. Forbes)
+- Linux v7.4.0-0.rc0.6b4b543fa187
+Resolves: 
+
+* Sun Oct 25 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.5b0764a53235.6]
+- Linux v7.4.0-0.rc0.5b0764a53235
+Resolves: 
+
+* Fri Oct 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.734bef548a96.5]
+- Linux v7.4.0-0.rc0.734bef548a96
+Resolves: 
+
+* Fri Oct 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.7be4bc52fd9e.4]
+- redhat/genlog: remove bugzilla tickets from the changelog (Oleksii Baranov)
+Resolves: 
+
+* Thu Oct 22 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.7be4bc52fd9e.3]
+- Fix up a mismatch for Fedora (Justin M. Forbes)
+- Linux v7.4.0-0.rc0.7be4bc52fd9e
+Resolves: 
+
+* Wed Oct 21 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.a804c5742bff.2]
+- Trim changelog for 7.4 rebase (Justin M. Forbes)
+- Linux v7.4.0-0.rc0.a804c5742bff
+Resolves: 
+
+* Tue Oct 20 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.f47d223627f8.1]
 - Reset RHEL_RELEASE for 7.4 series (Justin M. Forbes)
 - redhat: fix builds by disabling HYPERV_MOUSE_KUNIT_TEST (Nico Pache)
 - Merge configs into common for 7.3 (Justin M. Forbes)
 - Turn on EROFS_FS_PAGE_CACHE_SHARE for Fedora (Justin M. Forbes)
-- Linux v7.3.1
-Resolves: 
-
-* Mon Oct 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-64]
-- Linux v7.3.0
-Resolves: 
-
-* Sun Oct 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.32c52ec87d62.63]
-- Linux v7.3.0-0.rc7.32c52ec87d62
-Resolves: 
-
-* Sat Oct 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.58161ead29e5.62]
-- Linux v7.3.0-0.rc7.58161ead29e5
-Resolves: 
-
-* Fri Oct 16 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.2f2f7eeef8b0.61]
-- Linux v7.3.0-0.rc7.2f2f7eeef8b0
-Resolves: 
-
-* Fri Oct 16 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.0fcb05b72344.60]
 - Turn on POWERCTRL_GENERIC for RHEL aarch64 (Justin M. Forbes)
 - Finalize 7.3 configs for Fedora (Justin M. Forbes)
 - redhat/configs: enable additional fedora riscv64 options (Jason Montleon)
-- Linux v7.3.0-0.rc7.0fcb05b72344
-Resolves: 
-
-* Wed Oct 14 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.4056b3c9d3c9.59]
-- Linux v7.3.0-0.rc7.4056b3c9d3c9
-Resolves: 
-
-* Tue Oct 13 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.58]
 - Enable AMDXDNA on RHEL x86_64. (John Wiele)
 - redhat/configs: enable CONFIG_IMA_INIT_LATE_SYNC for aarch64 (Bruno Meneguele) [RHEL-261837]
 - redhat: Move CONFIG_CRYPTO_PHMAC_S390 to the s390x subfolder (Thomas Huth)
 - redhat: Remove config files for non-existing CONFIG_CRYPTO_SHA256_ARM64 (Thomas Huth)
-Resolves: RHEL-261837
-
-* Mon Oct 12 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc7.57]
-- Linux v7.3.0-0.rc7
-Resolves: 
-
-* Sun Oct 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.a5ebb76233b7.56]
-- Linux v7.3.0-0.rc6.a5ebb76233b7
-Resolves: 
-
-* Sat Oct 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.3857c2fe5449.55]
-- Linux v7.3.0-0.rc6.3857c2fe5449
-Resolves: 
-
-* Fri Oct 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.af32da41b032.54]
-- Linux v7.3.0-0.rc6.af32da41b032
-Resolves: 
-
-* Thu Oct 08 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.0c2669a9f4a1.53]
-- Linux v7.3.0-0.rc6.0c2669a9f4a1
-Resolves: 
-
-* Wed Oct 07 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.602042bf29f6.52]
-- Linux v7.3.0-0.rc6.602042bf29f6
-Resolves: 
-
-* Tue Oct 06 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.22430ae5d90a.51]
-- Linux v7.3.0-0.rc6.22430ae5d90a
-Resolves: 
-
-* Mon Oct 05 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc6.50]
 - fedora: updates for the 7.3 merge window (Peter Robinson)
 - redhat/genlog: exclude only the merged branch of an excluded merge (Oleksii Baranov)
 - fedora: switch from old Android binder driver to rust (Peter Robinson)
-- Linux v7.3.0-0.rc6
-Resolves: 
-
-* Sun Oct 04 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.6addb4f38557.49]
-- Linux v7.3.0-0.rc5.6addb4f38557
-Resolves: 
-
-* Sat Oct 03 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.e767a4ea70a3.48]
-- Linux v7.3.0-0.rc5.e767a4ea70a3
-Resolves: 
-
-* Fri Oct 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.ce1e0223d8ad.47]
-- Linux v7.3.0-0.rc5.ce1e0223d8ad
-Resolves: 
-
-* Thu Oct 01 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.551c722f4080.46]
 - redhat: resolve rpmbuild via PATH and fail early if missing (Julio Faracco)
 - block: disable ublk (Jeff Moyer) [RHEL-266578]
-Resolves: RHEL-266578
-
-* Wed Sep 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.551c722f4080.45]
-- Linux v7.3.0-0.rc5.551c722f4080
-Resolves: 
-
-* Mon Sep 28 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc5.44]
-- Linux v7.3.0-0.rc5
-Resolves: 
-
-* Sun Sep 27 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.fd179f8a05be.43]
-- Linux v7.3.0-0.rc4.fd179f8a05be
-Resolves: 
-
-* Sat Sep 26 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.6812ce4e4379.42]
-- Linux v7.3.0-0.rc4.6812ce4e4379
-Resolves: 
-
-* Fri Sep 25 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.165768bb7026.41]
 - redhat: correct the scriptlet name in the posttrans doc comment (Jan Stancek)
 - redhat: drop the pre-5.11 archaeology from the build-id comment (Jan Stancek)
 - redhat: modernize the devel build-link comment (Jan Stancek)
@@ -152,196 +421,42 @@ Resolves:
 - redhat: add realtime_arm64_64k to the supported variants table (Jan Stancek)
 - redhat: fix realtime typo in the build-switch comment (Jan Stancek)
 - add net/af_unix category to kernel-selftests-internal (Davide Caratti)
-- Linux v7.3.0-0.rc4.165768bb7026
-Resolves: 
-
-* Thu Sep 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.62f4c998b297.40]
 - redhat/configs/fedora: Enable AW88399 HDA side codec (Junjie Cao) [2537033]
-- Linux v7.3.0-0.rc4.62f4c998b297
-Resolves: rhbz#2537033
-
-* Wed Sep 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.fe2ec83746e5.39]
 - fedora: arm64: enable Samsung S6E3FA7 panel driver (Sam Day)
 - fedora: arm64: SDM670 pinctrl+NoC drivers (Sam Day)
 - fedora: arm64: built-in SDM845 core drivers (Sam Day)
 - Enable kmod ML-DSA-87 signing for Fedora (Justin M. Forbes)
 - fedora: riscv: Enable SpacemiT K1 and K3 configs (Jennifer Berringer)
-- Linux v7.3.0-0.rc4.fe2ec83746e5
-Resolves: 
-
-* Tue Sep 22 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.f0100363d8c3.38]
 - redhat/configs/rhel: Enable kmod ML-DSA-87 signing for RHEL (Lenny Szubowicz)
-- Linux v7.3.0-0.rc4.f0100363d8c3
-Resolves: 
-
-* Mon Sep 21 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc4.37]
-- Linux v7.3.0-0.rc4
-Resolves: 
-
-* Sat Sep 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.40288c9206c1.36]
 - Keep the older NTFS3 module around as well for Fedora (Justin M. Forbes)
-- Linux v7.3.0-0.rc3.40288c9206c1
-Resolves: 
-
-* Fri Sep 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.5dd1818b15d9.35]
 - redhat: add vfio selftests to kernel-modules-internal package (Rodolfo Vick) [RHEL-237560]
 - random: set vdso is_ready later during boot process (Vladislav Dronov) [RHEL-127733]
 - configs: rhel: riscv: Enable THERMAL_OF and UFSHCD (Jennifer Berringer)
 - redhat: kernel.spec: allow overriding CROSS_COMPILE (Scott Weaver)
 - redhat/configs: riscv: Enable SpacemiT V100 RISC-V platform support (Iker Pedrosa)
-- Linux v7.3.0-0.rc3.5dd1818b15d9
-Resolves: RHEL-127733, RHEL-237560
-
-* Thu Sep 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.238650ef6c7c.34]
-- Linux v7.3.0-0.rc3.238650ef6c7c
-Resolves: 
-
-* Wed Sep 16 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.9b87fdc9af2f.33]
-- Linux v7.3.0-0.rc3.9b87fdc9af2f
-Resolves: 
-
-* Tue Sep 15 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.587858367581.32]
 - redhat/configs/fedora: Enable dwc dual-role and ulpi phy support (Hans de Goede)
 - redhat/configs/fedora: Enable some drivers for x86 tablets (Hans de Goede)
-- Linux v7.3.0-0.rc3.587858367581
-Resolves: 
-
-* Mon Sep 14 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc3.704340f1cd0d.31]
 - redhat/configs: automotive: disable CONFIG_CRYPTO_DEV_TEGRA (Erico Nunes)
 - redhat/configs: automotive: disable CONFIG_CRYPTO_DEV_VIRTIO (Erico Nunes)
-- Linux v7.3.0-0.rc3.704340f1cd0d
-Resolves: 
-
-* Sun Sep 13 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.2f0c1cf72f46.30]
-- Linux v7.3.0-0.rc2.2f0c1cf72f46
-Resolves: 
-
-* Sat Sep 12 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.5225b8eec4c9.29]
 - Switch to NTFS_FS module for Fedora (Justin M. Forbes)
 - redhat: configs: fedora: Enable Sony IMX471 image sensor (Kate Hsuan)
-- Linux v7.3.0-0.rc2.5225b8eec4c9
-Resolves: 
-
-* Fri Sep 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.08df884136f1.28]
 - gitlab-ci: remove default gitlab config file (Scott Weaver)
-- Linux v7.3.0-0.rc2.08df884136f1
-Resolves: 
-
-* Thu Sep 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.50d05c7c76c9.27]
-- Linux v7.3.0-0.rc2.50d05c7c76c9
-Resolves: 
-
-* Wed Sep 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.893e11787f78.26]
-- Linux v7.3.0-0.rc2.893e11787f78
-Resolves: 
-
-* Tue Sep 08 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.28924df2a08f.25]
 - redhat: remove the dead debugbuildsenabled machinery (Jan Stancek)
 - Fix the statement regarding CONFIG_RHEL_DIFFERENCES in the FAQ (Vladislav Dronov)
-- Linux v7.3.0-0.rc2.28924df2a08f
-Resolves: 
-
-* Mon Sep 07 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc2.24]
-- Linux v7.3.0-0.rc2
-Resolves: 
-
-* Sun Sep 06 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.1fc5a74b108f.23]
-- Linux v7.3.0-0.rc1.1fc5a74b108f
-Resolves: 
-
-* Sat Sep 05 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.4d7d9486c04d.22]
-- Linux v7.3.0-0.rc1.4d7d9486c04d
-Resolves: 
-
-* Fri Sep 04 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.bc35965f6940.21]
-- Linux v7.3.0-0.rc1.bc35965f6940
-Resolves: 
-
-* Thu Sep 03 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.940de590b839.20]
 - random: Drop the extrng module reference when import_ubuf() fails (Junjie Cao) [2524262]
-- Linux v7.3.0-0.rc1.940de590b839
-Resolves: rhbz#2524262
-
-* Wed Sep 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.89a312991dc6.19]
 - rh_messages.h: Disable ConnectX-10 NVLink-C2C device (Benjamin Poirier)
-- Linux v7.3.0-0.rc1.89a312991dc6
-Resolves: 
-
-* Tue Sep 01 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.786262be6048.18]
 - Turn off CONFIG_DRIVER_PE_KUNIT_TEST (Justin M. Forbes)
-- Linux v7.3.0-0.rc1.786262be6048
-Resolves: 
-
-* Mon Aug 31 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc1.17]
-- Linux v7.3.0-0.rc1
-Resolves: 
-
-* Sun Aug 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.08dbfad3f504.16]
-- Linux v7.3.0-0.rc0.08dbfad3f504
-Resolves: 
-
-* Sat Aug 29 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.cf72cbb39da8.15]
-- Linux v7.3.0-0.rc0.cf72cbb39da8
-Resolves: 
-
-* Fri Aug 28 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.1b78070aaef6.14]
-- Linux v7.3.0-0.rc0.1b78070aaef6
-Resolves: 
-
-* Thu Aug 27 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.3ba13f5e7180.13]
 - One more mismatch for automotive (Justin M. Forbes)
 - redhat/configs: disable CONFIG_INTERCONNECT_QCOM_MAILI (Brian Masney)
 - Fix up mismatches for aarch64 (Justin M. Forbes)
-- Linux v7.3.0-0.rc0.3ba13f5e7180
-Resolves: 
-
-* Wed Aug 26 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.45c13f3f9e3b.12]
-- Linux v7.3.0-0.rc0.45c13f3f9e3b
-Resolves: 
-
-* Tue Aug 25 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.66498c75b4f8.11]
-- Linux v7.3.0-0.rc0.66498c75b4f8
-Resolves: 
-
-* Mon Aug 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.47096fc3d064.10]
 - Fix up an s390 mismatch (Justin M. Forbes)
 - Switch CPU_IDLE for a mismatch (Justin M. Forbes)
 - Build drm_log (Jocelyn Falempe)
-- Linux v7.3.0-0.rc0.47096fc3d064
-Resolves: 
-
-* Sun Aug 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.2709dd5ae32f.9]
-- Linux v7.3.0-0.rc0.2709dd5ae32f
-Resolves: 
-
-* Sat Aug 22 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.26260251022f.8]
-- Linux v7.3.0-0.rc0.26260251022f
-Resolves: 
-
-* Fri Aug 21 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.818bebeb63dd.7]
-- Linux v7.3.0-0.rc0.818bebeb63dd
-Resolves: 
-
-* Thu Aug 20 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.11260c335ec6.6]
 - Fix up some s390x mismatches for Fedora (Justin M. Forbes)
 - A number of mismatch fixes for 7.3 merge window (Justin M. Forbes)
-- Linux v7.3.0-0.rc0.11260c335ec6
-Resolves: 
-
-* Thu Aug 20 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.bd5f485f3f02.5]
 - Turn off RUST in pending for ppc to revisit after merge window (Justin M. Forbes)
-Resolves: 
-
-* Wed Aug 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.bd5f485f3f02.4]
 - Turn on QCOM_PAS in pending (Justin M. Forbes)
-- Linux v7.3.0-0.rc0.bd5f485f3f02
-Resolves: 
-
-* Wed Aug 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.0f23d56f17fd.3]
 - Trim changelog for rebase (Justin M. Forbes)
-Resolves: 
-
-* Tue Aug 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.3.0-0.rc0.0f23d56f17fd.2]
 - Turn on CONFIG_BLK_INLINE_ENCRYPTION for RHEL pending too (Justin M. Forbes)
 - Turn on BLK_INLINE_ENCRYPTION_FALLBACK for mismatch (Justin M. Forbes)
 - Reset Makefile.rhelver for the 7.3 cycle (Justin M. Forbes)
@@ -3695,5 +3810,5 @@ Resolves:
 - [initial commit] Add scripts (Laura Abbott)
 - [initial commit] Add configs (Laura Abbott)
 - [initial commit] Add Makefiles (Laura Abbott)
-- Linux v7.3.0-0.rc0.0f23d56f17fd
-Resolves: RHEL-100104, RHEL-104231, RHEL-119326, RHEL-122979, RHEL-1242, RHEL-135256, RHEL-141647, RHEL-142637, RHEL-147296, RHEL-150853, RHEL-185930, RHEL-186934, RHEL-1927, RHEL-23931, RHEL-24047, RHEL-24137, RHEL-26170, RHEL-29245, RHEL-32110, RHEL-32895, RHEL-32987, RHEL-35995, RHEL-36646, RHEL-36647, RHEL-40251, RHEL-40411, RHEL-40937, RHEL-41231, RHEL-43425, RHEL-43556, RHEL-44306, RHEL-49398, RHEL-50799, RHEL-51896, RHEL-52629, RHEL-54183, RHEL-56069, RHEL-68296, RHEL-72093, RHEL-78341, RHEL-78931, RHEL-79711, RHEL-79818, RHEL-82779, RHEL-85301, RHEL-8810, RHEL-88228, RHEL-88635, RHEL-94503, RHEL-95436, RHEL-96987, rhbz#1471185, rhbz#1518076, rhbz#1519554, rhbz#1546831, rhbz#1559877, rhbz#1561171, rhbz#1563590, rhbz#1565704, rhbz#1565717, rhbz#1572321, rhbz#1590829, rhbz#1595918, rhbz#1602033, rhbz#1609604, rhbz#1610493, rhbz#1613522, rhbz#1638087, rhbz#1652256, rhbz#1652266, rhbz#1663728, rhbz#1670017, rhbz#1722136, rhbz#1730649, rhbz#1802694, rhbz#1810301, rhbz#1821565, rhbz#1831065, rhbz#1855161, rhbz#1856174, rhbz#1856176, rhbz#1858592, rhbz#1858594, rhbz#1858596, rhbz#1858599, rhbz#1869674, rhbz#1871130, rhbz#1876435, rhbz#1876436, rhbz#1876977, rhbz#1877192, rhbz#1880486, rhbz#1890304, rhbz#1903201, rhbz#1915073, rhbz#1915290, rhbz#1930649, rhbz#1939095, rhbz#1940075, rhbz#1940794, rhbz#1943423, rhbz#1945002, rhbz#1945179, rhbz#1945477, rhbz#1947240, rhbz#1948340, rhbz#1952426, rhbz#1952863, rhbz#1953486, rhbz#1956988, rhbz#1957210, rhbz#1957219, rhbz#1957305, rhbz#1957636, rhbz#1957819, rhbz#1961178, rhbz#1962936, rhbz#1964537, rhbz#1967640, rhbz#1972795, rhbz#1976270, rhbz#1976835, rhbz#1976877, rhbz#1976884, rhbz#1977056, rhbz#1977529, rhbz#1978539, rhbz#1979379, rhbz#1981406, rhbz#1983298, rhbz#1986223, rhbz#1988254, rhbz#1988384, rhbz#1990040, rhbz#1993393, rhbz#1994858, rhbz#1998953, rhbz#2000835, rhbz#2002344, rhbz#2004233, rhbz#2004821, rhbz#2006813, rhbz#2007430, rhbz#2012226, rhbz#2014492, rhbz#2019377, rhbz#2020132, rhbz#2022578, rhbz#2023782, rhbz#2024595, rhbz#2025985, rhbz#2026319, rhbz#2027506, rhbz#2031547, rhbz#2032758, rhbz#2034670, rhbz#2038999, rhbz#2040643, rhbz#2041184, rhbz#2041186, rhbz#2041365, rhbz#2041990, rhbz#2042240, rhbz#2042241, rhbz#2043141, rhbz#2044155, rhbz#2053836, rhbz#2054579, rhbz#2062054, rhbz#2062909, rhbz#2071969, rhbz#2089765, rhbz#2115876, rhbz#2120968, rhbz#2122595, rhbz#2140017, rhbz#2142658, rhbz#2149273, rhbz#2153073, rhbz#2166911, rhbz#2188441, rhbz#2208834, rhbz#2216678, rhbz#2227793, rhbz#2231407, rhbz#2233269, rhbz#2375049
+- Linux v7.4.0-0.rc0.f47d223627f8
+Resolves: RHEL-100104, RHEL-104231, RHEL-119326, RHEL-122979, RHEL-1242, RHEL-127733, RHEL-135256, RHEL-141647, RHEL-142637, RHEL-147296, RHEL-150853, RHEL-185930, RHEL-186934, RHEL-1927, RHEL-237560, RHEL-23931, RHEL-24047, RHEL-24137, RHEL-26170, RHEL-261837, RHEL-266578, RHEL-29245, RHEL-32110, RHEL-32895, RHEL-32987, RHEL-35995, RHEL-36646, RHEL-36647, RHEL-40251, RHEL-40411, RHEL-40937, RHEL-41231, RHEL-43425, RHEL-43556, RHEL-44306, RHEL-49398, RHEL-50799, RHEL-51896, RHEL-52629, RHEL-54183, RHEL-56069, RHEL-68296, RHEL-72093, RHEL-78341, RHEL-78931, RHEL-79711, RHEL-79818, RHEL-82779, RHEL-85301, RHEL-8810, RHEL-88228, RHEL-88635, RHEL-94503, RHEL-95436, RHEL-96987, rhbz#1471185, rhbz#1518076, rhbz#1519554, rhbz#1546831, rhbz#1559877, rhbz#1561171, rhbz#1563590, rhbz#1565704, rhbz#1565717, rhbz#1572321, rhbz#1590829, rhbz#1595918, rhbz#1602033, rhbz#1609604, rhbz#1610493, rhbz#1613522, rhbz#1638087, rhbz#1652256, rhbz#1652266, rhbz#1663728, rhbz#1670017, rhbz#1722136, rhbz#1730649, rhbz#1802694, rhbz#1810301, rhbz#1821565, rhbz#1831065, rhbz#1855161, rhbz#1856174, rhbz#1856176, rhbz#1858592, rhbz#1858594, rhbz#1858596, rhbz#1858599, rhbz#1869674, rhbz#1871130, rhbz#1876435, rhbz#1876436, rhbz#1876977, rhbz#1877192, rhbz#1880486, rhbz#1890304, rhbz#1903201, rhbz#1915073, rhbz#1915290, rhbz#1930649, rhbz#1939095, rhbz#1940075, rhbz#1940794, rhbz#1943423, rhbz#1945002, rhbz#1945179, rhbz#1945477, rhbz#1947240, rhbz#1948340, rhbz#1952426, rhbz#1952863, rhbz#1953486, rhbz#1956988, rhbz#1957210, rhbz#1957219, rhbz#1957305, rhbz#1957636, rhbz#1957819, rhbz#1961178, rhbz#1962936, rhbz#1964537, rhbz#1967640, rhbz#1972795, rhbz#1976270, rhbz#1976835, rhbz#1976877, rhbz#1976884, rhbz#1977056, rhbz#1977529, rhbz#1978539, rhbz#1979379, rhbz#1981406, rhbz#1983298, rhbz#1986223, rhbz#1988254, rhbz#1988384, rhbz#1990040, rhbz#1993393, rhbz#1994858, rhbz#1998953, rhbz#2000835, rhbz#2002344, rhbz#2004233, rhbz#2004821, rhbz#2006813, rhbz#2007430, rhbz#2012226, rhbz#2014492, rhbz#2019377, rhbz#2020132, rhbz#2022578, rhbz#2023782, rhbz#2024595, rhbz#2025985, rhbz#2026319, rhbz#2027506, rhbz#2031547, rhbz#2032758, rhbz#2034670, rhbz#2038999, rhbz#2040643, rhbz#2041184, rhbz#2041186, rhbz#2041365, rhbz#2041990, rhbz#2042240, rhbz#2042241, rhbz#2043141, rhbz#2044155, rhbz#2053836, rhbz#2054579, rhbz#2062054, rhbz#2062909, rhbz#2071969, rhbz#2089765, rhbz#2115876, rhbz#2120968, rhbz#2122595, rhbz#2140017, rhbz#2142658, rhbz#2149273, rhbz#2153073, rhbz#2166911, rhbz#2188441, rhbz#2208834, rhbz#2216678, rhbz#2227793, rhbz#2231407, rhbz#2233269, rhbz#2375049, rhbz#2524262, rhbz#2537033
