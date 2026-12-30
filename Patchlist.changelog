@@ -1,5 +1,11 @@
-https://gitlab.com/cki-project/kernel-ark/-/commit/b46d0cbb9c972e496d279ef45ee1495230dd7577
- b46d0cbb9c972e496d279ef45ee1495230dd7577 Fix up Red Hat Taint Flags for 7.5
+https://gitlab.com/cki-project/kernel-ark/-/commit/3a76409e9eb17253e615bbd951c2547addcbc701
+ 3a76409e9eb17253e615bbd951c2547addcbc701 Fix up Red Hat Taint Flags for 7.5
+
+https://gitlab.com/cki-project/kernel-ark/-/commit/11594c78c36e566a5c2ae110d815bdc38ddc2d9d
+ 11594c78c36e566a5c2ae110d815bdc38ddc2d9d hpsa: remove old cciss-based smartarray pci ids
+
+https://gitlab.com/cki-project/kernel-ark/-/commit/f456fa9a926304cfb29890c480ebe83b85979e97
+ f456fa9a926304cfb29890c480ebe83b85979e97 Revert "hpsa: remove old cciss-based smartarray pci ids"
 
 https://gitlab.com/cki-project/kernel-ark/-/commit/43a14ecc448158e252d31c8db6909e2c039d35dc
  43a14ecc448158e252d31c8db6909e2c039d35dc tags.sh: Ignore redhat/rpm

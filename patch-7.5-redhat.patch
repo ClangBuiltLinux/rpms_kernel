@@ -77,7 +77,7 @@
  76 files changed, 2677 insertions(+), 107 deletions(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 674db46c694d5..a6bb627cf6581 100644
+index 5a93e125b70ed..7bd6b566abaa6 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
 @@ -6777,6 +6777,20 @@ Kernel parameters
@@ -1347,7 +1347,7 @@ index 0000000000000..de0a3714a5d44
 +	}
 +}
 diff --git a/drivers/hwtracing/coresight/coresight-etm4x-core.c b/drivers/hwtracing/coresight/coresight-etm4x-core.c
-index 726b0ec9cc2df..f23a6031b2caf 100644
+index 4e6ff0e823e61..285220668d14d 100644
 --- a/drivers/hwtracing/coresight/coresight-etm4x-core.c
 +++ b/drivers/hwtracing/coresight/coresight-etm4x-core.c
 @@ -12,6 +12,7 @@
@@ -1358,7 +1358,7 @@ index 726b0ec9cc2df..f23a6031b2caf 100644
  #include <linux/io.h>
  #include <linux/err.h>
  #include <linux/fs.h>
-@@ -2500,6 +2501,16 @@ static const struct amba_id etm4_ids[] = {
+@@ -2510,6 +2511,16 @@ static const struct amba_id etm4_ids[] = {
  	{},
  };
  
@@ -1375,7 +1375,7 @@ index 726b0ec9cc2df..f23a6031b2caf 100644
  MODULE_DEVICE_TABLE(amba, etm4_ids);
  
  static struct amba_driver etm4x_amba_driver = {
-@@ -2574,6 +2585,11 @@ static int __init etm4x_init(void)
+@@ -2584,6 +2595,11 @@ static int __init etm4x_init(void)
  {
  	int ret;
  
@@ -1387,7 +1387,7 @@ index 726b0ec9cc2df..f23a6031b2caf 100644
  	ret = etm4_pm_setup();
  
  	/* etm4_pm_setup() does its own cleanup - exit on error */
-@@ -2600,6 +2616,9 @@ static int __init etm4x_init(void)
+@@ -2610,6 +2626,9 @@ static int __init etm4x_init(void)
  
  static void __exit etm4x_exit(void)
  {
@@ -1570,7 +1570,7 @@ index 4d74db5853e26..802b99e53c2e6 100644
   * Intersil/Techwell TW686[4589]-based video capture cards have an empty (zero)
   * class code.  Fix it.
 diff --git a/drivers/scsi/hpsa.c b/drivers/scsi/hpsa.c
-index 14e9ba6931692..5c673c2b82320 100644
+index 851f01363916e..312e2a7c96514 100644
 --- a/drivers/scsi/hpsa.c
 +++ b/drivers/scsi/hpsa.c
 @@ -82,7 +82,9 @@ MODULE_DESCRIPTION("Driver for HP Smart Array Controller version " \
@@ -1583,24 +1583,26 @@ index 14e9ba6931692..5c673c2b82320 100644
  
  static int hpsa_simple_mode;
  module_param(hpsa_simple_mode, int, S_IRUGO|S_IWUSR);
-@@ -144,10 +146,12 @@ static const struct pci_device_id hpsa_pci_device_id[] = {
- 	{PCI_VENDOR_ID_HP_3PAR, 0x0075, 0x1590, 0x007D},
- 	{PCI_VENDOR_ID_HP_3PAR, 0x0075, 0x1590, 0x0088},
- 	{PCI_VENDOR_ID_HP, 0x333f, 0x103c, 0x333f},
+@@ -144,12 +146,14 @@ static const struct pci_device_id hpsa_pci_device_id[] = {
+ 	{ PCI_VDEVICE_SUB(HP_3PAR, 0x0075, 0x1590, 0x007D) },
+ 	{ PCI_VDEVICE_SUB(HP_3PAR, 0x0075, 0x1590, 0x0088) },
+ 	{ PCI_VDEVICE_SUB(HP, 0x333f, 0x103c, 0x333f) },
 +#ifndef CONFIG_RHEL_DIFFERENCES
- 	{PCI_VENDOR_ID_HP,     PCI_ANY_ID,	PCI_ANY_ID, PCI_ANY_ID,
- 		PCI_CLASS_STORAGE_RAID << 8, 0xffff << 8, 0},
- 	{PCI_VENDOR_ID_COMPAQ,     PCI_ANY_ID,	PCI_ANY_ID, PCI_ANY_ID,
- 		PCI_CLASS_STORAGE_RAID << 8, 0xffff << 8, 0},
+ 	{ PCI_DEVICE(PCI_VENDOR_ID_HP, PCI_ANY_ID),
+ 	  .class = PCI_CLASS_STORAGE_RAID << 8,
+ 	  .class_mask = 0xffff << 8 },
+ 	{ PCI_DEVICE(PCI_VENDOR_ID_COMPAQ, PCI_ANY_ID),
+ 	  .class = PCI_CLASS_STORAGE_RAID << 8,
+ 	  .class_mask = 0xffff << 8 },
 +#endif
- 	{0,}
+ 	{ }
  };
  
 diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
-index 6d2c55967da23..a000c743b81ea 100644
+index f4e33d3e29abf..8e4fbfa886e0c 100644
 --- a/drivers/scsi/qla2xxx/qla_os.c
 +++ b/drivers/scsi/qla2xxx/qla_os.c
-@@ -8386,6 +8386,7 @@ static const struct pci_error_handlers qla2xxx_err_handler = {
+@@ -8394,6 +8394,7 @@ static const struct pci_error_handlers qla2xxx_err_handler = {
  };
  
  static const struct pci_device_id qla2xxx_pci_tbl[] = {
@@ -1608,7 +1610,7 @@ index 6d2c55967da23..a000c743b81ea 100644
  	{ PCI_DEVICE(PCI_VENDOR_ID_QLOGIC, PCI_DEVICE_ID_QLOGIC_ISP2100) },
  	{ PCI_DEVICE(PCI_VENDOR_ID_QLOGIC, PCI_DEVICE_ID_QLOGIC_ISP2200) },
  	{ PCI_DEVICE(PCI_VENDOR_ID_QLOGIC, PCI_DEVICE_ID_QLOGIC_ISP2300) },
-@@ -8398,13 +8399,18 @@ static const struct pci_device_id qla2xxx_pci_tbl[] = {
+@@ -8406,13 +8407,18 @@ static const struct pci_device_id qla2xxx_pci_tbl[] = {
  	{ PCI_DEVICE(PCI_VENDOR_ID_QLOGIC, PCI_DEVICE_ID_QLOGIC_ISP8432) },
  	{ PCI_DEVICE(PCI_VENDOR_ID_QLOGIC, PCI_DEVICE_ID_QLOGIC_ISP5422) },
  	{ PCI_DEVICE(PCI_VENDOR_ID_QLOGIC, PCI_DEVICE_ID_QLOGIC_ISP5432) },
@@ -1628,10 +1630,10 @@ index 6d2c55967da23..a000c743b81ea 100644
  	{ PCI_DEVICE(PCI_VENDOR_ID_QLOGIC, PCI_DEVICE_ID_QLOGIC_ISP2271) },
  	{ PCI_DEVICE(PCI_VENDOR_ID_QLOGIC, PCI_DEVICE_ID_QLOGIC_ISP2261) },
 diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index 8b1c05de541dd..1a9a64122f198 100644
+index 92e20b2d72c18..324a5a577ba99 100644
 --- a/drivers/scsi/sd.c
 +++ b/drivers/scsi/sd.c
-@@ -145,6 +145,13 @@ static void sd_large_pool_destroy(void)
+@@ -197,6 +197,13 @@ static void sd_large_pool_destroy(void)
  	}
  	mutex_unlock(&sd_mutex_lock);
  }
@@ -1645,8 +1647,8 @@ index 8b1c05de541dd..1a9a64122f198 100644
  
  static void sd_disable_discard(struct scsi_disk *sdkp)
  {
-@@ -4502,6 +4509,11 @@ static int __init init_sd(void)
- 		goto err_out_class;
+@@ -5067,6 +5074,11 @@ static int __init init_sd(void)
+ 		goto err_out_mpath_class;
  	}
  
 +#ifdef CONFIG_RHEL_DIFFERENCES
@@ -1658,10 +1660,10 @@ index 8b1c05de541dd..1a9a64122f198 100644
  	if (err)
  		goto err_out_driver;
 diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 199d3f535a891..de41496a6abfe 100644
+index 64c5e671515c4..822a0aef56d07 100644
 --- a/drivers/usb/core/hub.c
 +++ b/drivers/usb/core/hub.c
-@@ -5912,6 +5912,13 @@ static void hub_event(struct work_struct *work)
+@@ -5926,6 +5926,13 @@ static void hub_event(struct work_struct *work)
  			(u16) hub->change_bits[0],
  			(u16) hub->event_bits[0]);
  

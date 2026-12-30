@@ -1,5 +1,11 @@
-* Thu Dec 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.a79543c10b20.3]
+* Wed Dec 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.ec4bfec84a86.4]
 - Fix up Red Hat Taint Flags for 7.5 (Justin M. Forbes)
+Resolves: 
+
+* Wed Dec 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.ec4bfec84a86.3]
+- hpsa: remove old cciss-based smartarray pci ids (Joseph Szczypek)
+- Revert "hpsa: remove old cciss-based smartarray pci ids" (Patrick Talbert)
+- Linux v7.5.0-0.rc0.ec4bfec84a86
 Resolves: 
 
 * Thu Dec 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.a79543c10b20.2]
