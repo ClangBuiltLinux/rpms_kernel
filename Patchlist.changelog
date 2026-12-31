@@ -1,5 +1,5 @@
-https://gitlab.com/cki-project/kernel-ark/-/commit/3a76409e9eb17253e615bbd951c2547addcbc701
- 3a76409e9eb17253e615bbd951c2547addcbc701 Fix up Red Hat Taint Flags for 7.5
+https://gitlab.com/cki-project/kernel-ark/-/commit/561b9113eec294aa74c4a6491342a3750a47ffa8
+ 561b9113eec294aa74c4a6491342a3750a47ffa8 Fix up Red Hat Taint Flags for 7.5
 
 https://gitlab.com/cki-project/kernel-ark/-/commit/11594c78c36e566a5c2ae110d815bdc38ddc2d9d
  11594c78c36e566a5c2ae110d815bdc38ddc2d9d hpsa: remove old cciss-based smartarray pci ids
